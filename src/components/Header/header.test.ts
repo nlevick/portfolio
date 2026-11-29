@@ -5,13 +5,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   document.body.replaceChildren();
+  window.history.replaceState(null, '', window.location.pathname);
 });
 
 test('the header tracks scrolling and immediately selects a requested section', async () => {
   document.body.innerHTML = `
     <header class="masthead">
       <div class="hero-identity"><h1 class="hero-name">Nathan Levick</h1><p class="tagline">Frontend engineer</p></div>
-      <a class="compact-name" href="#top" inert>Home</a>
+      <a class="compact-name" href="./" inert>Home</a>
       <nav class="site-nav"><a href="#work">Work</a><a href="#about">About</a></nav>
     </header>
     <section id="top"><span id="waterline-marker"></span></section>
@@ -70,7 +71,15 @@ test('the header tracks scrolling and immediately selects a requested section', 
   expect(aboutLink.getAttribute('aria-current')).toBe('location');
   expect(workLink.hasAttribute('aria-current')).toBe(false);
 
+  const scrollToTop = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  window.history.replaceState(null, '', '?source=test#about');
   home.focus();
+  home.click();
+  expect(aboutLink.hasAttribute('aria-current')).toBe(false);
+  expect(window.location.hash).toBe('');
+  expect(window.location.search).toBe('?source=test');
+  expect(scrollToTop).toHaveBeenCalledWith({ top: 0 });
+
   await scrollTo(0);
   expect(aboutLink.hasAttribute('aria-current')).toBe(false);
   expect(home.hasAttribute('inert')).toBe(true);

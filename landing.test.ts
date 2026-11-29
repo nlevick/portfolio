@@ -3,13 +3,13 @@ import { expect, test } from 'vitest';
 
 const page = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
 
-test('the main landmark orders Home, Work, and About and resolves section links', () => {
+test('the main landmark orders Home, Work, and About and the header links to each', () => {
   expect(page.querySelectorAll('main')).toHaveLength(1);
   const sections = Array.from(page.querySelectorAll('main > section'), (section) => section.id);
   expect(sections).toEqual(['top', 'work', 'about']);
 
   const sectionLinks = Array.from(page.querySelectorAll('header a'), (link) => link.getAttribute('href'));
-  expect(sectionLinks).toEqual(sections.map((id) => `#${id}`));
+  expect(sectionLinks).toEqual(['./', '#work', '#about']);
 });
 
 test('project and social links go to their published destinations', () => {

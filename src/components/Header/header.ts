@@ -16,7 +16,7 @@ export function initHeader() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let activeSection: string | undefined;
-  let requestedHash: string | undefined;
+  let requestedSection: string | undefined;
   let frame = 0;
 
   const setActiveSection = (section: string) => {
@@ -66,9 +66,8 @@ export function initHeader() {
     }
     compactName.toggleAttribute('inert', !navSettled);
 
-    const requestedSection = requestedHash === '#top' ? '' : requestedHash;
-    if (requestedSection === section) requestedHash = undefined;
     setActiveSection(requestedSection ?? section);
+    if (requestedSection === section) requestedSection = undefined;
   };
 
   const scheduleRender = () => {
@@ -103,19 +102,26 @@ export function initHeader() {
       if (event.defaultPrevented || event.button !== 0 || event.altKey
           || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-      requestedHash = link.hash;
-      setActiveSection(link === compactName ? '' : link.hash);
+      if (link === compactName) {
+        event.preventDefault();
+        const { hash, pathname, search } = window.location;
+        if (hash) window.history.pushState(null, '', pathname + search);
+        window.scrollTo({ top: 0 });
+      }
+
+      requestedSection = link.hash;
+      setActiveSection(requestedSection);
     });
   }
   document.addEventListener('scrollend', () => {
-    requestedHash = undefined;
+    requestedSection = undefined;
     scheduleRender();
   });
   window.addEventListener('scroll', scheduleRender, { passive: true });
   window.addEventListener('resize', scheduleRender);
   window.addEventListener('pageshow', scheduleRender);
   window.addEventListener('hashchange', () => {
-    if (window.location.hash !== requestedHash) requestedHash = undefined;
+    if (window.location.hash !== requestedSection) requestedSection = undefined;
     scheduleRender();
   });
   reducedMotion.addEventListener('change', scheduleRender);
