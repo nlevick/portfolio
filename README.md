@@ -1,14 +1,27 @@
 [![publish](https://github.com/nlevick/portfolio/actions/workflows/publish.yml/badge.svg)](https://github.com/nlevick/portfolio/actions/workflows/publish.yml)
-# Home Page v0.1
 
 [https://nlevick.github.io/portfolio/](https://nlevick.github.io/portfolio/)
 
-## Running Locally
+## Run Locally
 
-Run the development server:
+Use Node.js 24 and npm. Install the locked dependencies and start Vite.
 
 ```bash
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in browser
+Open [the development site](http://localhost:5173/portfolio/).
+
+## Checking and Previewing the Build
+
+Run the type check and tests, then build and serve the production files in `dist/`.
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
+
+Open [the production preview](http://localhost:4173/portfolio/). The preview uses the same `/portfolio/` base path as GitHub Pages.
