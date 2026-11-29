@@ -5,7 +5,7 @@
   display: flex;
   align-items: end;
   min-height: 100svh;
-  padding-block-end: var(--footer-height);
+  padding-block-end: calc(var(--footer-height) + var(--footer-fade-overhang));
   overflow: clip;
 }
 

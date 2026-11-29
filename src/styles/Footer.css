@@ -14,7 +14,7 @@
 .site-footer::before {
   position: absolute;
   z-index: -1;
-  inset: -1.5rem 0 0;
+  inset: calc(-1 * var(--footer-fade-overhang)) 0 0;
   background: linear-gradient(
     to top,
     rgb(var(--chrome-edge-rgb) / 0.98) 0 45%,
