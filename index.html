@@ -7,13 +7,27 @@
   <title>Nathan Levick · Frontend Engineer</title>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="preload" href="/media/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/src/theme.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface-page: #061921;
+      background: var(--surface-page);
+    }
+
+    @media (scripting: enabled) {
+      :root:not([data-page-ready]) body { visibility: hidden; }
+    }
+  </style>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelector('.masthead').setAttribute('data-enhanced', '')
-      document.querySelector('.waterline').setAttribute('data-enhanced', '')
-    })
+    window.addEventListener('error', (event) => {
+      const target = event.target;
+      if ((target instanceof HTMLLinkElement && target.rel === 'stylesheet')
+          || (target instanceof HTMLScriptElement && target.type === 'module')) {
+        document.documentElement.setAttribute('data-page-ready', '');
+      }
+    }, true);
   </script>
+  <link rel="stylesheet" href="/src/theme.css">
 </head>
 <body>
   <header class="masthead">
@@ -257,199 +271,6 @@
     </div>
     <p class="copyright">© 2026</p>
   </footer>
-  <script>
-    const masthead = document.querySelector('.masthead')
-    const identity = document.querySelector('.hero-identity')
-    const heroName = identity.querySelector('.hero-name')
-    const tagline = identity.querySelector('p')
-    const compactName = document.querySelector('.compact-name')
-    const hero = document.getElementById('top')
-    const work = document.getElementById('work')
-    const about = document.getElementById('about')
-    const aboutTitle = about.querySelector('#about-title span')
-    const depthTextures = document.querySelector('.depth-textures')
-    const depthMotif = depthTextures.querySelector('.depth-motif')
-    const marker = document.getElementById('waterline-marker')
-    const navLinks = [...document.querySelectorAll('.site-nav a')]
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-    const wave = document.querySelector('.waterline')
-    const skyWavePosition = document.getElementById('sky-wave-position')
-    const skyGrain = document.querySelector('.sky-grain')
-    const waveToggle = document.querySelector('.wave-toggle')
-    const openWorkflow = document.getElementById('open-workflow')
-    const workflowDialog = document.querySelector('.video-dialog')
-    const workflowVideo = workflowDialog.querySelector('video')
-
-    function clamp(value) {
-      return Math.min(1, Math.max(0, value))
-    }
-
-    let activeSection
-    function renderScrollState() {
-      const heroHeight = hero.offsetHeight
-      const headerHeight = masthead.offsetHeight
-      const waveTop = marker.getBoundingClientRect().top
-      const compactAt = Math.min(250, heroHeight * .34)
-      const fade = reducedMotion.matches ? Number(scrollY >= 60) : clamp(scrollY / compactAt)
-      const navProgress = reducedMotion.matches
-        ? fade
-        : clamp((scrollY - compactAt) / Math.min(190, heroHeight * .24))
-      const surfaceReveal = reducedMotion.matches
-        ? Number(waveTop <= headerHeight)
-        : clamp((headerHeight + 150 - waveTop) / 270)
-      const sectionOffset = headerHeight + 2
-      const section = about.getBoundingClientRect().top <= sectionOffset
-        ? '#about'
-        : work.getBoundingClientRect().top <= sectionOffset ? '#work' : ''
-
-      masthead.style.setProperty('--hero-visibility', 1 - fade)
-      masthead.style.setProperty('--nav-progress', navProgress)
-      masthead.style.setProperty('--surface-visibility', surfaceReveal)
-
-      const navSettled = navProgress === 1
-      masthead.toggleAttribute('data-nav-settled', navSettled)
-      if (!navSettled && document.activeElement === compactName) {
-        navLinks[0].focus({ preventScroll: true })
-      }
-      compactName.inert = !navSettled
-
-      if (activeSection !== section) {
-        for (const link of navLinks) {
-          if (link.hash === section) link.setAttribute('aria-current', 'location')
-          else link.removeAttribute('aria-current')
-        }
-        activeSection = section
-      }
-    }
-
-    let frame = 0
-    function scheduleRender() {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        renderScrollState()
-      })
-    }
-
-    function fitHeroName() {
-      heroName.style.removeProperty('--name-scale')
-      const targetWidth = tagline.getBoundingClientRect().width
-      const nameWidth = heroName.getBoundingClientRect().width
-      if (!targetWidth || !nameWidth) return
-
-      const fontSize = parseFloat(getComputedStyle(heroName).fontSize)
-      heroName.style.setProperty('--name-size', fontSize * targetWidth / nameWidth + 'px')
-      // Correct the last fraction of the width after the browser lays out the new font size.
-      heroName.style.setProperty('--name-scale', targetWidth / heroName.getBoundingClientRect().width)
-    }
-
-    function paintSkyGrain({ width, height }) {
-      if (!width || !height) return
-      const context = skyGrain.getContext('2d')
-      if (!context) return
-
-      const scale = Math.min(window.devicePixelRatio, 2)
-      skyGrain.width = Math.ceil(width * scale)
-      skyGrain.height = Math.ceil(height * scale)
-      context.scale(scale, scale)
-
-      const brush = document.createElement('canvas')
-      brush.width = brush.height = 24
-      const stamp = brush.getContext('2d')
-      const gradient = stamp.createRadialGradient(12, 12, 0, 12, 12, 12)
-      gradient.addColorStop(0, '#b1dcec')
-      gradient.addColorStop(.38, '#b1dcecad')
-      gradient.addColorStop(1, '#b1dcec00')
-      stamp.fillStyle = gradient
-      stamp.fillRect(0, 0, 24, 24)
-
-      // Scatter once over the full canvas. A fixed seed keeps the field stable on reload.
-      let seed = 6947
-      function random() {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-        return seed / 4294967296
-      }
-
-      const dotCount = Math.round(width * height / 800)
-      for (let index = 0; index < dotCount; index++) {
-        const x = random() * width
-        const y = random() * height
-        const radius = random() < .08 ? 1.85 + random() * .8 : 1 + random() * .58
-        const verticalRadius = radius * 1.12
-        context.globalAlpha = .21 + random() * .21
-        context.drawImage(brush, x - radius, y - verticalRadius, radius * 2, verticalRadius * 2)
-      }
-    }
-
-    function alignSkyToWave() {
-      const heroBox = hero.getBoundingClientRect()
-      const waveBox = wave.getBoundingClientRect()
-      if (!heroBox.height) return
-
-      // Map the waterline viewBox to the mask's coordinates across the full hero.
-      const scale = waveBox.height / heroBox.height / 32
-      const top = (waveBox.top - heroBox.top) / heroBox.height - 24 * scale
-      skyWavePosition.setAttribute('transform', `matrix(${1 / 150} 0 0 ${scale} 0 ${top})`)
-    }
-
-    function alignDepthToAbout() {
-      const texture = depthTextures.getBoundingClientRect()
-      const title = aboutTitle.getBoundingClientRect()
-      if (!texture.width || !texture.height) return
-
-      // Keep a band edge aligned with the trailing part of the About title.
-      const x = (title.left + title.width * .88 - texture.left) / texture.width * 1440 - 220
-      const y = (title.top + title.height * .55 - texture.top) / texture.height * 1320 - 920
-      depthMotif.setAttribute('transform', `translate(${x} ${y})`)
-    }
-
-    function measureIdentity() {
-      fitHeroName()
-      masthead.style.setProperty('--hero-height', identity.offsetHeight + 'px')
-      scheduleRender()
-    }
-
-    const grainObserver = new ResizeObserver(([entry]) => paintSkyGrain(entry.contentRect))
-    grainObserver.observe(skyGrain)
-
-    const waveObserver = new ResizeObserver(alignSkyToWave)
-    waveObserver.observe(wave)
-    waveObserver.observe(hero)
-    alignSkyToWave()
-
-    const depthObserver = new ResizeObserver(alignDepthToAbout)
-    depthObserver.observe(depthTextures)
-    depthObserver.observe(about)
-    depthObserver.observe(aboutTitle)
-    alignDepthToAbout()
-
-    const identityObserver = new ResizeObserver(() => requestAnimationFrame(measureIdentity))
-    identityObserver.observe(tagline)
-    document.fonts.ready.then(measureIdentity)
-
-    window.addEventListener('scroll', scheduleRender, { passive: true })
-    window.addEventListener('resize', scheduleRender)
-    window.addEventListener('pageshow', scheduleRender)
-    window.addEventListener('hashchange', scheduleRender)
-    reducedMotion.addEventListener('change', scheduleRender)
-    waveToggle.hidden = false
-    waveToggle.addEventListener('click', () => {
-      const paused = wave.toggleAttribute('data-paused')
-      const label = paused ? 'Play wave' : 'Pause wave'
-      waveToggle.setAttribute('aria-label', label)
-      waveToggle.title = label
-    })
-    openWorkflow.disabled = false
-    openWorkflow.addEventListener('click', () => {
-      workflowDialog.showModal()
-      workflowVideo.play().catch(() => {})
-    })
-    workflowDialog.addEventListener('close', () => {
-      workflowVideo.pause()
-      openWorkflow.focus({ preventScroll: true })
-    })
-    measureIdentity()
-    renderScrollState()
-  </script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

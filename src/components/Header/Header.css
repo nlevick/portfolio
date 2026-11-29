@@ -110,6 +110,10 @@
   pointer-events: auto;
 }
 
+:root:not([data-page-ready]) :is(.compact-name, .site-nav .control) {
+  transition: none;
+}
+
 @media (max-width: 32rem) {
   .tagline {
     font-size: clamp(1.2rem, 5.2vw, 1.65rem);
