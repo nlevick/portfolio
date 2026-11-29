@@ -1,0 +1,127 @@
+.masthead {
+  --hero-start: clamp(3.5rem, 15svh, 10rem);
+  --hero-height: 7.75rem;
+  --intro-rise: clamp(1.5rem, 7svh, 4rem);
+  --hero-visibility: 1;
+  --nav-progress: 0;
+  --surface-visibility: 0;
+  --nav-arrival: 0.75rem;
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: var(--header-height);
+  pointer-events: none;
+}
+
+.masthead[data-enhanced] {
+  position: sticky;
+  inset: 0 auto auto;
+  margin-block-end: calc(-1 * var(--header-height));
+}
+
+.masthead::before {
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--chrome-edge-rgb) / 0.98) 0 36%,
+    rgb(var(--chrome-edge-rgb) / 0.74) 58%,
+    rgb(var(--chrome-edge-rgb) / 0.21) 82%,
+    transparent
+  );
+  opacity: var(--surface-visibility);
+  content: '';
+}
+
+.hero-identity {
+  position: absolute;
+  inset: var(--hero-start) var(--gutter) auto;
+  display: grid;
+  justify-items: center;
+  transform: translateY(calc((var(--hero-visibility) - 1) * var(--intro-rise)));
+  opacity: var(--hero-visibility);
+  text-align: center;
+  text-shadow: 1px 0 6px var(--surface-page);
+}
+
+.hero-name {
+  width: max-content;
+  transform: scaleX(var(--name-scale, 1));
+  color: var(--text-strong);
+  font-size: var(--name-size, clamp(2rem, 8vw, 4.5rem));
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tagline {
+  width: max-content;
+  max-width: 100%;
+  margin-block-start: 0.35rem;
+  color: var(--interaction-accent);
+  font-size: clamp(1.18rem, 4.3vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.tag-line {
+  white-space: nowrap;
+}
+
+.compact-name {
+  position: absolute;
+  inset: var(--nav-arrival) auto auto var(--header-gutter);
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.4rem;
+  color: var(--text-strong);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  transition: opacity 230ms ease, visibility 230ms ease;
+}
+
+.compact-name svg {
+  width: 1.625rem;
+  height: auto;
+  fill: currentColor;
+}
+
+.masthead[data-nav-settled] .compact-name {
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-nav {
+  --nav-start: calc(var(--hero-start) + var(--hero-height) + 1.1rem + (var(--hero-visibility) - 1) * var(--intro-rise));
+
+  position: absolute;
+  inset-block-start: calc(var(--nav-start) + (var(--nav-arrival) - var(--nav-start)) * var(--nav-progress));
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+@media (max-width: 32rem) {
+  .tagline {
+    font-size: clamp(1.2rem, 5.2vw, 1.65rem);
+  }
+
+  .tag-line {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compact-name {
+    transition: none;
+  }
+}

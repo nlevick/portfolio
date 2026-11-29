@@ -1,0 +1,163 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  grid-area: home;
+  display: flex;
+  align-items: end;
+  min-height: 100svh;
+  padding-block-end: var(--footer-height);
+  overflow: clip;
+}
+
+.hero-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 67% 58%, #29666995, transparent 72%),
+    radial-gradient(ellipse at 22% 82%, #217e8140, transparent 58%),
+    linear-gradient(150deg, #15323e, #102e39 50%, #0c2531);
+  mask: url(#sky-edge);
+  pointer-events: none;
+}
+
+.sky-texture {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse at 50% 22%, #0006 5%, #000b 40%, #000 79%);
+}
+
+.sky-grain {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waterline {
+  position: relative;
+  width: 100%;
+  height: clamp(12rem, 44svh, 32rem);
+}
+
+.waterline > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.waterline use {
+  animation-duration: 12s;
+  animation-timing-function: cubic-bezier(0.55, 0.5, 0.45, 0.5);
+  animation-iteration-count: infinite;
+}
+
+@keyframes drift {
+  from { transform: translateX(-88px); }
+  to { transform: translateX(88px); }
+}
+
+.waterline .wave-counter {
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+.waterline .wave-echo {
+  animation-duration: 19s;
+}
+
+.waterline[data-paused] use {
+  animation-play-state: paused;
+}
+
+.water-body {
+  fill: var(--water-fill);
+  opacity: 0.79;
+}
+
+.water-foam {
+  fill: var(--water-foam);
+  opacity: 0.58;
+}
+
+.water-shadow {
+  fill: var(--water-shadow);
+}
+
+.water-mark {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.wave-crest {
+  stroke: var(--water-foam);
+  stroke-width: 1.15;
+  opacity: 0.61;
+}
+
+.wave-counter-ribbon {
+  stroke: #419f99;
+  stroke-width: 8;
+  opacity: 0.2;
+}
+
+.wave-counter-line {
+  stroke: #a6f5e2;
+  stroke-width: 1.85;
+  opacity: 0.83;
+}
+
+.wave-echo {
+  stroke: #568f91;
+  stroke-width: 1.1;
+  opacity: 0.46;
+}
+
+#waterline-marker {
+  position: absolute;
+  inset: 44% auto auto 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.wave-toggle {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--header-gutter) 0.625rem auto;
+  width: 2.75rem;
+  padding-inline: 0;
+}
+
+.wave-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+
+.wave-toggle .play-icon,
+.waterline[data-paused] .pause-icon {
+  display: none;
+}
+
+.waterline[data-paused] .play-icon {
+  display: block;
+}
+
+@media (max-width: 46rem) {
+  .waterline {
+    height: max(9rem, 30svh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waterline[data-enhanced] use {
+    animation-name: drift;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-toggle {
+    display: none;
+  }
+}
