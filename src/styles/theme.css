@@ -92,7 +92,7 @@ a:hover {
 }
 
 .content {
-  width: min(100%, 72rem);
+  width: min(100%, 56rem);
   margin-inline: auto;
 }
 
@@ -123,6 +123,10 @@ a:hover {
 @media (max-width: 46rem) and (max-height: 39rem) {
   :root {
     --footer-height: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+
+  .section {
+    padding-inline: 0.75rem;
   }
 
   .section-title {

@@ -6,10 +6,6 @@
   padding-block: clamp(0.5rem, 2svh, 1.25rem) clamp(0.75rem, 2.5svh, 1.5rem);
 }
 
-.work .content {
-  width: min(100%, 56rem);
-}
-
 .projects {
   display: grid;
   gap: clamp(0.6rem, 1svh, 0.9rem);
@@ -209,8 +205,8 @@ button.preview:disabled .preview-play {
 }
 
 @media (max-width: 46rem) and (max-height: 39rem) {
-  .work.section {
-    padding: 0.25rem 0.75rem 0.45rem;
+  .work {
+    padding-block: 0.25rem 0.45rem;
   }
 
   .projects {

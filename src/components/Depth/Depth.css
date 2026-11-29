@@ -64,6 +64,5 @@
 }
 
 .about .copy {
-  max-width: 43rem;
   font-size: clamp(1.1rem, 2.5vw, 1.32rem);
 }
