@@ -1,6 +1,6 @@
 .control {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: var(--control-size);
   align-items: center;
   justify-content: center;
   padding-inline: clamp(0.875rem, 4vw, 2rem);
@@ -29,7 +29,7 @@
 }
 
 .icon-control {
-  width: 2.75rem;
+  width: var(--control-size);
   padding-inline: 0;
 }
 

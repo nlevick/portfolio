@@ -54,7 +54,7 @@
 .about {
   grid-area: about;
   display: grid;
-  min-height: calc(100svh - var(--header-height) - var(--footer-height));
+  min-height: var(--section-min-height);
   align-content: center;
   padding-block: clamp(2.75rem, 8svh, 6rem);
 }

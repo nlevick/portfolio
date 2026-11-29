@@ -33,8 +33,8 @@
 
 .footer-links a {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control-size);
+  height: var(--control-size);
   place-items: center;
   color: var(--footer-icon);
   transition: transform 250ms ease-in-out;
@@ -58,7 +58,7 @@
 @media (min-width: 46rem) {
   .copyright {
     position: absolute;
-    inset: auto var(--header-gutter) calc(0.75rem + env(safe-area-inset-bottom)) auto;
+    inset: auto var(--edge-gutter) calc(0.75rem + env(safe-area-inset-bottom)) auto;
   }
 }
 

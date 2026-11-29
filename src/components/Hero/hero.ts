@@ -1,6 +1,7 @@
 export function initHero() {
   const hero = document.getElementById('top');
   const wave = hero?.querySelector<HTMLElement>('.waterline');
+  const waveSvg = wave?.querySelector<SVGSVGElement>(':scope > svg');
   const skyWavePosition = document.getElementById('sky-wave-position');
   const skyGrain = hero?.querySelector<HTMLCanvasElement>('.sky-grain');
   const waveToggle = wave?.querySelector<HTMLButtonElement>('.wave-toggle');
@@ -51,14 +52,17 @@ export function initHero() {
   };
 
   const alignSkyToWave = () => {
+    const viewBox = waveSvg?.viewBox?.baseVal;
     const heroBox = hero.getBoundingClientRect();
     const waveBox = wave.getBoundingClientRect();
-    if (!heroBox.height) return;
+    if (!viewBox?.width || !viewBox.height || !heroBox.height) return;
 
-    // The waterline viewBox starts at y=24 and spans 150 by 32 SVG units.
-    const scale = waveBox.height / heroBox.height / 32;
-    const top = (waveBox.top - heroBox.top) / heroBox.height - 24 * scale;
-    skyWavePosition.setAttribute('transform', `matrix(${1 / 150} 0 0 ${scale} 0 ${top})`);
+    // The sky mask uses coordinates normalized to the hero box.
+    const scaleX = 1 / viewBox.width;
+    const scaleY = waveBox.height / heroBox.height / viewBox.height;
+    const left = -viewBox.x * scaleX;
+    const top = (waveBox.top - heroBox.top) / heroBox.height - viewBox.y * scaleY;
+    skyWavePosition.setAttribute('transform', `matrix(${scaleX} 0 0 ${scaleY} ${left} ${top})`);
   };
 
   new ResizeObserver(([entry]) => paintSkyGrain(entry.contentRect)).observe(skyGrain);

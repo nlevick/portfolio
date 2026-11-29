@@ -34,14 +34,20 @@ export function initHeader() {
     const headerHeight = masthead.offsetHeight;
     const waveTop = marker.getBoundingClientRect().top;
     const compactAt = Math.min(250, heroHeight * 0.34);
+    const reducedMotionCompactAt = 60;
+    const navTravel = Math.min(190, heroHeight * 0.24);
+    const surfaceRevealStart = headerHeight + 150;
+    const surfaceRevealDistance = 270;
     const scroll = window.scrollY;
-    const fade = reducedMotion.matches ? Number(scroll >= 60) : clamp(scroll / compactAt);
+    const fade = reducedMotion.matches
+      ? Number(scroll >= reducedMotionCompactAt)
+      : clamp(scroll / compactAt);
     const navProgress = reducedMotion.matches
       ? fade
-      : clamp((scroll - compactAt) / Math.min(190, heroHeight * 0.24));
+      : clamp((scroll - compactAt) / navTravel);
     const surfaceReveal = reducedMotion.matches
       ? Number(waveTop <= headerHeight)
-      : clamp((headerHeight + 150 - waveTop) / 270);
+      : clamp((surfaceRevealStart - waveTop) / surfaceRevealDistance);
     const sectionOffset = headerHeight + 2;
     const { scrollHeight, clientHeight } = document.documentElement;
     const atPageEnd = scroll > 0 && scroll >= scrollHeight - clientHeight - 1;
@@ -87,7 +93,7 @@ export function initHeader() {
 
   const measureIdentity = () => {
     fitHeroName();
-    masthead.style.setProperty('--hero-height', `${identity.offsetHeight}px`);
+    masthead.style.setProperty('--hero-identity-height', `${identity.offsetHeight}px`);
     scheduleRender();
   };
 

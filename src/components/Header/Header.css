@@ -1,6 +1,6 @@
 .masthead {
   --hero-start: clamp(3.5rem, 15svh, 10rem);
-  --hero-height: 7.75rem;
+  --hero-identity-height: 7.75rem;
   --intro-rise: clamp(1.5rem, 7svh, 4rem);
   --hero-visibility: 1;
   --nav-progress: 0;
@@ -73,10 +73,10 @@
 
 .compact-name {
   position: absolute;
-  inset: var(--nav-arrival) auto auto var(--header-gutter);
+  inset: var(--nav-arrival) auto auto var(--edge-gutter);
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control-size);
+  height: var(--control-size);
   place-items: center;
   border-radius: 0.4rem;
   color: var(--text-strong);
@@ -98,7 +98,7 @@
 }
 
 .site-nav {
-  --nav-start: calc(var(--hero-start) + var(--hero-height) + 1.1rem + (var(--hero-visibility) - 1) * var(--intro-rise));
+  --nav-start: calc(var(--hero-start) + var(--hero-identity-height) + 1.1rem + (var(--hero-visibility) - 1) * var(--intro-rise));
 
   position: absolute;
   inset-block-start: calc(var(--nav-start) + (var(--nav-arrival) - var(--nav-start)) * var(--nav-progress));

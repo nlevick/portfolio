@@ -1,9 +1,9 @@
-@import './components/Button.css';
-@import './components/Header/Header.css';
-@import './components/Hero/Hero.css';
-@import './components/Depth/Depth.css';
-@import './components/Work/Work.css';
-@import './components/Footer.css';
+@import './Control.css';
+@import '../components/Header/Header.css';
+@import '../components/Hero/Hero.css';
+@import '../components/Depth/Depth.css';
+@import '../components/Work/Work.css';
+@import './Footer.css';
 
 @font-face {
   font-family: Inter;
@@ -21,6 +21,7 @@
   --text-soft: #c1d9dc;
   --interaction-accent: #85f5df;
   --interaction-glow-rgb: 109 232 213;
+  --control-size: 2.75rem;
   --control-surface: linear-gradient(180deg, #122e43, #0b1c2e);
   --control-hover: #123449;
   --control-edge: rgb(var(--interaction-glow-rgb) / 0.48);
@@ -33,8 +34,9 @@
   --footer-text: color-mix(in srgb, var(--text-soft) 76%, var(--water-shadow));
 
   --header-height: 4.25rem;
-  --header-gutter: clamp(0.875rem, 3vw, 3rem);
+  --edge-gutter: clamp(0.875rem, 3vw, 3rem);
   --footer-height: calc(4.75rem + env(safe-area-inset-bottom));
+  --section-min-height: calc(100svh - var(--header-height) - var(--footer-height));
   --gutter: clamp(1rem, 5vw, 4rem);
 
   color: var(--text-soft);
