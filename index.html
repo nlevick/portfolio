@@ -407,6 +407,119 @@
                 I built a spacebar toggle shortcut so pathologists could pan by
                 moving the mouse alone, without a click or drag.
               </p>
+              <figure
+                class="comparison"
+                aria-label="Panning comparison"
+                aria-describedby="comparison-description"
+              >
+                <div id="comparison-description" class="comparison-description">
+                  Two ways to pan the same slide. For click and drag, hold the
+                  left mouse button while moving the mouse. For drag-free
+                  panning, tap Space to start, move the mouse with all buttons
+                  released, then tap Space again to restore the previous tool.
+                </div>
+                <div class="comparison-inner">
+                  <div class="comparison-tracks">
+                    <div class="comparison-track">
+                      <div id="click-drag-label" class="comparison-track-name">
+                        Click and drag
+                      </div>
+                      <div class="comparison-input">
+                        <span class="comparison-cue">
+                          <span
+                            class="comparison-mouse is-held"
+                            aria-hidden="true"
+                          ></span>
+                          Hold + move
+                        </span>
+                      </div>
+                      <video
+                        class="comparison-video"
+                        aria-labelledby="click-drag-label"
+                        data-source="%BASE_URL%media/process-click-and-drag.webm"
+                        poster="/media/process-click-and-drag.webp"
+                        width="832"
+                        height="514"
+                        preload="none"
+                        playsinline
+                        muted
+                      ></video>
+                    </div>
+                    <div class="comparison-track">
+                      <div id="drag-free-label" class="comparison-track-name">
+                        Drag-free panning
+                      </div>
+                      <div class="comparison-input">
+                        <span class="comparison-cue">
+                          <span
+                            class="comparison-mouse"
+                            aria-hidden="true"
+                          ></span>
+                          Move only
+                        </span>
+                        <span class="comparison-cue">
+                          <kbd class="comparison-keycap">Space</kbd> Toggle
+                        </span>
+                      </div>
+                      <video
+                        class="comparison-video"
+                        aria-labelledby="drag-free-label"
+                        data-source="%BASE_URL%media/process-drag-free-panning.webm"
+                        poster="/media/process-drag-free-panning.webp"
+                        width="832"
+                        height="514"
+                        preload="none"
+                        playsinline
+                        muted
+                      ></video>
+                    </div>
+                  </div>
+                  <div class="comparison-controls" hidden>
+                    <button
+                      class="control icon-control comparison-play"
+                      type="button"
+                      aria-label="Play both videos"
+                      title="Play both videos"
+                    >
+                      <svg
+                        data-icon="play"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                      >
+                        <use href="/icons/play.svg#icon" />
+                      </svg>
+                      <svg
+                        data-icon="pause"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        hidden
+                      >
+                        <use href="/icons/pause.svg#icon" />
+                      </svg>
+                      <svg
+                        data-icon="replay"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        hidden
+                      >
+                        <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5" />
+                      </svg>
+                    </button>
+                    <progress
+                      class="comparison-progress"
+                      aria-label="Comparison playback progress"
+                      value="0"
+                      max="6.6"
+                    ></progress>
+                  </div>
+                  <div class="comparison-status" role="status"></div>
+                </div>
+              </figure>
             </section>
             <section class="process-step" aria-labelledby="process-iterate">
               <h4 id="process-iterate">Iterate</h4>
