@@ -22,6 +22,9 @@
   --interaction-accent: #85f5df;
   --interaction-glow-rgb: 109 232 213;
   --control-size: 2.75rem;
+  --control-press-offset: 1px;
+  --control-press-duration: 70ms;
+  --control-release-duration: 150ms;
   --control-surface: linear-gradient(180deg, #122e43, #0b1c2e);
   --control-hover: #123449;
   --control-edge: rgb(var(--interaction-glow-rgb) / 0.48);

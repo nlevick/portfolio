@@ -12,6 +12,7 @@
 }
 
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(5.75rem, 35%, 13rem);
   grid-template-rows: auto auto auto;
@@ -27,8 +28,28 @@
   box-shadow: 0 12px 24px -16px #000b;
 }
 
+.project::before {
+  position: absolute;
+  inset: -1px 8% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--interaction-glow-rgb) / 0.52), transparent);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
 .project:focus-within {
   border-color: var(--control-edge);
+}
+
+.project:has(:focus-visible)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .project:has(:is(a, button:enabled):hover)::before {
+    opacity: 1;
+  }
 }
 
 .project-title {
@@ -107,9 +128,18 @@ button.preview:disabled .preview-play {
   display: none;
 }
 
-.preview:is(:hover, :focus-visible) .preview-play {
-  background: var(--control-hover);
+button.preview:is(:hover, :focus-visible) {
+  border-color: var(--control-edge);
+}
+
+button.preview:is(:hover, :focus-visible) .preview-play {
+  border-color: var(--interaction-accent);
+  box-shadow: var(--control-shadow), 0 0 0 2px rgb(var(--interaction-glow-rgb) / 0.13);
   color: var(--interaction-accent);
+}
+
+button.preview:active .preview-play {
+  box-shadow: inset 0 2px 5px #0005;
 }
 
 .project-actions {
@@ -156,6 +186,45 @@ button.preview:disabled .preview-play {
   width: 100%;
   height: auto;
   max-height: 80svh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project::before {
+    transition: opacity 200ms ease-out;
+  }
+
+  button.preview {
+    transition: border-color 150ms ease;
+  }
+
+  .preview-play {
+    transition: color 150ms ease, border-color 150ms ease, box-shadow 150ms ease,
+      translate var(--control-release-duration) ease-out;
+  }
+
+  button.preview:active .preview-play {
+    translate: 0 var(--control-press-offset);
+    transition-duration: 150ms, 150ms, var(--control-press-duration), var(--control-press-duration);
+  }
+
+  .video-dialog[open] {
+    animation: video-dialog-arrive 180ms ease-out;
+  }
+
+  .video-dialog[open]::backdrop {
+    animation: video-backdrop-in 180ms ease-out;
+  }
+}
+
+@keyframes video-dialog-arrive {
+  from {
+    opacity: 0.82;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+
+@keyframes video-backdrop-in {
+  from { opacity: 0; }
 }
 
 @media (width > 46rem) {
