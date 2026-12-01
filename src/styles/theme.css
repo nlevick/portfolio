@@ -3,6 +3,7 @@
 @import '../components/Hero/Hero.css';
 @import '../components/Depth/Depth.css';
 @import '../components/Work/Work.css';
+@import '../components/Process/Process.css';
 @import './Footer.css';
 
 @font-face {
@@ -62,7 +63,7 @@ main {
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'home' 'work' 'about';
+  grid-template-areas: 'home' 'work' 'process' 'about';
   padding-block-end: var(--footer-height);
 }
 

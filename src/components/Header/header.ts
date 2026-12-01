@@ -7,12 +7,14 @@ export function initHeader() {
   const navLinks = masthead?.querySelectorAll<HTMLAnchorElement>('.site-nav a');
   const hero = document.getElementById('top');
   const work = document.getElementById('work');
+  const process = document.getElementById('process');
   const about = document.getElementById('about');
   const marker = document.getElementById('waterline-marker');
 
   if (!masthead || !identity || !heroName || !tagline || !compactName || !navLinks?.length
-      || !hero || !work || !about || !marker) return;
+      || !hero || !work || !process || !about || !marker) return;
 
+  const sections = [about, process, work];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let activeSection: string | undefined;
@@ -51,9 +53,10 @@ export function initHeader() {
     const sectionOffset = headerHeight + 2;
     const { scrollHeight, clientHeight } = document.documentElement;
     const atPageEnd = scroll > 0 && scroll >= scrollHeight - clientHeight - 1;
-    const section = atPageEnd || about.getBoundingClientRect().top <= sectionOffset
-      ? '#about'
-      : work.getBoundingClientRect().top <= sectionOffset ? '#work' : '';
+    const current = atPageEnd
+      ? about
+      : sections.find((section) => section.getBoundingClientRect().top <= sectionOffset);
+    const section = current ? `#${current.id}` : '';
 
     masthead.style.setProperty('--hero-visibility', String(1 - fade));
     masthead.style.setProperty('--nav-progress', String(navProgress));

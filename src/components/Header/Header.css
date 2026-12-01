@@ -128,6 +128,28 @@
   }
 }
 
+@media (max-width: 35rem) {
+  .site-nav {
+    inset-inline-start: calc(50% + (50% - var(--edge-gutter)) * var(--nav-progress));
+    gap: 0.3rem;
+    transform: translateX(calc(-50% - 50% * var(--nav-progress)));
+  }
+
+  .site-nav .control {
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-nav {
+    gap: 0.24rem;
+  }
+
+  .site-nav .control {
+    padding-inline: 0.42rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .compact-name {
     transition: none;
