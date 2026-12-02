@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { assembleHtml } from './scripts/assemble-html';
 
-const page = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
+const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 test('the main landmark orders Home, Work, Process, and About and the header links to each', () => {
   expect(page.querySelectorAll('main')).toHaveLength(1);

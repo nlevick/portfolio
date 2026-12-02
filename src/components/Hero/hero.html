@@ -1,0 +1,98 @@
+<section id="top" class="hero" aria-label="Home">
+  <div class="hero-sky" aria-hidden="true">
+    <div class="sky-texture">
+      <canvas class="sky-grain"></canvas>
+    </div>
+  </div>
+  <div class="waterline">
+    <svg
+      aria-hidden="true"
+      viewBox="0 24 150 32"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <path
+          id="wave-line"
+          vector-effect="non-scaling-stroke"
+          d="M-336 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18 58-18 88-18 58 18 88 18 58-18 88-18 58 18 88 18"
+        />
+        <path
+          id="gentle-wave"
+          d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v70h-352z"
+        />
+        <mask
+          id="sky-edge"
+          maskUnits="objectBoundingBox"
+          maskContentUnits="objectBoundingBox"
+          mask-type="luminance"
+        >
+          <rect width="1" height="1" fill="white" />
+          <g
+            id="sky-wave-position"
+            transform="matrix(.006666667 0 0 .01375 0 .2475)"
+          >
+            <use href="#gentle-wave" x="48" y="6.5" fill="black" />
+          </g>
+        </mask>
+        <mask
+          id="ribbon-edge"
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="24"
+          width="150"
+          height="32"
+          mask-type="luminance"
+        >
+          <rect y="24" width="150" height="32" fill="white" />
+          <use href="#gentle-wave" x="48" y="6.5" fill="black" />
+        </mask>
+      </defs>
+      <g mask="url(#ribbon-edge)">
+        <use href="#gentle-wave" x="48" y="0" class="water-body" />
+        <use href="#gentle-wave" x="48" y="2.5" class="water-foam" />
+        <use href="#gentle-wave" x="48" y="4.25" class="water-shadow" />
+      </g>
+      <g>
+        <use
+          href="#wave-line"
+          x="48"
+          y="2.5"
+          class="water-mark wave-crest"
+        />
+        <use
+          href="#wave-line"
+          x="13"
+          y=".5"
+          class="water-mark wave-counter wave-counter-ribbon"
+        />
+        <use
+          href="#wave-line"
+          x="13"
+          y=".5"
+          class="water-mark wave-counter wave-counter-line"
+        />
+        <use
+          href="#wave-line"
+          x="73"
+          y="7.9"
+          class="water-mark wave-echo"
+        />
+      </g>
+    </svg>
+    <span id="waterline-marker" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="control icon-control wave-toggle"
+      aria-label="Pause wave"
+      title="Pause wave"
+      hidden
+    >
+      <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24">
+        <use href="/icons/pause.svg#icon" />
+      </svg>
+      <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24">
+        <use href="/icons/play.svg#icon" />
+      </svg>
+    </button>
+  </div>
+</section>

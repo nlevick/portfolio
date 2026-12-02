@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { assembleHtml } from '../../../scripts/assemble-html';
 import { initProcessComparison } from './process-comparison';
 
-const page = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
+const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 beforeEach(() => {
   document.body.replaceChildren(

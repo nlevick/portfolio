@@ -1,0 +1,127 @@
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="content">
+    <h2 id="work-title" class="section-title">Work</h2>
+    <div class="projects">
+      <article
+        id="pathology-viewer"
+        class="project"
+        aria-labelledby="pathology-title"
+      >
+        <h3 id="pathology-title" class="project-title">
+          Digital Pathology Viewer
+        </h3>
+        <p class="copy">
+          I led frontend architecture and built the whole-slide viewer for
+          an FDA 510(k)-cleared pathology platform.
+        </p>
+        <button
+          type="button"
+          class="preview"
+          id="open-workflow"
+          aria-label="Play pathology viewer clip"
+          aria-haspopup="dialog"
+          disabled
+        >
+          <img
+            src="/media/pathology-poster.webp"
+            width="768"
+            height="432"
+            alt=""
+          />
+          <span class="preview-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon" />
+            </svg>
+          </span>
+        </button>
+        <div class="project-actions">
+          <a
+            class="control"
+            href="https://github.com/nlevick/pathology-viewer-demo"
+          >
+            Walkthrough
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+        </div>
+      </article>
+      <article id="deckgl" class="project" aria-labelledby="deck-title">
+        <h3 id="deck-title" class="project-title">
+          GPU Annotation Prototype
+        </h3>
+        <p class="copy">
+          I used deck.gl to render up to 200,000 interactive paths on an
+          OpenSeadragon viewer.
+        </p>
+        <img
+          class="preview"
+          src="/media/gpu-annotation.webp"
+          alt="Colored vector paths over a zoomed-in photograph in the prototype."
+          loading="lazy"
+        />
+        <div class="project-actions">
+          <a
+            class="control"
+            href="https://nlevick.github.io/osd-deckgl-prototype/"
+            aria-label="GPU annotation prototype live demo"
+          >
+            Live demo
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+          <a
+            class="control"
+            href="https://github.com/nlevick/osd-deckgl-prototype"
+            aria-label="GPU annotation prototype source code"
+          >
+            Code
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+        </div>
+      </article>
+      <article
+        id="stock-dashboard"
+        class="project"
+        aria-labelledby="stock-title"
+      >
+        <h3 id="stock-title" class="project-title">Stock Dashboard</h3>
+        <p class="copy">
+          I built a dashboard that links SPY and IBIT price-history rows
+          to their matching chart candles.
+        </p>
+        <img
+          class="preview"
+          src="/media/stock-dashboard.webp"
+          alt="Stock Dashboard with a history row selected and the matching candlestick pinned."
+          loading="lazy"
+        />
+        <div class="project-actions">
+          <a
+            class="control"
+            href="https://nlevick.github.io/stock-dashboard/"
+            aria-label="Stock Dashboard live demo"
+          >
+            Live demo
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+          <a
+            class="control"
+            href="https://github.com/nlevick/stock-dashboard"
+            aria-label="Stock Dashboard source code"
+          >
+            Code
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

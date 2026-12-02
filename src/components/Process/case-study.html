@@ -1,0 +1,156 @@
+<dialog
+  id="process-case-dialog"
+  class="project-dialog process-dialog"
+  aria-labelledby="process-case-title"
+  aria-describedby="process-case-product"
+>
+  <header class="process-case-header">
+    <div>
+      <p id="process-case-product" class="process-case-product">HALO AP</p>
+      <h2 id="process-case-title" class="process-case-title">
+        Drag-Free Panning
+      </h2>
+    </div>
+    <form method="dialog">
+      <button
+        class="control icon-control"
+        type="submit"
+        aria-label="Close case study"
+        autofocus
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <use href="/icons/close.svg#icon" />
+        </svg>
+      </button>
+    </form>
+  </header>
+  <section class="process-step" aria-labelledby="process-research">
+    <h3 id="process-research">Research</h3>
+    <p class="copy process-detail">
+      Pathologists reported strain when reviewing hundreds of slides per
+      day. Through interviews, it became clear that holding the mouse down
+      to pan was the literal pain point.
+    </p>
+  </section>
+  <section class="process-step" aria-labelledby="process-design">
+    <h3 id="process-design">Design &amp; Build</h3>
+    <p class="copy process-detail">
+      I built a spacebar toggle shortcut so pathologists could pan by moving
+      the mouse alone, without a click or drag.
+    </p>
+    <figure
+      class="comparison"
+      aria-label="Panning comparison"
+      aria-describedby="comparison-description"
+    >
+      <div id="comparison-description" class="comparison-description">
+        Two ways to pan the same slide. For click and drag, hold the left
+        mouse button while moving the mouse. For drag-free panning, tap
+        Space to start, move the mouse with all buttons released, then tap
+        Space again to restore the previous tool.
+      </div>
+      <div class="comparison-inner">
+        <div class="comparison-tracks">
+          <div class="comparison-track">
+            <div id="click-drag-label" class="comparison-track-name">
+              Click and drag
+            </div>
+            <div class="comparison-input">
+              <span class="comparison-cue">
+                <span
+                  class="comparison-mouse is-held"
+                  aria-hidden="true"
+                ></span>
+                Hold + move
+              </span>
+            </div>
+            <video
+              class="comparison-video"
+              aria-labelledby="click-drag-label"
+              data-source="%BASE_URL%media/process-click-and-drag.webm"
+              poster="/media/process-click-and-drag.webp"
+              width="832"
+              height="514"
+              preload="none"
+              playsinline
+              muted
+            ></video>
+          </div>
+          <div class="comparison-track">
+            <div id="drag-free-label" class="comparison-track-name">
+              Drag-Free Panning
+            </div>
+            <div class="comparison-input">
+              <span class="comparison-cue">
+                <span class="comparison-mouse" aria-hidden="true"></span>
+                Move only
+              </span>
+              <span class="comparison-cue">
+                <kbd class="comparison-keycap">Space</kbd> Toggle
+              </span>
+            </div>
+            <video
+              class="comparison-video"
+              aria-labelledby="drag-free-label"
+              data-source="%BASE_URL%media/process-drag-free-panning.webm"
+              poster="/media/process-drag-free-panning.webp"
+              width="832"
+              height="514"
+              preload="none"
+              playsinline
+              muted
+            ></video>
+          </div>
+        </div>
+        <div class="comparison-controls" hidden>
+          <button
+            class="control icon-control comparison-play"
+            type="button"
+            aria-label="Play both videos"
+            title="Play both videos"
+          >
+            <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon" />
+            </svg>
+            <svg
+              data-icon="pause"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              hidden
+            >
+              <use href="/icons/pause.svg#icon" />
+            </svg>
+            <svg
+              data-icon="replay"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              hidden
+            >
+              <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5" />
+            </svg>
+          </button>
+          <progress
+            class="comparison-progress"
+            aria-label="Comparison playback progress"
+            value="0"
+            max="6.6"
+          ></progress>
+        </div>
+        <div class="comparison-status" role="status"></div>
+      </div>
+    </figure>
+  </section>
+  <section class="process-step" aria-labelledby="process-iterate">
+    <h3 id="process-iterate">Iterate</h3>
+    <p class="copy process-detail">
+      After release, I tuned how quickly the slide stopped and how far it
+      could pan. I scaled movement to the zoom level and added a speed
+      setting pathologists could adjust.
+    </p>
+  </section>
+</dialog>

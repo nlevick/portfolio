@@ -4,7 +4,7 @@
 @import '../components/Depth/Depth.css';
 @import '../components/Work/Work.css';
 @import '../components/Process/Process.css';
-@import './Footer.css';
+@import '../components/Footer/Footer.css';
 
 @font-face {
   font-family: Inter;

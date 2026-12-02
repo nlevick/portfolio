@@ -1,0 +1,27 @@
+<dialog
+  class="project-dialog video-dialog"
+  aria-label="Pathology viewer clip"
+>
+  <form method="dialog">
+    <button
+      class="control icon-control"
+      type="submit"
+      aria-label="Close video"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <use href="/icons/close.svg#icon" />
+      </svg>
+    </button>
+  </form>
+  <video
+    controls
+    playsinline
+    preload="none"
+    poster="/media/pathology-poster.webp"
+    width="768"
+    height="432"
+    aria-label="Slide selection and contour editing"
+  >
+    <source src="/media/pathology-workflow.webm" type="video/webm" />
+  </video>
+</dialog>
