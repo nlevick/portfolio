@@ -105,13 +105,14 @@ test('one control plays, pauses, resumes, and replays both clips', async () => {
   button.click();
   expect(videos.map((video) => video.currentTime)).toEqual([0, 0]);
   expect(progress.value).toBe(0);
+  expect(comparison.hasAttribute('data-drag-held')).toBe(false);
   expect(comparison.hasAttribute('data-space-tap')).toBe(false);
   expect(comparison.hasAttribute('data-drag-free-active')).toBe(false);
   for (const { play } of playback) expect(play).toHaveBeenCalledTimes(3);
 });
 
 test('a failed start or media error stops the pair and allows retry', async () => {
-  const { button, progress, status, videos, playback } = setupComparison();
+  const { comparison, button, progress, status, videos, playback } = setupComparison();
   playback[1].play.mockRejectedValueOnce(new Error('Clip unavailable'));
 
   button.click();
@@ -127,10 +128,12 @@ test('a failed start or media error stops the pair and allows retry', async () =
 
   videos.forEach((video) => { video.currentTime = 1; });
   await nextFrame();
+  expect(comparison.hasAttribute('data-drag-held')).toBe(true);
   videos[0].dispatchEvent(new Event('error'));
   expect(label(button)).toBe('Play both videos');
   expect(status.textContent).toContain('could not play');
   expect(progress.value).toBe(0);
+  expect(comparison.hasAttribute('data-drag-held')).toBe(false);
   expect(videos.every((video) => !video.hasAttribute('src'))).toBe(true);
   for (const { pause } of playback) expect(pause).toHaveBeenCalledTimes(2);
 });
@@ -187,5 +190,30 @@ test('progress and the Space cues follow the shared playback clock', async () =>
     expect(progress.value).toBe(time);
     expect(comparison.hasAttribute('data-space-tap')).toBe(tapping);
     expect(comparison.hasAttribute('data-drag-free-active')).toBe(active);
+  }
+});
+
+test('the left button presses and releases with each drag in its own clip', async () => {
+  const { comparison, button, videos } = setupComparison();
+  const [drag, dragFree] = videos;
+  expect(comparison.hasAttribute('data-drag-held')).toBe(false);
+  button.click();
+
+  for (const [time, held] of [
+    [0.99, false],
+    [1, true],
+    [1.79, true],
+    [1.8, false],
+    [2.1, true],
+    [2.9, false],
+    [3.2, true],
+    [3.9, false],
+    [4.4, true],
+    [5.1, false],
+  ] as const) {
+    drag.currentTime = time;
+    dragFree.currentTime = time - 0.05;
+    await nextFrame();
+    expect(comparison.hasAttribute('data-drag-held')).toBe(held);
   }
 });

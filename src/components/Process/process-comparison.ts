@@ -8,6 +8,13 @@ const playbackControls = {
 
 type PlaybackState = keyof typeof playbackControls;
 
+// Seconds where the mouse click highlight is visible in the edited clip.
+const dragHoldIntervals = [
+  [1, 1.8],
+  [2.1, 2.9],
+  [3.2, 3.9],
+  [4.4, 5.1],
+];
 const spaceOn = 0.64;
 const spaceOff = 5.43;
 const keycapHighlightDuration = 0.38;
@@ -43,8 +50,10 @@ export function initProcessComparison() {
     }
   };
 
-  const updateProgress = (time: number) => {
+  const updateProgress = (time: number, dragTime = time) => {
     progress.value = time;
+    const holding = dragHoldIntervals.some(([start, end]) => dragTime >= start && dragTime < end);
+    comparison.toggleAttribute('data-drag-held', holding);
     const tapping = (time >= spaceOn && time < spaceOn + keycapHighlightDuration)
       || (time >= spaceOff && time < spaceOff + keycapHighlightDuration);
     comparison.toggleAttribute('data-space-tap', tapping);
@@ -72,7 +81,7 @@ export function initProcessComparison() {
         && leading.currentTime - time > syncTolerance) {
       leading.currentTime = time;
     }
-    updateProgress(time);
+    updateProgress(time, drag.currentTime);
     frame = requestAnimationFrame(advance);
   };
 

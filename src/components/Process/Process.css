@@ -173,26 +173,42 @@
 .comparison-mouse {
   position: relative;
   flex: none;
-  inline-size: 0.77rem;
-  block-size: 1.03rem;
+  inline-size: 1rem;
+  block-size: 1.25rem;
   overflow: hidden;
   border: 1px solid currentColor;
-  border-radius: 0.39rem;
+  border-radius: 0.46rem;
+}
+
+.comparison-mouse::before,
+.comparison-mouse::after {
+  position: absolute;
+  inset-block: 1px 52%;
+  background: currentColor;
+  opacity: 0.5;
+  content: '';
 }
 
 .comparison-mouse::before {
-  position: absolute;
-  inset: 0 0 52%;
-  border-block-end: 1px solid currentColor;
-  background: linear-gradient(90deg, transparent 44%, currentColor 44% 56%, transparent 56%);
-  content: '';
+  inset-inline: 1px calc(50% + 0.5px);
+  border-radius: 0.32rem 0.1rem 0.1rem 0.12rem;
 }
 
-.comparison-mouse.is-held::after {
-  position: absolute;
-  inset: 0 56% 52% 0;
+.comparison-mouse::after {
+  inset-inline: calc(50% + 0.5px) 1px;
+  border-radius: 0.1rem 0.32rem 0.12rem 0.1rem;
+}
+
+.comparison[data-drag-held] .comparison-track:first-child .comparison-mouse::before {
   background: var(--interaction-accent);
-  content: '';
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comparison-track:first-child .comparison-mouse::before {
+    transition: transform 70ms ease-out;
+  }
 }
 
 .comparison-keycap {
