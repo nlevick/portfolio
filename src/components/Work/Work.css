@@ -154,6 +154,7 @@ button.preview:active .preview-play {
 
 .project-actions .control {
   min-height: 2rem;
+  gap: 0.35em;
   padding-inline: 0.75rem;
   font-size: 0.84rem;
   font-weight: 550;
@@ -161,18 +162,27 @@ button.preview:active .preview-play {
   text-transform: none;
 }
 
-.video-dialog {
+.project-actions .control svg {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.project-dialog {
   width: min(54rem, calc(100% - 1.5rem));
   max-height: calc(100svh - 1rem);
-  padding: 0.5rem;
   border: 1px solid var(--card-edge);
   border-radius: 0.75rem;
   background: var(--surface-page);
   color: var(--text-strong);
 }
 
-.video-dialog::backdrop {
+.project-dialog::backdrop {
   background: rgb(2 6 23 / 0.78);
+}
+
+.video-dialog {
+  padding: 0.5rem;
 }
 
 .video-dialog form {
@@ -207,23 +217,23 @@ button.preview:active .preview-play {
     transition-duration: 150ms, 150ms, var(--control-press-duration), var(--control-press-duration);
   }
 
-  .video-dialog[open] {
-    animation: video-dialog-arrive 180ms ease-out;
+  .project-dialog[open] {
+    animation: project-dialog-arrive 180ms ease-out;
   }
 
-  .video-dialog[open]::backdrop {
-    animation: video-backdrop-in 180ms ease-out;
+  .project-dialog[open]::backdrop {
+    animation: project-dialog-backdrop-in 180ms ease-out;
   }
 }
 
-@keyframes video-dialog-arrive {
+@keyframes project-dialog-arrive {
   from {
     opacity: 0.82;
     transform: translateY(6px) scale(0.99);
   }
 }
 
-@keyframes video-backdrop-in {
+@keyframes project-dialog-backdrop-in {
   from { opacity: 0; }
 }
 

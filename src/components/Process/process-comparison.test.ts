@@ -5,7 +5,10 @@ import { initProcessComparison } from './process-comparison';
 const page = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
 
 beforeEach(() => {
-  document.body.innerHTML = page.getElementById('process')!.outerHTML;
+  document.body.replaceChildren(
+    page.getElementById('process')!.cloneNode(true),
+    page.getElementById('process-case-dialog')!.cloneNode(true),
+  );
   vi.useFakeTimers();
 });
 
@@ -16,7 +19,15 @@ afterEach(() => {
 });
 
 function setupComparison() {
-  const comparison = document.querySelector<HTMLElement>('.comparison')!;
+  const opener = document.querySelector<HTMLButtonElement>('#open-process-case')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#process-case-dialog')!;
+  const comparison = dialog.querySelector<HTMLElement>('.comparison')!;
+  Object.defineProperty(dialog, 'showModal', {
+    value: () => {
+      dialog.open = true;
+      dialog.querySelector<HTMLButtonElement>('[autofocus]')!.focus();
+    },
+  });
   const button = comparison.querySelector<HTMLButtonElement>('.comparison-play')!;
   const progress = comparison.querySelector('progress')!;
   const status = comparison.querySelector('[role="status"]')!;
@@ -31,11 +42,33 @@ function setupComparison() {
     };
   });
   initProcessComparison();
-  return { comparison, button, progress, status, videos, playback };
+  opener.click();
+
+  return { opener, dialog, comparison, button, progress, status, videos, playback };
 }
 
 const nextFrame = () => vi.advanceTimersByTimeAsync(17);
 const label = (button: HTMLButtonElement) => button.getAttribute('aria-label');
+
+test('the Case Study button opens the timeline and closing pauses playback and restores focus', async () => {
+  const { opener, dialog, button, playback } = setupComparison();
+  expect(dialog.open).toBe(true);
+  expect(document.activeElement).toBe(dialog.querySelector('[autofocus]'));
+
+  button.click();
+  await nextFrame();
+  expect(label(button)).toBe('Pause both videos');
+
+  dialog.open = false;
+  dialog.dispatchEvent(new Event('close'));
+  for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
+  expect(document.activeElement).toBe(opener);
+
+  opener.click();
+  expect(dialog.open).toBe(true);
+  expect(label(button)).toBe('Resume both videos');
+  for (const { play } of playback) expect(play).toHaveBeenCalledOnce();
+});
 
 test('one control plays, pauses, resumes, and replays both clips', async () => {
   const { comparison, button, progress, videos, playback } = setupComparison();
