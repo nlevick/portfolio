@@ -3,43 +3,38 @@
     <h2 id="work-title" class="section-title">Work</h2>
     <div class="projects">
       <article
-        id="pathology-viewer"
+        id="stock-dashboard"
         class="project"
-        aria-labelledby="pathology-title"
+        aria-labelledby="stock-title"
       >
-        <h3 id="pathology-title" class="project-title">
-          Digital Pathology Viewer
-        </h3>
+        <h3 id="stock-title" class="project-title">Stock Dashboard</h3>
         <p class="copy">
-          I led frontend architecture and built the whole-slide viewer for
-          an FDA 510(k)-cleared pathology platform.
+          I built a dashboard for exploring SPY and IBIT with interactive
+          candlestick charts, sortable price history, and simulated tick replay.
         </p>
-        <button
-          type="button"
+        <img
           class="preview"
-          id="open-workflow"
-          aria-label="Play pathology viewer clip"
-          aria-haspopup="dialog"
-          disabled
-        >
-          <img
-            src="/media/pathology-poster.webp"
-            width="768"
-            height="432"
-            alt=""
-          />
-          <span class="preview-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <use href="/icons/play.svg#icon" />
-            </svg>
-          </span>
-        </button>
+          src="/media/stock-dashboard.webp"
+          alt="Stock Dashboard with a history row selected and the matching candlestick pinned."
+          loading="lazy"
+        />
         <div class="project-actions">
           <a
             class="control"
-            href="https://github.com/nlevick/pathology-viewer-demo"
+            href="https://nlevick.github.io/stock-dashboard/"
+            aria-label="Stock Dashboard live demo"
           >
-            Walkthrough
+            Live demo
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon" />
+            </svg>
+          </a>
+          <a
+            class="control"
+            href="https://github.com/nlevick/stock-dashboard"
+            aria-label="Stock Dashboard source code"
+          >
+            Code
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/arrow-up-right.svg#icon" />
             </svg>
@@ -84,38 +79,43 @@
         </div>
       </article>
       <article
-        id="stock-dashboard"
+        id="pathology-viewer"
         class="project"
-        aria-labelledby="stock-title"
+        aria-labelledby="pathology-title"
       >
-        <h3 id="stock-title" class="project-title">Stock Dashboard</h3>
+        <h3 id="pathology-title" class="project-title">
+          Digital Pathology Viewer
+        </h3>
         <p class="copy">
-          I built a dashboard that links SPY and IBIT price-history rows
-          to their matching chart candles.
+          I led frontend architecture and built the whole-slide viewer for
+          an FDA 510(k)-cleared pathology platform.
         </p>
-        <img
+        <button
+          type="button"
           class="preview"
-          src="/media/stock-dashboard.webp"
-          alt="Stock Dashboard with a history row selected and the matching candlestick pinned."
-          loading="lazy"
-        />
+          id="open-workflow"
+          aria-label="Play pathology viewer clip"
+          aria-haspopup="dialog"
+          disabled
+        >
+          <img
+            src="/media/pathology-poster.webp"
+            width="768"
+            height="432"
+            alt=""
+          />
+          <span class="preview-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon" />
+            </svg>
+          </span>
+        </button>
         <div class="project-actions">
           <a
             class="control"
-            href="https://nlevick.github.io/stock-dashboard/"
-            aria-label="Stock Dashboard live demo"
+            href="https://github.com/nlevick/pathology-viewer-demo"
           >
-            Live demo
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
-          <a
-            class="control"
-            href="https://github.com/nlevick/stock-dashboard"
-            aria-label="Stock Dashboard source code"
-          >
-            Code
+            Walkthrough
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/arrow-up-right.svg#icon" />
             </svg>

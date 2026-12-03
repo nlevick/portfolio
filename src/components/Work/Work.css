@@ -78,15 +78,15 @@
   width: 100%;
   min-width: 0;
   height: auto;
+  min-height: var(--control-size);
   aspect-ratio: 16 / 9;
   border: 1px solid var(--card-edge);
   border-radius: clamp(0.3rem, 1vw, 0.65rem);
   background: var(--surface-page);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 button.preview {
-  min-height: var(--control-size);
   padding: 0;
   overflow: hidden;
 }
