@@ -181,14 +181,31 @@ button.preview:active .preview-play {
   background: rgb(2 6 23 / 0.78);
 }
 
+.project-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.project-dialog-header > form {
+  flex: none;
+}
+
+.project-dialog-title {
+  color: var(--text-strong);
+  font-size: clamp(1.45rem, 4.75vw, 2.2rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
 .video-dialog {
   padding: 0.5rem;
 }
 
-.video-dialog form {
-  display: flex;
-  justify-content: flex-end;
-  padding-block-end: 0.35rem;
+.video-dialog .project-dialog-header {
+  padding: 0.35rem 0.35rem 0.65rem;
 }
 
 .video-dialog video {

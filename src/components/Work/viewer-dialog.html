@@ -1,18 +1,24 @@
 <dialog
   class="project-dialog video-dialog"
-  aria-label="Pathology viewer clip"
+  aria-labelledby="viewer-dialog-title"
 >
-  <form method="dialog">
-    <button
-      class="control icon-control"
-      type="submit"
-      aria-label="Close video"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24">
-        <use href="/icons/close.svg#icon" />
-      </svg>
-    </button>
-  </form>
+  <header class="project-dialog-header">
+    <h2 id="viewer-dialog-title" class="project-dialog-title">
+      Digital Pathology Viewer
+    </h2>
+    <form method="dialog">
+      <button
+        class="control icon-control"
+        type="submit"
+        aria-label="Close video"
+        autofocus
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <use href="/icons/close.svg#icon" />
+        </svg>
+      </button>
+    </form>
+  </header>
   <video
     controls
     playsinline
