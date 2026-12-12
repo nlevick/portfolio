@@ -14,8 +14,8 @@
 }
 
 :root {
-  --surface-chrome: #06151d;
-  --chrome-edge-rgb: 5 19 26;
+  --chrome-edge-rgb: 4 19 29;
+  --surface-chrome: rgb(var(--chrome-edge-rgb));
   --surface-card: rgb(18 38 43 / 0.68);
   --card-edge: rgb(146 174 174 / 0.16);
   --text-strong: #edf9f9;
@@ -61,6 +61,7 @@ body, h1, h2, h3, p {
 main {
   position: relative;
   isolation: isolate;
+  background: var(--surface-chrome);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'home' 'work' 'process' 'about';

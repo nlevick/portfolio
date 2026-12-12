@@ -16,11 +16,9 @@
   z-index: -1;
   inset: calc(-1 * var(--footer-fade-overhang)) 0 0;
   background: linear-gradient(
-    to top,
-    rgb(var(--chrome-edge-rgb) / 0.98) 0 45%,
-    rgb(var(--chrome-edge-rgb) / 0.92) 72%,
-    rgb(var(--chrome-edge-rgb) / 0.52) 85%,
-    transparent
+    transparent,
+    rgb(var(--chrome-edge-rgb) / 0.94) 32%,
+    var(--surface-chrome) 58%
   );
   pointer-events: none;
   content: '';
