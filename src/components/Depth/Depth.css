@@ -57,5 +57,17 @@
 }
 
 .about .copy {
+  max-width: 62ch;
   font-size: clamp(1.1rem, 2.5vw, 1.32rem);
+  line-height: 1.65;
+}
+
+.about .copy + .copy {
+  margin-block-start: 1.1em;
+}
+
+@media (max-width: 46rem) {
+  .about {
+    padding-block-end: 12svh;
+  }
 }

@@ -21,3 +21,13 @@ Scroll until the navigation settles without overlapping the identity.
 Check the controls remain reachable on a short screen (568 × 320).
 Reload with reduced motion enabled. The wave should stay still, its toggle
 should be hidden and navigation should remain usable.
+
+## T3 — Reading and actions
+
+Inspect the three Work cards and Drag-Free Panning at 320 and 390 CSS pixels
+wide, then at 200% desktop zoom. Text and actions wrap without horizontal
+page scrolling. On phones, actions span the row below the copy and preview.
+Check in DevTools that each action is at least 44 CSS pixels tall. Previews
+retain their proportions. Hover and tab through the cards. The decorative
+top highlight is gone and the focus outline is visible. Confirm the Process
+copy reads “a user interaction” and the last About line clears the footer.

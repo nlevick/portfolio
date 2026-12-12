@@ -105,7 +105,8 @@ a:hover {
 .section-title {
   margin-block-end: clamp(0.85rem, 2vw, 1.45rem);
   color: var(--text-strong);
-  font-size: clamp(1.7rem, 4vw, 2.65rem);
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  letter-spacing: -0.035em;
   font-weight: 800;
   line-height: 1.1;
   text-transform: uppercase;
@@ -121,8 +122,12 @@ a:hover {
 }
 
 @media (max-width: 46rem) {
+  .work, .process {
+    padding-block: 1.6rem;
+  }
+
   .section-title {
-    margin-block-end: 0.75rem;
+    margin-block-end: 1.15rem;
   }
 }
 
@@ -133,11 +138,6 @@ a:hover {
 
   .section {
     padding-inline: 0.75rem;
-  }
-
-  .section-title {
-    margin-block-end: 0.55rem;
-    font-size: 1.5rem;
   }
 }
 
