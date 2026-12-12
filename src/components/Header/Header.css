@@ -49,6 +49,7 @@
   color: var(--text-strong);
   font-size: var(--name-size, clamp(2rem, 8vw, 4.5rem));
   font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
@@ -114,6 +115,12 @@
 
 :root:not([data-page-ready]) :is(.compact-name, .site-nav .control) {
   transition: none;
+}
+
+@media (max-height: 590px) {
+  .masthead {
+    --hero-start: 12svh;
+  }
 }
 
 @media (max-width: 32rem) {
