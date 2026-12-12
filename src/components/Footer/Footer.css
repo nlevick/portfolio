@@ -25,6 +25,7 @@
 }
 
 .footer-links {
+  gap: 0.45rem;
   display: flex;
   justify-content: center;
 }
@@ -38,14 +39,11 @@
   color: var(--footer-icon);
 }
 
-.footer-links a:hover {
-  color: var(--footer-icon);
-}
-
 .footer-links a:focus-visible {
   outline-offset: 0;
 }
 
+.footer-links a:hover,
 .footer-links a:active {
   color: var(--interaction-accent);
 }

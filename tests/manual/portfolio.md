@@ -31,3 +31,13 @@ Check in DevTools that each action is at least 44 CSS pixels tall. Previews
 retain their proportions. Hover and tab through the cards. The decorative
 top highlight is gone and the focus outline is visible. Confirm the Process
 copy reads “a user interaction” and the last About line clears the footer.
+
+## T4 — Navigation, focus and social links
+
+Use Tab, Shift+Tab and Enter on desktop and at 320 px wide. Visit Work,
+Process and About. Check the current destination is distinct and the compact
+navigation fits. Open the viewer and case study with Enter, then close each
+with Escape. Focus returns to the trigger and the outline remains visible
+above the footer. Check the fixed footer throughout the page. Hover and tap
+GitHub, LinkedIn and CodePen to verify feedback and the correct destinations.
+These should be the only footer links.

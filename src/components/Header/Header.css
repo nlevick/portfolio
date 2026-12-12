@@ -113,6 +113,10 @@
   pointer-events: auto;
 }
 
+.site-nav .control[aria-current] {
+  border-color: var(--control-edge);
+}
+
 :root:not([data-page-ready]) :is(.compact-name, .site-nav .control) {
   transition: none;
 }
@@ -152,6 +156,12 @@
 
   .site-nav .control {
     padding-inline: 0.42rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .site-nav .control {
+    font-size: 0.74rem;
   }
 }
 

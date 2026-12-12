@@ -34,7 +34,7 @@
   --water-fill: #239f9c;
   --water-foam: #9ce6dd;
   --water-shadow: #24666c;
-  --footer-icon: #27908f;
+  --footer-icon: #46b3ad;
   --footer-text: color-mix(in srgb, var(--text-soft) 76%, var(--water-shadow));
 
   --header-height: 4.25rem;
@@ -86,7 +86,7 @@ a:hover {
 
 :focus-visible {
   outline: 2px solid var(--interaction-accent);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 [hidden] {
