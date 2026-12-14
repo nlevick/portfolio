@@ -97,3 +97,11 @@ test('Process exposes one central problem and eight activities with descriptions
     ['Enable', 'Help others build on the work with examples, guides, and tests.'],
   ]);
 });
+
+test('About ends with the only copyright and the fixed links retain their names', () => {
+  expect(page.querySelector('#about-title span')?.textContent).toBe('About');
+  expect(page.body.textContent?.match(/©/g)).toHaveLength(1);
+  expect(page.querySelector('#about > :last-child')?.textContent?.trim()).toBe('© 2026');
+  expect(Array.from(page.querySelectorAll('footer a'), link => link.getAttribute('aria-label')))
+    .toEqual(['GitHub', 'LinkedIn', 'CodePen']);
+});

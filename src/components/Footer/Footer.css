@@ -4,11 +4,9 @@
   inset: auto 0 0;
   display: flex;
   height: var(--footer-height);
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 0.25rem 0 calc(0.25rem + env(safe-area-inset-bottom));
-  font-size: 0.875rem;
 }
 
 .site-footer::before {
@@ -52,17 +50,6 @@
   width: 2.25rem;
   height: 2.25rem;
   fill: currentColor;
-}
-
-.copyright {
-  color: var(--footer-text);
-}
-
-@media (min-width: 46rem) {
-  .copyright {
-    position: absolute;
-    inset: auto var(--edge-gutter) calc(0.75rem + env(safe-area-inset-bottom)) auto;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
