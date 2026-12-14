@@ -20,12 +20,8 @@ const spaceOff = 5.43;
 const keycapHighlightDuration = 0.38;
 const syncTolerance = 0.11;
 
-export function initProcessComparison() {
-  const opener = document.querySelector<HTMLButtonElement>('#open-process-case');
-  const dialog = document.querySelector<HTMLDialogElement>('#process-case-dialog');
-  if (!opener || !dialog || typeof dialog.showModal !== 'function') return;
-
-  const comparison = dialog.querySelector<HTMLElement>('.comparison');
+export function initPanning() {
+  const comparison = document.querySelector<HTMLElement>('.comparison');
   const controls = comparison?.querySelector<HTMLElement>('.comparison-controls');
   const button = controls?.querySelector<HTMLButtonElement>('.comparison-play');
   const progress = controls?.querySelector('progress');
@@ -44,7 +40,7 @@ export function initProcessComparison() {
     state = next;
     const { label, icon } = playbackControls[next];
     button.setAttribute('aria-label', label);
-    button.title = label;
+    button.querySelector('span')!.textContent = label;
     for (const element of icons) {
       element.toggleAttribute('hidden', element.dataset.icon !== icon);
     }
@@ -137,16 +133,5 @@ export function initProcessComparison() {
     void playWhenReady();
   });
 
-  opener.addEventListener('click', () => {
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  });
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    if (state === 'playing' || state === 'buffering') stop('paused');
-    opener.focus({ preventScroll: true });
-  });
-
   controls.hidden = false;
-  opener.disabled = false;
 }

@@ -1,43 +1,55 @@
-# Portfolio visual checks
+# T15 — Portfolio walkthrough
 
-Run `npm run build` and `npm run preview`. Open http://localhost:4173/portfolio/
-in Chrome. Compare with the V3 preview at the same inner viewport size,
-excluding its toolbar. Confirm Inter loads from the local inter.woff2 file.
+Use Node 24. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` and
+`npm run preview`. Open http://localhost:4173/portfolio/ signed out in Chrome.
+Use the bundled media and the public SPY demo. Compare against the full review
+wireframe at the same inner viewport size, excluding its toolbar.
 
-## T1 — Waterline and depth
-
-At 1440 × 900, scroll slowly from the wave through Work and Process to About.
-The water and fixed footer meet in the same navy with no hard edge. Look for
-fine wave lines and angular bands that emerge gradually near Work without
-a texture reset. Resize to 390 × 844 and back. At each size, check that the
-lower band stays aligned with the About heading and leaves the text legible.
-
-## T2 — Hero and motion
-
-Load at 320 × 640 and 1440 × 900. On first paint, the name, tagline and
-navigation should be legible against a softly lit sky. Stars end at the wave.
-Pause and resume the wave and check that the lines stop and restart.
-Scroll until the navigation settles without overlapping the identity.
-Check the controls remain reachable on a short screen (568 × 320).
-Reload with reduced motion enabled. The wave should stay still, its toggle
-should be hidden and navigation should remain usable.
-
-## T3 — Reading and actions
-
-Inspect the three Work cards and Drag-Free Panning at 320 and 390 CSS pixels
-wide, then at 200% desktop zoom. Text and actions wrap without horizontal
-page scrolling. On phones, actions span the row below the copy and preview.
-Check in DevTools that each action is at least 44 CSS pixels tall. Previews
-retain their proportions. Hover and tab through the cards. The decorative
-top highlight is gone and the focus outline is visible. Confirm the Process
-copy reads “a user interaction” and the last About line clears the footer.
-
-## T4 — Navigation, focus and social links
-
-Use Tab, Shift+Tab and Enter on desktop and at 320 px wide. Visit Work,
-Process and About. Check the current destination is distinct and the compact
-navigation fits. Open the viewer and case study with Enter, then close each
-with Escape. Focus returns to the trigger and the outline remains visible
-above the footer. Check the fixed footer throughout the page. Hover and tap
-GitHub, LinkedIn and CodePen to verify feedback and the correct destinations.
-These should be the only footer links.
+1. At 1440 × 900 and 390 × 844, hard reload with cache disabled. Expect navy
+   before the hero appears, no flash of unstyled content, local Inter, intact
+   icons and media, and no console or network errors. Pause and resume the
+   wave. With reduced motion enabled, reload and check that the wave is still,
+   its control hidden and the navigation usable.
+2. Scroll both ways through Home, Process, Work and About. Look for continuous
+   curved swells below the waterline, readable contrast and no hard seams.
+   Check 320, 820, 1024 and 1366px widths, 568 × 320 landscape and 200% zoom.
+   Expect no horizontal page scroll or cropped headings. The center stays
+   square, THE PROBLEM stays white and centered, and connectors align with
+   the eight descriptions on wide screens. Disable JavaScript and reload to
+   check that the descriptions, posters and dashboard image remain readable.
+3. Re-enable JavaScript. Tab and Shift+Tab through links, videos, buttons, and
+   summaries. Check for rounded focus rings on project links and both Penpot
+   summaries. All rings must clear both fixed edges. Use Enter and Space on
+   buttons. Interrupt a navigation jump, reverse scroll direction, then open
+   and refresh #top, #process, #work and #about directly. Check Back, Forward,
+   the compact home mark and one current link per section, none at Home.
+   Recheck after media loads and after opening disclosures. At page end
+   About must be current.
+4. Verify the viewer precedes the dashboard. Play the inline workflow with
+   native controls. Inspect text alternatives and static gestures before
+   playing the comparison. In a visible tab, check both clips together.
+   The mouse lights during 1.00–1.80, 2.10–2.90, 3.20–3.90 and 4.40–5.10s.
+   Space flashes for 0.38s at 0.64 and 5.43s with the second clip highlighted
+   between taps. Pause freezes cues, resume stays synchronized and replay
+   resets both. Block either comparison WebM before loading, check the retry
+   message, unblock it and retry. Open Workflow, Prototype and Code.
+5. Open the dashboard screenshot by keyboard. Scroll the full image at phone
+   width and close with Escape, then repeat using Close. Focus returns to the
+   thumbnail. Compare Line and 1W before and after, dark and light Candles,
+   and mouse and touch at equal widths. Expand each Penpot design independently.
+   Check image sharpness and About alignment after resizing and expanding.
+6. Open Demo, Code, Storybook (Narrow container), Dashboard and Method signed
+   out. On a phone, inspect the toolbar and inline replay table. Verify 12,000
+   trades per pass, 12,000 versus 361 requests and commits, 0.7 versus 17.0 ms
+   p95 and the timing caveat. Try Simulated live → Compare with SPY. Expect
+   six matching candles. Device timings can differ.
+7. Check that About is centered with left-aligned copy. The first paragraph
+   ends with “exploring data.” Scroll to the bottom and check that © 2026
+   appears once, centered just above the fixed links and clear of the fade.
+   Hover, tab and tap GitHub, LinkedIn and CodePen throughout the page. Verify
+   destinations, 36px icons, 44px targets and safe-area clearance. On hover,
+   icons brighten and grow by 10%. With reduced motion they only brighten.
+   LinkedIn may require sign-in.
+8. Review the full diff and preview before merging. After publication verify
+   the Pages revision and repeat navigation, playback and project link checks
+   signed out at https://nlevick.github.io/portfolio/.

@@ -1,127 +1,478 @@
-<section id="work" class="section work" aria-labelledby="work-title">
-  <div class="content">
-    <h2 id="work-title" class="section-title">Work</h2>
-    <div class="projects">
-      <article
-        id="stock-dashboard"
-        class="project"
-        aria-labelledby="stock-title"
-      >
-        <h3 id="stock-title" class="project-title">Stock Dashboard</h3>
-        <p class="copy">
-          I built a dashboard for exploring SPY and IBIT with interactive
-          candlestick charts, sortable price history, and simulated tick replay.
+<section id="work" aria-label="Work">
+  <section aria-label="Digital Pathology Viewer">
+    <article class="opening" id="pathology-viewer">
+      <div class="intro">
+        <h2>Digital Pathology Viewer</h2>
+        <p class="words">
+          I led frontend architecture for an FDA 510(k)-cleared pathology platform and built its
+          slide viewer. Pathologists use it to compare slides, outline areas of tissue, and discuss
+          findings directly on the image.
         </p>
+        <div class="actions">
+          <a href="https://github.com/nlevick/pathology-viewer-demo" target="_blank" rel="noopener"
+            >Workflow<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <video
+        controls=""
+        muted=""
+        playsinline=""
+        preload="none"
+        poster="/media/pathology-poster.webp"
+        src="/media/pathology-workflow.webm"
+        aria-label="A pathologist opens a slide, outlines tissue, edits the boundary, and comments on the annotation."
+      ></video>
+    </article>
+    <article class="study" id="panning">
+      <h3>Drag-free panning</h3>
+      <div class="narrative">
+        <p class="words">
+          Pathologists can review hundreds of slides a day. In interviews, they described the strain
+          of holding down the mouse button to pan across each slide.
+        </p>
+        <p class="words">
+          I added a keyboard shortcut. Tap <kbd>Space</kbd> once and the slide follows the mouse.
+          Tap it again to return to the previous tool.
+        </p>
+        <p class="words">
+          After launch, I adjusted how quickly panning stopped and how far the slide moved at each
+          zoom level. I also added a speed setting.
+        </p>
+      </div>
+      <div class="proof">
+        <figure
+          class="comparison"
+          aria-label="Panning comparison"
+          aria-describedby="comparison-description"
+        >
+          <div id="comparison-description" class="comparison-description">
+            Two ways to pan the same slide. For click and drag, hold the left mouse button while
+            moving the mouse. For drag-free panning, tap Space to start, move the mouse with all
+            buttons released, then tap Space again to restore the previous tool.
+          </div>
+          <div class="comparison-inner">
+            <div class="comparison-tracks">
+              <div class="comparison-track">
+                <div id="click-drag-label" class="comparison-track-name">
+                  <span class="comparison-mouse" aria-hidden="true"></span>Hold and drag
+                </div>
+
+                <video
+                  class="comparison-video"
+                  aria-labelledby="click-drag-label"
+                  data-source="%BASE_URL%media/process-click-and-drag.webm"
+                  poster="/media/process-click-and-drag.webp"
+                  width="832"
+                  height="514"
+                  preload="none"
+                  playsinline=""
+                  muted=""
+                ></video>
+              </div>
+              <div class="comparison-track">
+                <div id="drag-free-label" class="comparison-track-name">
+                  <span class="comparison-mouse" aria-hidden="true"></span>Tap
+                  <kbd class="comparison-keycap">Space</kbd> and move
+                </div>
+
+                <video
+                  class="comparison-video"
+                  aria-labelledby="drag-free-label"
+                  data-source="%BASE_URL%media/process-drag-free-panning.webm"
+                  poster="/media/process-drag-free-panning.webp"
+                  width="832"
+                  height="514"
+                  preload="none"
+                  playsinline=""
+                  muted=""
+                ></video>
+              </div>
+            </div>
+            <div class="comparison-controls" hidden="">
+              <button
+                class="control comparison-play"
+                type="button"
+                aria-label="Play both videos"
+              >
+                <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/play.svg#icon"></use>
+                </svg>
+                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/pause.svg#icon"></use>
+                </svg>
+                <svg
+                  data-icon="replay"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  hidden=""
+                >
+                  <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                </svg>
+                <span>Play both videos</span>
+              </button>
+              <progress
+                class="comparison-progress"
+                aria-label="Comparison playback progress"
+                value="0"
+                max="6.6"
+              ></progress>
+            </div>
+            <div class="comparison-status" role="status"></div>
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="study" id="deckgl">
+      <h3>GPU rendering</h3>
+      <div class="narrative">
+        <p class="words">
+          My SVG overlay supported up to 10,000 annotations per slide. Each outline was a separate
+          element for the browser to track and draw. Scaling to hundreds of thousands of outlines
+          could slow panning and zooming.
+        </p>
+        <p class="words">
+          I prototyped a new overlay while keeping OpenSeadragon for navigation. With deck.gl, the
+          GPU draws up to 200,000 synthetic paths and identifies the one a user selects.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/osd-deckgl-prototype/" target="_blank" rel="noopener"
+            >Prototype<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
+            href="https://github.com/nlevick/osd-deckgl-prototype"
+            aria-label="GPU prototype source code"
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
         <img
-          class="preview"
-          src="/media/stock-dashboard.webp"
-          alt="Stock Dashboard with a history row selected and the matching candlestick pinned."
-          loading="lazy"
+          src="/media/gpu-annotation.webp"
+          alt="Colored paths over a zoomed-in photograph with the 10k preset selected"
         />
-        <div class="project-actions">
-          <a
-            class="control"
-            href="https://nlevick.github.io/stock-dashboard/"
-            aria-label="Stock Dashboard live demo"
-          >
-            Live demo
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
-          <a
-            class="control"
+      </div>
+    </article>
+  </section>
+  <section id="market" aria-label="Stock Dashboard">
+    <article class="opening" id="stock-dashboard">
+      <div class="intro">
+        <h2>Stock Dashboard</h2>
+        <p class="words">
+          I built a dashboard with React and D3 to explore how prices change over time. Select a row
+          in the price history to pin that date on the chart, or replay simulated trades to watch
+          new candles form.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/stock-dashboard/" target="_blank" rel="noopener"
+            >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
             href="https://github.com/nlevick/stock-dashboard"
             aria-label="Stock Dashboard source code"
-          >
-            Code
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
         </div>
-      </article>
-      <article id="deckgl" class="project" aria-labelledby="deck-title">
-        <h3 id="deck-title" class="project-title">
-          GPU Annotation Prototype
-        </h3>
-        <p class="copy">
-          I used deck.gl to render up to 200,000 interactive paths on an
-          OpenSeadragon viewer.
-        </p>
-        <img
-          class="preview"
-          src="/media/gpu-annotation.webp"
-          alt="Colored vector paths over a zoomed-in photograph in the prototype."
-          loading="lazy"
-        />
-        <div class="project-actions">
-          <a
-            class="control"
-            href="https://nlevick.github.io/osd-deckgl-prototype/"
-            aria-label="GPU annotation prototype live demo"
-          >
-            Live demo
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
-          <a
-            class="control"
-            href="https://github.com/nlevick/osd-deckgl-prototype"
-            aria-label="GPU annotation prototype source code"
-          >
-            Code
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
-        </div>
-      </article>
-      <article
-        id="pathology-viewer"
-        class="project"
-        aria-labelledby="pathology-title"
+      </div>
+      <button
+        type="button"
+        class="screen"
+        aria-label="Enlarge Stock Dashboard"
+        aria-haspopup="dialog"
+        disabled=""
       >
-        <h3 id="pathology-title" class="project-title">
-          Digital Pathology Viewer
-        </h3>
-        <p class="copy">
-          I led frontend architecture and built the whole-slide viewer for
-          an FDA 510(k)-cleared pathology platform.
-        </p>
-        <button
-          type="button"
-          class="preview"
-          id="open-workflow"
-          aria-label="Play pathology viewer clip"
-          aria-haspopup="dialog"
-          disabled
-        >
+        <img
+          loading="lazy"
+          src="/media/dashboard.png"
+          width="1280"
+          height="800"
+          alt="Stock Dashboard showing the SPY chart, its controls, and price history"
+        />
+      </button>
+      <dialog id="dashboard-dialog" aria-label="Stock Dashboard">
+        <form method="dialog"><button class="control" autofocus="">Close</button></form>
+        <div class="pan" tabindex="0" role="region" aria-label="Full dashboard screenshot">
           <img
-            src="/media/pathology-poster.webp"
-            width="768"
-            height="432"
-            alt=""
+            loading="lazy"
+            src="/media/dashboard.png"
+            width="1280"
+            height="800"
+            alt="Stock Dashboard showing the SPY chart, its controls, and price history"
           />
-          <span class="preview-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <use href="/icons/play.svg#icon" />
-            </svg>
-          </span>
-        </button>
-        <div class="project-actions">
-          <a
-            class="control"
-            href="https://github.com/nlevick/pathology-viewer-demo"
-          >
-            Walkthrough
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon" />
-            </svg>
-          </a>
         </div>
-      </article>
-    </div>
-  </div>
+      </dialog>
+    </article>
+    <article class="study" id="controls">
+      <h3>Reusable chart controls</h3>
+      <div class="narrative">
+        <p class="words">
+          I used one React component for the mode, interval, and chart style controls. When I tested
+          it outside the chart in Storybook, the Line icon disappeared and the selected 1W button
+          looked unselected.
+        </p>
+        <p class="words">
+          The controls depended on the chart’s CSS. I gave each icon its own dimensions and moved
+          selection styles into the shared component. The chart still decides which option is
+          selected.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--narrow-container"
+            target="_blank"
+            rel="noopener"
+            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <div class="pair evidence">
+          <div>
+            <span class="caption">Before</span>
+            <div class="samples">
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/line-before.png"
+                  width="96"
+                  height="48"
+                  alt="Collapsed Line icon"
+                />
+              </div>
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/week-before.png"
+                  width="152"
+                  height="48"
+                  alt="1W missing selection styles"
+                />
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="caption">After</span>
+            <div class="samples">
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/line-after.png"
+                  width="208"
+                  height="72"
+                  alt="Line icon at 18px"
+                />
+              </div>
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/week-after.png"
+                  width="140"
+                  height="72"
+                  alt="1W selected"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="study detail" id="design">
+      <h4>Selection across themes</h4>
+      <div class="narrative">
+        <p class="words">
+          I used an AI assistant connected to Penpot through MCP to recreate the React toolbar as
+          linked components. I checked the selected Candles button against the shared color token in
+          both themes.
+        </p>
+      </div>
+      <div class="proof">
+        <div class="pair tokens">
+          <div>
+            <span class="caption">Dark</span
+            ><img
+              loading="lazy"
+              src="/media/candles-dark.png"
+              width="216"
+              height="72"
+              alt="Candles selected in dark mode"
+            />
+          </div>
+          <div>
+            <span class="caption">Light</span
+            ><img
+              loading="lazy"
+              src="/media/candles-light.png"
+              width="216"
+              height="72"
+              alt="Candles selected in light mode"
+            />
+          </div>
+        </div>
+        <details>
+          <summary>Penpot design</summary>
+          <div class="trace">
+            <img
+              loading="lazy"
+              src="/media/penpot-token.png"
+              width="298"
+              height="86"
+              alt="The chart style selected surface token references the shared control selected surface"
+            /><img
+              loading="lazy"
+              src="/media/penpot-history.png"
+              width="208"
+              height="86"
+              alt="The linked History instance shows Candles selected"
+            />
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="study detail" id="layout">
+      <h4>Touch controls</h4>
+      <div class="narrative">
+        <p class="words">
+          At 384px wide, the controls fit in one row for a mouse. With 44 × 44px touch targets, the
+          row needed 396px. I moved the interval and chart style controls to a second row in Penpot,
+          then built that layout in React.
+        </p>
+        <p class="words">
+          Press <kbd>Tab</kbd> to move between chart styles without interrupting the replay.
+          Selecting a different style stops the replay.
+        </p>
+      </div>
+      <div class="proof">
+        <div class="pair inputs">
+          <div>
+            <span class="caption">Mouse, one row</span
+            ><img
+              loading="lazy"
+              src="/media/mouse-384.png"
+              width="768"
+              height="72"
+              alt="Mouse toolbar with three groups on one line"
+            />
+          </div>
+          <div>
+            <span class="caption">Touch, two rows</span
+            ><img
+              loading="lazy"
+              src="/media/touch-384.png"
+              width="768"
+              height="216"
+              alt="Touch toolbar with mode above interval and style"
+            />
+          </div>
+        </div>
+        <details>
+          <summary>Penpot design</summary>
+          <div class="pair inputs">
+            <div>
+              <span class="caption">Mouse at 384px</span
+              ><img
+                loading="lazy"
+                src="/media/penpot-mouse-384.png"
+                width="394"
+                height="46"
+                alt="History with Candles selected and Line focused"
+              />
+            </div>
+            <div>
+              <span class="caption">Touch at 384px</span
+              ><img
+                loading="lazy"
+                src="/media/penpot-touch-384.png"
+                width="394"
+                height="118"
+                alt="History with 44px touch targets"
+              />
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="study" id="replay">
+      <h3>Trade replay performance</h3>
+      <div class="narrative">
+        <p class="words">
+          I replayed 12,000 simulated trades twice at 2,000 trades per second. First I requested a
+          chart update for every trade. Then I grouped trades into at most one update per screen
+          refresh.
+        </p>
+        <p class="words">
+          All six candles matched with 97% fewer React commits. Trades waited
+          longer for a chart update. At the 95th percentile, the delay from trade receipt to React
+          commit rose from 0.7 to 17.0 ms.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/stock-dashboard/" target="_blank" rel="noopener"
+            >Dashboard<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
+            href="https://github.com/nlevick/stock-dashboard#simulated-live"
+            target="_blank"
+            rel="noopener"
+            >Method<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+        <small>Choose Simulated live, then Compare.</small>
+      </div>
+      <div class="proof">
+        <div class="result">
+          <img
+            loading="lazy"
+            src="/media/replay-spy.png"
+            width="571"
+            height="395"
+            alt="SPY replay showing six one-second candles after Replay start, closing at $691.45"
+          />
+          <table aria-label="SPY replay results by chart update strategy">
+            <thead>
+              <tr>
+                <th scope="col">SPY</th>
+                <th scope="col">Per trade</th>
+                <th scope="col">Per refresh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Trades received</th>
+                <td>12,000</td>
+                <td>12,000</td>
+              </tr>
+              <tr>
+                <th scope="row">Update requests</th>
+                <td>12,000</td>
+                <td>361</td>
+              </tr>
+              <tr>
+                <th scope="row">React commits</th>
+                <td>12,000</td>
+                <td>361</td>
+              </tr>
+              <tr>
+                <th scope="row">Latency (p95)</th>
+                <td>0.7 ms</td>
+                <td>17.0 ms</td>
+              </tr>
+            </tbody>
+          </table>
+          <small>Timing varies by device.</small>
+        </div>
+      </div>
+    </article>
+  </section>
 </section>

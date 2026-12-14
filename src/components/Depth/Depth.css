@@ -1,28 +1,41 @@
 .depth-field {
   position: absolute;
+  inset: max(100svh, 470px) 0 0;
   z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    var(--surface-chrome) 0 100svh,
-    #081f29 calc(100svh + 450px),
-    #061a24 60%,
-    var(--surface-chrome)
-  );
   pointer-events: none;
 }
-
+.ocean {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 min(310px, 5%));
+}
+.depth-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #02112122 15%,
+    #02112140 47%,
+    #02112116 90%,
+    transparent
+  );
+}
+@media (max-width: 760px) {
+  .depth-field::after {
+    background: #02112133;
+  }
+}
 .depth-textures {
   position: absolute;
   z-index: -1;
-  inset: 92svh 0 0;
+  inset: auto 0 0;
+  height: 1320px;
   overflow: hidden;
-  filter: brightness(1.25);
-  mask-image: linear-gradient(
-    transparent,
-    #000 46svh,
-    #000 calc(100% - 12svh),
-    transparent
-  );
+  opacity: 0.5;
+  mask-image: linear-gradient(transparent, #000 46svh, #000 calc(100% - 12svh), transparent);
   pointer-events: none;
 }
 
@@ -48,26 +61,26 @@
   grid-area: about;
   display: grid;
   min-height: var(--section-min-height);
-  align-content: center;
-  padding-block: clamp(2.75rem, 8svh, 6rem);
+  grid-template-rows: 1fr auto;
+  row-gap: 3rem;
+  padding-block: 3rem var(--footer-fade-overhang);
 }
-
-.about .section-title span {
+.about .content {
+  width: min(86%, 62ch);
+  margin: auto;
+  font-size: clamp(16px, 1.38vw, 20px);
+}
+#about-title {
+  color: var(--text-strong);
+  font-size: clamp(32px, 4.65vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  font-weight: 680;
+}
+#about-title span {
   display: inline-block;
 }
-
-.about .copy {
-  max-width: 62ch;
-  font-size: clamp(1.1rem, 2.5vw, 1.32rem);
-  line-height: 1.65;
-}
-
-.about .copy + .copy {
-  margin-block-start: 1.1em;
-}
-
-@media (max-width: 46rem) {
-  .about {
-    padding-block-end: 12svh;
-  }
+.copyright {
+  text-align: center;
+  color: var(--text-soft);
 }

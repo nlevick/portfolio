@@ -14,7 +14,7 @@ export function initHeader() {
   if (!masthead || !identity || !heroName || !tagline || !compactName || !navLinks?.length
       || !hero || !work || !process || !about || !marker) return;
 
-  const sections = [about, process, work];
+  const sections = [about, work, process];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let activeSection: string | undefined;
@@ -99,6 +99,8 @@ export function initHeader() {
     scheduleRender();
   };
 
+  const sectionObserver = new ResizeObserver(scheduleRender);
+  for (const section of sections) sectionObserver.observe(section);
   new ResizeObserver(measureIdentity).observe(tagline);
   for (const link of [compactName, ...navLinks]) {
     link.addEventListener('click', (event) => {
