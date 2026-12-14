@@ -64,7 +64,7 @@ main {
   background: var(--surface-chrome);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'home' 'work' 'process' 'about';
+  grid-template-areas: 'home' 'process' 'work' 'about';
   padding-block-end: var(--footer-height);
 }
 
@@ -122,10 +122,6 @@ a:hover {
 }
 
 @media (max-width: 46rem) {
-  .work, .process {
-    padding-block: 1.6rem;
-  }
-
   .section-title {
     margin-block-end: 1.15rem;
   }
