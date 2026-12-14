@@ -1,13 +1,12 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { assembleHtml } from '../../../scripts/assemble-html';
-import { initProcessComparison } from './process-comparison';
+import { initPanning } from './panning';
 
 const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 beforeEach(() => {
   document.body.replaceChildren(
-    page.getElementById('process')!.cloneNode(true),
-    page.getElementById('process-case-dialog')!.cloneNode(true),
+    page.getElementById('work')!.cloneNode(true),
   );
   vi.useFakeTimers();
 });
@@ -19,15 +18,7 @@ afterEach(() => {
 });
 
 function setupComparison() {
-  const opener = document.querySelector<HTMLButtonElement>('#open-process-case')!;
-  const dialog = document.querySelector<HTMLDialogElement>('#process-case-dialog')!;
-  const comparison = dialog.querySelector<HTMLElement>('.comparison')!;
-  Object.defineProperty(dialog, 'showModal', {
-    value: () => {
-      dialog.open = true;
-      dialog.querySelector<HTMLButtonElement>('[autofocus]')!.focus();
-    },
-  });
+  const comparison = document.querySelector<HTMLElement>('.comparison')!;
   const button = comparison.querySelector<HTMLButtonElement>('.comparison-play')!;
   const progress = comparison.querySelector('progress')!;
   const status = comparison.querySelector('[role="status"]')!;
@@ -41,34 +32,13 @@ function setupComparison() {
       pause: vi.spyOn(video, 'pause').mockImplementation(() => {}),
     };
   });
-  initProcessComparison();
-  opener.click();
+  initPanning();
 
-  return { opener, dialog, comparison, button, progress, status, videos, playback };
+  return { comparison, button, progress, status, videos, playback };
 }
 
 const nextFrame = () => vi.advanceTimersByTimeAsync(17);
 const label = (button: HTMLButtonElement) => button.getAttribute('aria-label');
-
-test('the Case Study button opens the timeline and closing pauses playback and restores focus', async () => {
-  const { opener, dialog, button, playback } = setupComparison();
-  expect(dialog.open).toBe(true);
-  expect(document.activeElement).toBe(dialog.querySelector('[autofocus]'));
-
-  button.click();
-  await nextFrame();
-  expect(label(button)).toBe('Pause both videos');
-
-  dialog.open = false;
-  dialog.dispatchEvent(new Event('close'));
-  for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
-  expect(document.activeElement).toBe(opener);
-
-  opener.click();
-  expect(dialog.open).toBe(true);
-  expect(label(button)).toBe('Resume both videos');
-  for (const { play } of playback) expect(play).toHaveBeenCalledOnce();
-});
 
 test('one control plays, pauses, resumes, and replays both clips', async () => {
   const { comparison, button, progress, videos, playback } = setupComparison();
@@ -111,9 +81,9 @@ test('one control plays, pauses, resumes, and replays both clips', async () => {
   for (const { play } of playback) expect(play).toHaveBeenCalledTimes(3);
 });
 
-test('a failed start or media error stops the pair and allows retry', async () => {
+test.each([0, 1])('clip %i can fail to start or load and the pair can retry', async (index) => {
   const { comparison, button, progress, status, videos, playback } = setupComparison();
-  playback[1].play.mockRejectedValueOnce(new Error('Clip unavailable'));
+  playback[index].play.mockRejectedValueOnce(new Error('Clip unavailable'));
 
   button.click();
   await nextFrame();
@@ -129,7 +99,7 @@ test('a failed start or media error stops the pair and allows retry', async () =
   videos.forEach((video) => { video.currentTime = 1; });
   await nextFrame();
   expect(comparison.hasAttribute('data-drag-held')).toBe(true);
-  videos[0].dispatchEvent(new Event('error'));
+  videos[index].dispatchEvent(new Event('error'));
   expect(label(button)).toBe('Play both videos');
   expect(status.textContent).toContain('could not play');
   expect(progress.value).toBe(0);

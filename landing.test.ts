@@ -33,3 +33,16 @@ test('project and social links go to their published destinations', () => {
     'https://codepen.io/nlevick',
   ]);
 });
+
+test('Work presents one inline workflow and comparison before the dashboard', () => {
+  expect(Array.from(page.querySelectorAll('#work article'), article => article.id).slice(0, 4))
+    .toEqual(['pathology-viewer', 'panning', 'deckgl', 'stock-dashboard']);
+  const workflow = page.querySelector<HTMLVideoElement>('#pathology-viewer video')!;
+  expect(workflow.controls && workflow.playsInline).toBe(true);
+  expect(workflow.autoplay).toBe(false);
+  expect(workflow.getAttribute('poster')).toBe('/media/pathology-poster.webp');
+  expect(workflow.getAttribute('src')).toBe('/media/pathology-workflow.webm');
+  expect(page.querySelectorAll('video')).toHaveLength(3);
+  expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
+  expect(page.querySelector('#open-workflow, #open-process-case, .video-dialog, #process-case-dialog')).toBeNull();
+});

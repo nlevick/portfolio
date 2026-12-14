@@ -1,8 +1,7 @@
 import { initDepth } from './components/Depth/depth';
 import { initHeader } from './components/Header/header';
 import { initHero } from './components/Hero/hero';
-import { initProcessComparison } from './components/Process/process-comparison';
-import { initProjectVideo } from './components/Work/project-video';
+import { initPanning } from './components/Work/panning';
 
 async function initPage() {
   try {
@@ -10,8 +9,7 @@ async function initPage() {
     initHeader();
     initHero();
     initDepth();
-    initProjectVideo();
-    initProcessComparison();
+    initPanning();
     // Apply the initial header styles before enabling its transitions.
     void document.body.offsetHeight;
   } finally {
