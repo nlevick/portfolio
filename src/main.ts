@@ -1,6 +1,7 @@
 import { initDepth } from './components/Depth/depth';
 import { initHeader } from './components/Header/header';
 import { initHero } from './components/Hero/hero';
+import { initDashboardDialog } from './components/Work/dashboard-dialog';
 import { initPanning } from './components/Work/panning';
 
 async function initPage() {
@@ -10,6 +11,7 @@ async function initPage() {
     initHero();
     initDepth();
     initPanning();
+    initDashboardDialog();
     // Apply the initial header styles before enabling its transitions.
     void document.body.offsetHeight;
   } finally {

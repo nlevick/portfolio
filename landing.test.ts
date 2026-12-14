@@ -46,3 +46,33 @@ test('Work presents one inline workflow and comparison before the dashboard', ()
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
   expect(page.querySelector('#open-workflow, #open-process-case, .video-dialog, #process-case-dialog')).toBeNull();
 });
+
+test('the dashboard shows reusable controls and links to their narrow container story', () => {
+  const story = page.querySelectorAll('a[href*="/storybook/"]');
+  expect(story).toHaveLength(1);
+  expect(story[0].getAttribute('href')).toBe(
+    'https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--narrow-container'
+  );
+  expect(Array.from(page.querySelectorAll('details > summary'), el => el.textContent))
+    .toEqual(['Penpot design', 'Penpot design']);
+  expect(Array.from(page.querySelectorAll('#controls img'), img => img.getAttribute('alt')))
+    .toEqual(['Collapsed Line icon', '1W missing selection styles', 'Line icon at 18px', '1W selected']);
+});
+
+test('the inline SPY results link to the dashboard and method with no replay dialog', () => {
+  expect(Array.from(page.querySelectorAll('#replay a'), a => a.getAttribute('href'))).toEqual([
+    'https://nlevick.github.io/stock-dashboard/',
+    'https://github.com/nlevick/stock-dashboard#simulated-live',
+  ]);
+  expect(Array.from(page.querySelectorAll('#replay tr'), row =>
+    Array.from(row.children, cell => cell.textContent?.trim()))).toEqual([
+    ['SPY', 'Per trade', 'Per refresh'],
+    ['Trades received', '12,000', '12,000'],
+    ['Update requests', '12,000', '361'],
+    ['React commits', '12,000', '361'],
+    ['Latency (p95)', '0.7 ms', '17.0 ms'],
+  ]);
+  expect(page.querySelectorAll('dialog')).toHaveLength(1);
+  expect(page.querySelector('#stock-dashboard dialog')).toBeTruthy();
+  expect(page.querySelector('#replay [aria-haspopup]')).toBeNull();
+});

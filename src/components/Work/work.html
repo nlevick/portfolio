@@ -163,41 +163,316 @@
       </div>
     </article>
   </section>
-  <article id="stock-dashboard" class="opening" aria-labelledby="stock-title">
-    <div>
-      <h3 id="stock-title" class="project-title">Stock Dashboard</h3>
-      <p class="words">
-        I built a dashboard for exploring SPY and IBIT with interactive candlestick charts, sortable
-        price history, and simulated tick replay.
-      </p>
-      <div class="actions">
-        <a
-          class="control"
-          href="https://nlevick.github.io/stock-dashboard/"
-          aria-label="Stock Dashboard live demo"
-        >
-          Live demo
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use>
-          </svg>
-        </a>
-        <a
-          class="control"
-          href="https://github.com/nlevick/stock-dashboard"
-          aria-label="Stock Dashboard source code"
-        >
-          Code
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use>
-          </svg>
-        </a>
+  <section id="market" aria-label="Stock Dashboard">
+    <article class="opening" id="stock-dashboard">
+      <div class="intro">
+        <h2>Stock Dashboard</h2>
+        <p class="words">
+          I built a dashboard with React and D3 to explore how prices change over time. Select a row
+          in the price history to pin that date on the chart, or replay simulated trades to watch
+          new candles form.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/stock-dashboard/" target="_blank" rel="noopener"
+            >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
+            href="https://github.com/nlevick/stock-dashboard"
+            aria-label="Stock Dashboard source code"
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
       </div>
-    </div>
-    <img
-      class="preview"
-      src="/media/stock-dashboard.webp"
-      alt="Stock Dashboard with a history row selected and the matching candlestick pinned."
-      loading="lazy"
-    />
-  </article>
+      <button
+        type="button"
+        class="screen"
+        aria-label="Enlarge Stock Dashboard"
+        aria-haspopup="dialog"
+        disabled=""
+      >
+        <img
+          loading="lazy"
+          src="/media/dashboard.png"
+          width="1280"
+          height="800"
+          alt="Stock Dashboard showing the SPY chart, its controls, and price history"
+        />
+      </button>
+      <dialog id="dashboard-dialog" aria-label="Stock Dashboard">
+        <form method="dialog"><button class="control" autofocus="">Close</button></form>
+        <div class="pan" tabindex="0" role="region" aria-label="Full dashboard screenshot">
+          <img
+            loading="lazy"
+            src="/media/dashboard.png"
+            width="1280"
+            height="800"
+            alt="Stock Dashboard showing the SPY chart, its controls, and price history"
+          />
+        </div>
+      </dialog>
+    </article>
+    <article class="study" id="controls">
+      <h3>Reusable chart controls</h3>
+      <div class="narrative">
+        <p class="words">
+          I used one React component for the mode, interval, and chart style controls. When I tested
+          it outside the chart in Storybook, the Line icon disappeared and the selected 1W button
+          looked unselected.
+        </p>
+        <p class="words">
+          The controls depended on the chart’s CSS. I gave each icon its own dimensions and moved
+          selection styles into the shared component. The chart still decides which option is
+          selected.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--narrow-container"
+            target="_blank"
+            rel="noopener"
+            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <div class="pair evidence">
+          <div>
+            <span class="caption">Before</span>
+            <div class="samples">
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/line-before.png"
+                  width="96"
+                  height="48"
+                  alt="Collapsed Line icon"
+                />
+              </div>
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/week-before.png"
+                  width="152"
+                  height="48"
+                  alt="1W missing selection styles"
+                />
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="caption">After</span>
+            <div class="samples">
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/line-after.png"
+                  width="208"
+                  height="72"
+                  alt="Line icon at 18px"
+                />
+              </div>
+              <div>
+                <img
+                  loading="lazy"
+                  src="/media/week-after.png"
+                  width="140"
+                  height="72"
+                  alt="1W selected"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="study detail" id="design">
+      <h4>Selection across themes</h4>
+      <div class="narrative">
+        <p class="words">
+          I used an AI assistant connected to Penpot through MCP to recreate the React toolbar as
+          linked components. I checked the selected Candles button against the shared color token in
+          both themes.
+        </p>
+      </div>
+      <div class="proof">
+        <div class="pair tokens">
+          <div>
+            <span class="caption">Dark</span
+            ><img
+              loading="lazy"
+              src="/media/candles-dark.png"
+              width="216"
+              height="72"
+              alt="Candles selected in dark mode"
+            />
+          </div>
+          <div>
+            <span class="caption">Light</span
+            ><img
+              loading="lazy"
+              src="/media/candles-light.png"
+              width="216"
+              height="72"
+              alt="Candles selected in light mode"
+            />
+          </div>
+        </div>
+        <details>
+          <summary>Penpot design</summary>
+          <div class="trace">
+            <img
+              loading="lazy"
+              src="/media/penpot-token.png"
+              width="298"
+              height="86"
+              alt="The chart style selected surface token references the shared control selected surface"
+            /><img
+              loading="lazy"
+              src="/media/penpot-history.png"
+              width="208"
+              height="86"
+              alt="The linked History instance shows Candles selected"
+            />
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="study detail" id="layout">
+      <h4>Touch controls</h4>
+      <div class="narrative">
+        <p class="words">
+          At 384px wide, the controls fit in one row for a mouse. With 44 × 44px touch targets, the
+          row needed 396px. I moved the interval and chart style controls to a second row in Penpot,
+          then built that layout in React.
+        </p>
+        <p class="words">
+          Press <kbd>Tab</kbd> to move between chart styles without interrupting the replay.
+          Selecting a different style stops the replay.
+        </p>
+      </div>
+      <div class="proof">
+        <div class="pair inputs">
+          <div>
+            <span class="caption">Mouse, one row</span
+            ><img
+              loading="lazy"
+              src="/media/mouse-384.png"
+              width="768"
+              height="72"
+              alt="Mouse toolbar with three groups on one line"
+            />
+          </div>
+          <div>
+            <span class="caption">Touch, two rows</span
+            ><img
+              loading="lazy"
+              src="/media/touch-384.png"
+              width="768"
+              height="216"
+              alt="Touch toolbar with mode above interval and style"
+            />
+          </div>
+        </div>
+        <details>
+          <summary>Penpot design</summary>
+          <div class="pair inputs">
+            <div>
+              <span class="caption">Mouse at 384px</span
+              ><img
+                loading="lazy"
+                src="/media/penpot-mouse-384.png"
+                width="394"
+                height="46"
+                alt="History with Candles selected and Line focused"
+              />
+            </div>
+            <div>
+              <span class="caption">Touch at 384px</span
+              ><img
+                loading="lazy"
+                src="/media/penpot-touch-384.png"
+                width="394"
+                height="118"
+                alt="History with 44px touch targets"
+              />
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="study" id="replay">
+      <h3>Trade replay performance</h3>
+      <div class="narrative">
+        <p class="words">
+          I replayed 12,000 simulated trades twice at 2,000 trades per second. First I requested a
+          chart update for every trade. Then I grouped trades into at most one update per screen
+          refresh.
+        </p>
+        <p class="words">
+          All six candles matched with 97% fewer React commits. Trades waited
+          longer for a chart update. At the 95th percentile, the delay from trade receipt to React
+          commit rose from 0.7 to 17.0 ms.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/stock-dashboard/" target="_blank" rel="noopener"
+            >Dashboard<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
+            href="https://github.com/nlevick/stock-dashboard#simulated-live"
+            target="_blank"
+            rel="noopener"
+            >Method<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+        <small>Choose Simulated live, then Compare.</small>
+      </div>
+      <div class="proof">
+        <div class="result">
+          <img
+            loading="lazy"
+            src="/media/replay-spy.png"
+            width="571"
+            height="395"
+            alt="SPY replay showing six one-second candles after Replay start, closing at $691.45"
+          />
+          <table aria-label="SPY replay results by chart update strategy">
+            <thead>
+              <tr>
+                <th scope="col">SPY</th>
+                <th scope="col">Per trade</th>
+                <th scope="col">Per refresh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Trades received</th>
+                <td>12,000</td>
+                <td>12,000</td>
+              </tr>
+              <tr>
+                <th scope="row">Update requests</th>
+                <td>12,000</td>
+                <td>361</td>
+              </tr>
+              <tr>
+                <th scope="row">React commits</th>
+                <td>12,000</td>
+                <td>361</td>
+              </tr>
+              <tr>
+                <th scope="row">Latency (p95)</th>
+                <td>0.7 ms</td>
+                <td>17.0 ms</td>
+              </tr>
+            </tbody>
+          </table>
+          <small>Timing varies by device.</small>
+        </div>
+      </div>
+    </article>
+  </section>
 </section>
