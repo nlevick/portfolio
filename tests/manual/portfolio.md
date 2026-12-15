@@ -38,11 +38,14 @@ wireframe at the same inner viewport size, excluding its toolbar.
    thumbnail. Compare Line and 1W before and after, dark and light Candles,
    and mouse and touch at equal widths. Expand each Penpot design independently.
    Check image sharpness and About alignment after resizing and expanding.
-6. Open Demo, Code, Storybook (Narrow container), Dashboard and Method signed
-   out. On a phone, inspect the toolbar and inline replay table. Verify 12,000
-   trades per pass, 12,000 versus 361 requests and commits, 0.7 versus 17.0 ms
-   p95 and the timing caveat. Try Simulated live → Compare with SPY. Expect
-   six matching candles. Device timings can differ.
+6. Signed out, open Demo, Code and Method. Demo should open History and
+   Method should open the Simulated live section. Open Storybook and wait
+   for the History story to finish with Line and 1W selected. On a phone,
+   inspect the toolbar and inline replay table. Verify 12,000 trades per
+   pass, 12,000 versus 361 requests and commits, 0.7 versus 17.0 ms p95
+   and the timing caveat. Choose Replay. Expect SPY in Simulated live
+   with Compare ready. Select Compare and keep the tab visible for about
+   13 seconds. Expect six matching candles. Device timings can differ.
 7. Check that About is centered with left-aligned copy. The first paragraph
    ends with “exploring data.” Scroll to the bottom and check that © 2026
    appears once, centered just above the fixed links and clear of the fade.
