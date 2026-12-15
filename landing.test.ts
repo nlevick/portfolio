@@ -49,11 +49,11 @@ test('Work presents one inline workflow and comparison before the dashboard', ()
   expect(page.querySelector('#open-workflow, #open-process-case, .video-dialog, #process-case-dialog')).toBeNull();
 });
 
-test('the dashboard shows reusable controls and links to their narrow container story', () => {
+test('the dashboard shows reusable controls and links to the History story', () => {
   const story = page.querySelectorAll('a[href*="/storybook/"]');
   expect(story).toHaveLength(1);
   expect(story[0].getAttribute('href')).toBe(
-    'https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--narrow-container'
+    'https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--history'
   );
   expect(Array.from(page.querySelectorAll('details > summary'), el => el.textContent))
     .toEqual(['Penpot design', 'Penpot design']);
@@ -63,7 +63,7 @@ test('the dashboard shows reusable controls and links to their narrow container 
 
 test('the inline SPY results link to the dashboard and method with no replay dialog', () => {
   expect(Array.from(page.querySelectorAll('#replay a'), a => a.getAttribute('href'))).toEqual([
-    'https://nlevick.github.io/stock-dashboard/',
+    'https://nlevick.github.io/stock-dashboard/?mode=live',
     'https://github.com/nlevick/stock-dashboard#simulated-live',
   ]);
   expect(Array.from(page.querySelectorAll('#replay tr'), row =>
