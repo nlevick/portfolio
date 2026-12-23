@@ -10,7 +10,7 @@ wireframe at the same inner viewport size, excluding its toolbar.
    icons and media, and no console or network errors. Pause and resume the
    wave. With reduced motion enabled, reload and check that the wave is still,
    its control hidden and the navigation usable.
-2. Scroll both ways through Home, Process, Work and About. Look for continuous
+2. Scroll both ways through Home, Work, Process and About. Look for continuous
    curved swells below the waterline, readable contrast and no hard seams.
    Check 320, 820, 1024 and 1366px widths, 568 × 320 landscape and 200% zoom.
    Expect no horizontal page scroll or cropped headings. The center stays

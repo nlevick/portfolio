@@ -3,15 +3,15 @@ import { assembleHtml } from './scripts/assemble-html';
 
 const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
-test('the main landmark orders Home, Process, Work, and About and the header links to each', () => {
+test('the main landmark orders Home, Work, Process, and About and the header links to each', () => {
   expect(page.querySelectorAll('main')).toHaveLength(1);
   const sections = Array.from(page.querySelectorAll('main > section'), (section) => section.id);
-  expect(sections).toEqual(['top', 'process', 'work', 'about']);
+  expect(sections).toEqual(['top', 'work', 'process', 'about']);
 
   const ids = Array.from(page.querySelectorAll('[id]'), el => el.id);
   expect(new Set(ids).size).toBe(ids.length);
   const sectionLinks = Array.from(page.querySelectorAll('.masthead a'), (link) => link.getAttribute('href'));
-  expect(sectionLinks).toEqual(['./', '#process', '#work', '#about']);
+  expect(sectionLinks).toEqual(['./', '#work', '#process', '#about']);
 });
 
 test('project and social links go to their published destinations', () => {

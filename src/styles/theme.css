@@ -63,7 +63,7 @@ main {
   background: var(--surface-chrome);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'home' 'process' 'work' 'about';
+  grid-template-areas: 'home' 'work' 'process' 'about';
   padding-block-end: var(--footer-height);
 }
 
