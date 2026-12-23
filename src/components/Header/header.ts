@@ -14,7 +14,7 @@ export function initHeader() {
   if (!masthead || !identity || !heroName || !tagline || !compactName || !navLinks?.length
       || !hero || !work || !process || !about || !marker) return;
 
-  const sections = [about, work, process];
+  const sections = [about, process, work];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let activeSection: string | undefined;
