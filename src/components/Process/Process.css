@@ -77,6 +77,11 @@
     padding-block: var(--space-4);
   }
 }
+@media (max-width: 1100px) {
+  .hub strong {
+    font-size: 1.25rem;
+  }
+}
 @media (max-width: 960px) {
   #process {
     width: 88%;
