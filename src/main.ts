@@ -7,8 +7,8 @@ import { initNavigation } from './navigation';
 import { initWarm } from './warm';
 
 const header = initHeader();
-let startPassage: ((hash: string) => boolean) | undefined;
-if (header) initNavigation(header.requestSection, (hash) => startPassage?.(hash) ?? false);
+let startPassage: ReturnType<typeof import('./components/Hero/hero').initHero>;
+if (header) initNavigation(header.requestSection, (hash, scroll) => startPassage?.(hash, scroll) ?? false);
 initWarm();
 initViewerVideo();
 initPanning();

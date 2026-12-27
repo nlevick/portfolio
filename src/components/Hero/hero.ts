@@ -1,6 +1,6 @@
 import { createArrival } from '../Depth/depth';
 import type { Place } from '../Header/header';
-import { CATCH_UP_TIME, clamp, createPassage, measureRise, type Passage, type PassageView } from './passage';
+import { clamp, createPassage, measureRise, type Passage, type PassageView } from './passage';
 import { createStars, measureStage, type SceneName } from './stars';
 
 const FRAME_LENGTH = 30;
@@ -8,6 +8,7 @@ const SPEED_CHANGE = 2.5;
 const LAYER_SPEEDS = [1.5, 2, 2.6];
 const RISE_SPREADS = [1, 1.25, 1.55];
 const RISE_ORIGIN = '62% 60%';
+const RISE_CATCH_UP_TIME = 40;
 const NAME_FOCUS = [0.564, 0.494];
 // --reach in Hero.css uses the same query, so the page keeps its height when the dive turns on.
 const DIVE = '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
@@ -47,6 +48,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   let risen: number | undefined;
   let stars: ReturnType<typeof createStars> | undefined;
   let scene: SceneName | undefined;
+  let diveLength = 1;
   let time = 0;
   let speed = 0;
   let lastFrame = 0;
@@ -55,8 +57,11 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const isCovered = () => hero.hasAttribute('data-covered');
 
-  const measureScroll = () =>
-    window.scrollY / Math.max(1, arrival.offsetHeight - firstProject.offsetHeight);
+  const measureDive = () => {
+    diveLength = Math.max(1, arrival.offsetHeight - firstProject.offsetHeight);
+  };
+
+  const measureScroll = () => window.scrollY / diveLength;
 
   const measureRiseGoal = () => clamp(window.scrollY, 0, work.offsetTop);
 
@@ -103,7 +108,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const showPassage = (current: Passage) => {
     showView(current.readView());
-    placeControls(current.choosePlace(measureScroll()));
+    placeControls(current.choosePlace());
   };
 
   const showRise = () => {
@@ -120,7 +125,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const followScroll = (step: number) => {
     const goal = measureRiseGoal();
     const gap = goal - (risen ?? goal);
-    risen = Math.abs(gap) < 0.5 ? goal : goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME);
+    risen = Math.abs(gap) < 0.5 ? goal : goal - gap * Math.exp((-step * 1000) / RISE_CATCH_UP_TIME);
     showRise();
   };
 
@@ -166,7 +171,6 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   };
 
   const fitStars = () => {
-    passage?.holdPlace(measureScroll());
     if (reducedMotion.matches) return;
 
     const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ?? 'desktop') as SceneName;
@@ -180,6 +184,14 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     resumeStars();
   };
 
+  const fitDive = () => {
+    measureDive();
+    if (passage && isCovered() && window.scrollY < diveLength) {
+      window.scrollTo({ top: diveLength, behavior: 'instant' });
+    }
+    resumeStars();
+  };
+
   const checkCover = () => {
     if (!passage) {
       hero.toggleAttribute('data-covered', work.getBoundingClientRect().top < -0.3 * hero.clientHeight);
@@ -189,6 +201,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const chooseMotion = () => {
     root.toggleAttribute('data-dive', dive.matches);
+    measureDive();
     passage = dive.matches ? createPassage(measureScroll()) : undefined;
     risen = passage || reducedMotion.matches ? undefined : measureRiseGoal();
     showView(AT_REST);
@@ -215,6 +228,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   });
 
   new ResizeObserver(fitStars).observe(hero);
+  new ResizeObserver(fitDive).observe(arrival);
   sky.addEventListener('load', fitStars);
   reducedMotion.addEventListener('change', () => {
     chooseMotion();
@@ -223,27 +237,25 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   dive.addEventListener('change', chooseMotion);
   document.addEventListener('visibilitychange', resumeStars);
   window.addEventListener('scroll', checkCover, { passive: true });
-  window.addEventListener('popstate', () => {
-    if (passage) endTrip(passage);
-    resumeStars();
-  });
   toggle.hidden = false;
   chooseMotion();
 
-  return (hash: string) => {
+  return (hash: string, scroll = 0) => {
     if (!passage) return false;
 
     const { arrived } = passage.readView();
     const now = performance.now();
 
     if (!hash) {
-      if (arrived < 0.5) return false;
+      const to = scroll / diveLength;
       endTrip(passage);
-      passage.startTrip(now, 'home', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+      resumeStars();
+      if (arrived < 0.5 || to >= 0.5) return false;
+      passage.startTrip(now, 'home', to, () => window.scrollTo({ top: scroll, behavior: 'instant' }));
     } else {
       const section = document.querySelector<HTMLElement>(hash);
       if (!section || arrived >= 0.5) return false;
-      passage.startTrip(now, section === work ? 'first' : 'later', () => {
+      passage.startTrip(now, section === work ? 'first' : 'later', 1, () => {
         section.scrollIntoView({ behavior: 'instant' });
         if (section === work) return;
         section.setAttribute('data-target', '');

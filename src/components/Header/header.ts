@@ -1,7 +1,7 @@
 export type Place = 'opening' | 'page';
 
 // --controls-fade in Header.css has to match, or the controls move before they have faded.
-const CONTROLS_FADE = 220;
+const CONTROLS_FADE = 160;
 
 export function initHeader() {
   const root = document.documentElement;

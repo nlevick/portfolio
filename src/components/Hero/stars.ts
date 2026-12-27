@@ -68,6 +68,7 @@ const PAD = 80;
 const EDGE = 24;
 const GLOW_CELL = 12;
 const GROUPS = 10;
+const GLOW_REST = 3;
 const SPRITE_SCALE = 3;
 
 // The object-position of .sky in Hero.css has to match, or the stars jump when they start.
@@ -380,6 +381,7 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
   let turn = 0;
   let field: Star[] | undefined;
   let lastTime = Infinity;
+  let lastTravel = 0;
 
   const growFromHeart = (x: number, y: number, growth: number) => {
     at.x = heart[0] + (x - heart[0]) * growth;
@@ -522,17 +524,19 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     }
 
     const hasJumped = Math.abs(time - lastTime) > 0.2;
+    const isDiving = travel !== lastTravel;
     lastTime = time;
+    lastTravel = travel;
     turn = (turn + 1) % GROUPS;
     for (let group = 0; group < GROUPS; group++) {
-      if (!hasJumped && !travel && !lift && group !== turn) continue;
+      if (!hasJumped && !lift && group !== turn) continue;
       recheckGroup(dust, nearlyShowing.dust, group, frame);
       recheckGroup(bright, nearlyShowing.bright, group, frame);
     }
 
     const growth = Math.exp(travel * 0.8);
     const tallness = growth * frame.spread;
-    glow.drawGlow(time);
+    if (hasJumped || !isDiving || turn % GLOW_REST === 0) glow.drawGlow(time);
     context.setTransform(scale * pixels, 0, 0, scale * pixels, left * pixels, top * pixels);
     context.globalAlpha = 1;
     context.fillStyle = '#011115';

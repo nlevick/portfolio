@@ -16,11 +16,15 @@ wireframe at the same inner viewport size, excluding its toolbar.
    drift up at different speeds, and the first project rises over them.
    The buttons fade out in place, then return at the top and bottom of the page.
    On a computer, scroll slowly and check that the view dives past the name into
-   the dark, and that the first project's waves and text come in from it. Scroll
-   back up and check that the project fades almost at once and the opening
-   follows. From the opening, choose Process and About. Each dives straight to
-   its section. The home mark fades the page out and returns to the opening. With
-   reduced motion, each jump is instant.
+   the dark, and that the first project's waves and text come in from it as you
+   scroll. The buttons fade out at the first scroll, a clear stretch of only
+   stars follows the name, and the buttons return near the section. Stop at any
+   point and check that the view holds still. Scroll back up and check that it
+   plays in reverse, with the same view at the same scroll position. Make the
+   window taller at the first project and check that it stays fully shown.
+   From the opening, choose Process and About. Each dives straight to
+   its section. The home mark and Back both fade the page out and return to the
+   opening. With reduced motion, each jump is instant.
 2. Scroll both ways through Home, Work, Process and About. Expect a wave at
    each change between near-black and teal, a coral glow only against
    near-black, readable contrast and no hard seams. Expect no wave behind text.
@@ -33,10 +37,11 @@ wireframe at the same inner viewport size, excluding its toolbar.
    summaries. Check for rounded focus rings on project links and both Penpot
    summaries. All rings must clear both fixed edges. Use Enter and Space on
    buttons. Interrupt a navigation jump, reverse scroll direction in the dark, then open
-   and refresh #top, #process, #work and #about directly. Check Back, Forward,
-   the compact home mark and one current link per section, none at Home.
-   Recheck after media loads and after opening disclosures. At page end
-   About must be current.
+   and refresh #top, #process, #work and #about directly. Scroll partway through
+   a section, then check that Back, Forward and refresh return to that spot with
+   no long scroll. Check the compact home mark and one current link per section,
+   none at Home. Recheck after media loads and after opening disclosures. At page
+   end About must be current.
 4. Verify the viewer precedes the dashboard. Play the inline workflow,
    pause it, drag its progress line, and replay it. Open it full screen and
    leave with Escape. Inspect text alternatives and static gestures before

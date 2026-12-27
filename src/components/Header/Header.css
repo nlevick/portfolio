@@ -1,5 +1,5 @@
 :root {
-  --controls-fade: 220ms;
+  --controls-fade: 160ms;
 }
 
 .masthead {
@@ -121,6 +121,11 @@
   .site-nav,
   .site-footer {
     transition: opacity var(--controls-fade) ease 160ms, visibility var(--controls-fade) ease 160ms;
+  }
+
+  .compact-name {
+    transition-duration: 500ms;
+    transition-timing-function: ease-in-out;
   }
 
   [data-controls-hidden] .masthead::before,
