@@ -62,13 +62,13 @@
   display: grid;
   min-height: var(--section-min-height);
   grid-template-rows: 1fr auto;
-  row-gap: 3rem;
-  padding-block: 3rem var(--footer-fade-overhang);
+  row-gap: var(--space-48);
+  padding-block: var(--space-48) var(--footer-fade-overhang);
 }
 .about .content {
   width: min(86%, 62ch);
   margin: auto;
-  font-size: clamp(16px, 1.38vw, 20px);
+  font: var(--type-body);
 }
 #about-title {
   color: var(--text-primary);
@@ -79,5 +79,5 @@
 }
 .copyright {
   text-align: center;
-  color: var(--text-secondary);
+  font: var(--type-summary);
 }

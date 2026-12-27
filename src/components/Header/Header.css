@@ -8,7 +8,7 @@
   --hero-visibility: 1;
   --nav-progress: 0;
   --surface-visibility: 0;
-  --nav-arrival: 0.75rem;
+  --nav-arrival: var(--space-12);
 
   position: absolute;
   inset: 0 0 auto;
@@ -68,7 +68,7 @@
   width: var(--control-size);
   height: var(--control-size);
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--corner-round);
   color: var(--text-primary);
   opacity: 0;
   visibility: hidden;
@@ -100,7 +100,7 @@
   inset-inline-start: 50%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   transform: translateX(-50%);
   pointer-events: auto;
 }
@@ -138,7 +138,7 @@
 
   .site-nav {
     inset-inline-start: calc(50% + (50% - var(--edge-gutter)) * var(--nav-progress));
-    gap: 0.3rem;
+    gap: var(--space-4);
     transform: translateX(calc(-50% - 50% * var(--nav-progress)));
   }
 
@@ -148,10 +148,6 @@
 }
 
 @media (max-width: 22rem) {
-  .site-nav {
-    gap: 0.24rem;
-  }
-
   .site-nav .control {
     padding-inline: 0.42rem;
   }

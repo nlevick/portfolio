@@ -6,7 +6,7 @@
   height: var(--footer-height);
   align-items: center;
   justify-content: center;
-  padding: 0.25rem 0 calc(0.25rem + env(safe-area-inset-bottom));
+  padding: var(--space-4) 0 calc(var(--space-4) + env(safe-area-inset-bottom));
 }
 
 .site-footer::before {
@@ -23,7 +23,7 @@
 }
 
 .footer-links {
-  gap: 0.45rem;
+  gap: var(--space-8);
   display: flex;
   justify-content: center;
 }
@@ -33,7 +33,7 @@
   width: var(--control-size);
   height: var(--control-size);
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--corner-round);
   color: var(--footer-icon);
 }
 
