@@ -14,21 +14,107 @@
 }
 
 :root {
+  --gray-50: #f2f4f5;
+  --gray-100: #dae5e4;
+  --gray-300: #c5cbce;
+  --gray-400: #adbabc;
+  --gray-950: #010a0d;
+  --teal-100: #d3f3ee;
+  --teal-200: #a6ece2;
+  --teal-300: #86d3c9;
+  --teal-400: #5ccbc3;
+  --teal-500: #46b3ad;
+  --teal-600: #3a9c97;
+  --teal-700: #2f8683;
+  --teal-800: #004b4d;
+  --teal-850: #003538;
+  --teal-900: #051b20;
+  --teal-950: #011115;
+  --coral-200: #ffd1b6;
+  --coral-400: #f48b73;
+  --coral-600: #d2552f;
+}
+
+:root {
+  --text-primary: var(--gray-50);
+  --text-secondary: var(--gray-300);
+  --text-name: var(--gray-100);
+  --text-subtitle: var(--gray-400);
+  --accent: var(--teal-200);
+  --accent-pressed: var(--teal-400);
+  --control-surface: var(--teal-900);
+  --control-hover: var(--teal-850);
+  --control-pressed: var(--gray-950);
+  --control-edge: var(--teal-500);
+  --control-light: var(--teal-100);
+  --icon-secondary: var(--teal-600);
+  --icon-hover: var(--teal-300);
+  --icon-pressed: var(--teal-700);
+  --bg-primary: var(--teal-950);
+  --bg-lit: var(--teal-800);
+  --bg-deep: var(--gray-950);
+  --shadow: var(--gray-950);
+  --star: var(--teal-100);
+  --star-halo: var(--teal-300);
+  --layer-edge: var(--teal-200);
+  --layer-light: var(--teal-300);
+  --layer-shade: var(--teal-700);
+  --glow-core: var(--coral-200);
+  --glow: var(--coral-400);
+  --glow-falloff: var(--coral-600);
+
+  --font: Inter, system-ui, sans-serif;
+  --font-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --type-result: 600 clamp(3.0625rem, 1.998rem + 4.366vw, 5rem)/1 var(--font);
+  --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05 var(--font-title);
+  --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
+  --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1 var(--font-title);
+  --type-subtitle: 400 clamp(1.5rem, 1.294rem + 0.845vw, 1.875rem)/1.2 var(--font);
+  --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
+  --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
+  --type-summary: 400 1rem/1.5 var(--font);
+  --type-label: 500 1rem/1.4 var(--font);
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-192: 12rem;
+  --space-384: 24rem;
+
+  --corner-key: 0.25rem;
+  --corner-control: 0.625rem;
+  --corner-card: 1rem;
+  --corner-round: 50%;
+
+  --motion-press: 60ms;
+  --motion-hover: 180ms;
+  --motion-slide: 320ms;
+  --motion-leave: 420ms;
+  --motion-arrive: 1400ms;
+  --motion-glow: 900ms;
+
+  --shadow-rest: 0 1px 2px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 10px 22px -6px color-mix(in srgb, var(--shadow) 80%, transparent), inset 0 0 0 transparent;
+  --shadow-hover: 0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 16px 28px -7px color-mix(in srgb, var(--shadow) 85%, transparent), inset 0 0 0 transparent;
+  --shadow-pressed: 0 0 0 transparent, 0 0 0 transparent,
+    inset 0 2px 8px color-mix(in srgb, var(--shadow) 80%, transparent);
+  --focus-band: 0 0 0 7px var(--bg-deep);
+
   --chrome-edge-rgb: 4 19 29;
   --surface-chrome: rgb(var(--chrome-edge-rgb));
-  --surface-card: rgb(18 38 43 / 0.68);
   --card-edge: rgb(146 174 174 / 0.16);
-  --text-primary: #edf9f9;
-  --text-secondary: #c1d9dc;
-  --accent: #85f5df;
   --interaction-glow-rgb: 109 232 213;
   --control-size: 2.75rem;
   --control-press-offset: 1px;
   --control-press-duration: 70ms;
   --control-release-duration: 150ms;
-  --control-surface: linear-gradient(180deg, #122e43, #0b1c2e);
-  --control-hover: #123449;
-  --control-edge: rgb(var(--interaction-glow-rgb) / 0.48);
   --control-shadow: inset 0 0 0 1px rgb(var(--interaction-glow-rgb) / 0.07), 0 2px 10px #00071173;
   --sky-grain-rgb: 177 220 236;
   --water-fill: #239f9c;
@@ -44,7 +130,7 @@
   --gutter: clamp(1rem, 5vw, 4rem);
 
   color: var(--text-secondary);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font);
   scroll-padding-block: var(--header-height) calc(var(--footer-height) + var(--footer-fade-overhang));
   scroll-behavior: smooth;
 }
