@@ -137,10 +137,11 @@
 
 #process {
   --level-start: 160;
-  --wave-room: calc(150 * var(--wave-unit));
+  --wave-room: calc(108 * var(--wave-unit));
 
   margin-top: calc(205 * var(--wave-unit));
   padding-top: var(--wave-room);
+  padding-bottom: var(--space-64);
 }
 
 #process::before {
@@ -155,7 +156,7 @@
 }
 
 #about {
-  --wave-room: calc(290 * var(--wave-unit));
+  --wave-room: calc(200 * var(--wave-unit));
 
   padding-top: var(--wave-room);
 }
@@ -222,13 +223,13 @@
 
 .about-front {
   --x: -260;
-  --y: -266;
+  --y: -326;
   --width: 1620;
 }
 
 .about-glow {
   --x: -260;
-  --y: 84;
+  --y: 24;
   --width: 1620;
 }
 
@@ -350,7 +351,7 @@
 }
 .about .content {
   width: min(86%, 62ch);
-  margin: auto;
+  margin: 0 auto auto;
   font: var(--type-body);
 }
 #about-title {
