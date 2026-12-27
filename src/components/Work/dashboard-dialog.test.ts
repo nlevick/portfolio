@@ -31,7 +31,7 @@ test('keyboard activation opens the image and native Escape and Close return foc
     if (action === 'Escape') {
       if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
     } else {
-      expect(close.textContent).toBe('Close');
+      expect(close.getAttribute('aria-label')).toBe('Close');
       expect(close.form?.getAttribute('method')).toBe('dialog');
       close.form!.onsubmit = event => {
         event.preventDefault();

@@ -1,14 +1,15 @@
 export function initHeader() {
   const masthead = document.querySelector<HTMLElement>('.masthead');
   const compactName = masthead?.querySelector<HTMLAnchorElement>('.compact-name');
-  const navLinks = masthead?.querySelectorAll<HTMLAnchorElement>('.site-nav a');
+  const nav = masthead?.querySelector<HTMLElement>('.site-nav');
+  const navLinks = nav?.querySelectorAll<HTMLAnchorElement>('a');
   const hero = document.getElementById('top');
   const work = document.getElementById('work');
   const process = document.getElementById('process');
   const about = document.getElementById('about');
   const marker = document.getElementById('waterline-marker');
 
-  if (!masthead || !compactName || !navLinks?.length
+  if (!masthead || !compactName || !nav || !navLinks?.length
       || !hero || !work || !process || !about || !marker) return;
 
   const sections = [about, process, work];
@@ -18,6 +19,11 @@ export function initHeader() {
   let requestedSection: string | undefined;
   let frame = 0;
 
+  const placeCurrentMarker = () => {
+    const link = nav.querySelector<HTMLAnchorElement>('[aria-current]');
+    if (link) nav.style.setProperty('--current-link-center', `${link.offsetLeft + link.offsetWidth / 2}px`);
+  };
+
   const setActiveSection = (section: string) => {
     if (activeSection === section) return;
 
@@ -26,6 +32,7 @@ export function initHeader() {
       else link.removeAttribute('aria-current');
     }
     activeSection = section;
+    placeCurrentMarker();
   };
 
   const renderScrollState = () => {
@@ -80,6 +87,8 @@ export function initHeader() {
 
   const sectionObserver = new ResizeObserver(scheduleRender);
   for (const section of sections) sectionObserver.observe(section);
+  const linkObserver = new ResizeObserver(placeCurrentMarker);
+  for (const link of navLinks) linkObserver.observe(link);
   for (const link of [compactName, ...navLinks]) {
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.altKey

@@ -38,13 +38,6 @@
 * + .words {
   margin-top: var(--space-16);
 }
-.words kbd {
-  font: 550 0.88em Inter;
-  padding: 2px 6px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  color: var(--accent);
-}
 .actions {
   display: flex;
   gap: var(--space-4) var(--space-24);
@@ -54,23 +47,55 @@
 .actions a,
 summary {
   border-radius: var(--corner-control);
+  color: var(--accent);
+  font: var(--type-label);
 }
 .actions a {
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
   min-height: var(--control-size);
-  font: var(--type-label);
-  color: var(--accent);
+  margin-inline: calc(-1 * var(--space-8));
+  padding-inline: var(--space-8);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 50%, transparent);
   text-underline-offset: 5px;
 }
 .actions svg {
-  width: 19px;
-  height: 19px;
-  fill: currentColor;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
-.actions a:hover {
-  color: var(--text-primary);
+@media (hover: hover) {
+  .actions a:hover {
+    text-decoration: underline 2px currentColor;
+  }
+  .actions a:hover svg {
+    translate: 2px -2px;
+  }
+  summary:hover {
+    color: var(--text-primary);
+  }
+}
+.actions a:active,
+summary:active {
+  color: var(--accent-pressed);
+  translate: 0 1px;
+}
+.actions a:active svg {
+  translate: 0;
+}
+.actions a:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actions :is(a, svg),
+  summary {
+    transition: var(--motion-hover) ease;
+    transition-property: color, translate;
+  }
+  .actions a:active,
+  summary:active {
+    transition-duration: var(--motion-press);
+  }
 }
 #work img,
 .opening video {
@@ -127,10 +152,8 @@ summary {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.comparison .comparison-play {
-  gap: var(--space-8);
-  min-height: var(--control-size);
-  text-transform: none;
+.comparison-play {
+  padding-inline-start: var(--space-16);
 }
 .comparison-description {
   position: absolute;
@@ -181,17 +204,6 @@ summary {
   }
 }
 
-.comparison-keycap {
-  flex: none;
-  padding: 0.16em 0.32em;
-  border: 1px solid var(--control-edge);
-  border-radius: var(--corner-key);
-  color: var(--text-primary);
-  font: inherit;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
 .comparison[data-space-tap] .comparison-keycap {
   border-color: var(--accent);
   background: var(--accent);
@@ -221,11 +233,6 @@ summary {
   margin-block-start: var(--space-8);
 }
 
-.comparison-play svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
 .comparison-progress {
   flex: 1;
   min-inline-size: 0;
@@ -234,11 +241,11 @@ summary {
   appearance: none;
   border: 0;
   border-radius: 1rem;
-  background: rgb(var(--interaction-glow-rgb) / 0.17);
+  background: color-mix(in srgb, var(--control-edge) 34%, transparent);
 }
 
 .comparison-progress::-webkit-progress-bar {
-  background: rgb(var(--interaction-glow-rgb) / 0.17);
+  background: color-mix(in srgb, var(--control-edge) 34%, transparent);
 }
 
 .comparison-progress::-webkit-progress-value {
@@ -350,11 +357,6 @@ summary {
   cursor: pointer;
   width: fit-content;
   padding-block: var(--space-12);
-  font: var(--type-label);
-  color: var(--accent);
-}
-summary:hover {
-  color: var(--text-primary);
 }
 .trace {
   display: grid;

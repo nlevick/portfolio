@@ -51,8 +51,8 @@ wireframe at the same inner viewport size, excluding its toolbar.
    ends with “exploring data.” Scroll to the bottom and check that © 2026
    appears once, centered just above the fixed links and clear of the fade.
    Hover, tab and tap GitHub, LinkedIn and CodePen throughout the page. Verify
-   destinations, 36px icons, 44px targets and safe-area clearance. On hover,
-   icons brighten and grow by 10%. With reduced motion they only brighten.
+   destinations, 34px icons, 44px targets and safe-area clearance. On hover,
+   icons brighten and keep their size. After a tap, no hover color stays.
    LinkedIn may require sign-in.
 8. Review the full diff and preview before merging. After publication verify
    the Pages revision and repeat navigation, playback and project link checks

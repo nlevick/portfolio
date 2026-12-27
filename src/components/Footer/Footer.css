@@ -34,39 +34,38 @@
   height: var(--control-size);
   place-items: center;
   border-radius: var(--corner-round);
-  color: var(--footer-icon);
+  color: var(--icon-secondary);
+}
+
+@media (hover: hover) {
+  .footer-links a:hover {
+    color: var(--icon-hover);
+  }
+}
+
+.footer-links a:active {
+  color: var(--icon-pressed);
+  translate: 0 1px;
 }
 
 .footer-links a:focus-visible {
   outline-offset: 0;
-}
-
-.footer-links a:hover,
-.footer-links a:active {
-  color: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg-deep);
 }
 
 .footer-links svg {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.125rem;
+  height: 2.125rem;
   fill: currentColor;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-links a {
-    transition: translate var(--control-release-duration) ease-out;
+    transition: var(--motion-hover) ease;
+    transition-property: color, translate;
   }
 
   .footer-links a:active {
-    translate: 0 var(--control-press-offset);
-    transition-duration: var(--control-press-duration);
-  }
-
-  .footer-links svg {
-    transition: transform 250ms ease-in-out;
-  }
-
-  .footer-links a:hover svg {
-    transform: scale(1.1);
+    transition-duration: var(--motion-press);
   }
 }
