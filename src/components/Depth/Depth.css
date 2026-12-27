@@ -398,6 +398,6 @@
 
 @keyframes glow-flare {
   40% {
-    opacity: 1;
+    opacity: 0.65;
   }
 }
