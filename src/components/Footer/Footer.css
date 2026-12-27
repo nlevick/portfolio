@@ -16,7 +16,8 @@
   position: absolute;
   z-index: -1;
   inset: calc(-1 * var(--footer-fade-overhang)) 0 0;
-  background: linear-gradient(to top, var(--edge-fade));
+  background: color-mix(in srgb, var(--bg-deep) 60%, transparent);
+  mask: linear-gradient(to top, var(--edge-fade));
   pointer-events: none;
   content: '';
 }

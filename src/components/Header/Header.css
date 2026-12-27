@@ -12,8 +12,9 @@
 
 .masthead::before {
   position: absolute;
-  inset: 0 0 -1.5rem;
-  background: linear-gradient(var(--edge-fade));
+  inset: 0 0 -2.5rem;
+  background: color-mix(in srgb, var(--bg-deep) 50%, transparent);
+  mask: linear-gradient(var(--edge-fade));
   opacity: 0;
   content: '';
 }
