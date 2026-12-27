@@ -61,7 +61,8 @@
 }
 
 #work,
-#work > section,
+.arrival > section,
+#market,
 #replay,
 #process,
 #about {
@@ -69,11 +70,52 @@
 }
 
 #work {
+  --wave-room: max(var(--space-96), 295 * var(--wave-unit));
+
   scroll-margin-top: calc(-1 * var(--header-height));
 }
 
+[data-dive] #work {
+  margin-top: calc(-1 * var(--reach));
+  scroll-margin-top: calc(-1 * (var(--reach) + var(--header-height)));
+}
+
+[data-dive] #work[data-away] {
+  pointer-events: none;
+}
+
+[data-dive] #work::before {
+  clip-path: none;
+  opacity: var(--floor);
+}
+
+[data-dive] .arrival::after {
+  display: block;
+  height: var(--reach);
+  content: '';
+}
+
+[data-dive] .arrival > section {
+  position: sticky;
+  top: 0;
+}
+
+.waves img[data-late],
+.waves .glow[data-unlit] {
+  opacity: 0 !important;
+}
+
+[data-passage] > section:not(.hero, [data-target]) {
+  z-index: -2;
+  opacity: var(--shown);
+}
+
+[data-passage] > [data-target]::before {
+  opacity: var(--shown);
+}
+
 #pathology-viewer {
-  padding-top: max(var(--space-96), 295 * var(--wave-unit));
+  padding-top: var(--wave-room);
 }
 
 #market {
@@ -95,9 +137,10 @@
 
 #process {
   --level-start: 160;
+  --wave-room: calc(150 * var(--wave-unit));
 
   margin-top: calc(205 * var(--wave-unit));
-  padding-top: calc(150 * var(--wave-unit));
+  padding-top: var(--wave-room);
 }
 
 #process::before {
@@ -112,7 +155,9 @@
 }
 
 #about {
-  padding-top: calc(290 * var(--wave-unit));
+  --wave-room: calc(290 * var(--wave-unit));
+
+  padding-top: var(--wave-room);
 }
 
 .viewer-front {
@@ -223,8 +268,8 @@
     display: block;
   }
 
-  #pathology-viewer {
-    padding-top: calc(195 * var(--wave-unit));
+  #work {
+    --wave-room: calc(195 * var(--wave-unit));
   }
 
   #market {
@@ -246,9 +291,9 @@
 
   #process {
     --level-start: 165;
+    --wave-room: calc(165 * var(--wave-unit));
 
     margin-top: calc(30 * var(--wave-unit));
-    padding-top: calc(165 * var(--wave-unit));
   }
 
   #process::before {
@@ -260,7 +305,7 @@
   }
 
   #about {
-    padding-top: calc(160 * var(--wave-unit));
+    --wave-room: calc(160 * var(--wave-unit));
   }
 
   .phone-viewer {
@@ -278,6 +323,20 @@
 
   .phone-process {
     --y: -100;
+  }
+}
+
+@media (width > 46rem) and (height >= 500px) {
+  #process {
+    scroll-margin-top: min(0px, 10svh - var(--wave-room));
+  }
+}
+
+@media (height < 500px) {
+  #work,
+  #process,
+  #about {
+    scroll-margin-top: min(0px, var(--space-48) - var(--wave-room));
   }
 }
 
@@ -301,4 +360,10 @@
 .copyright {
   text-align: center;
   font: var(--type-summary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves .glow:not([data-unlit]) {
+    transition: opacity var(--motion-glow) ease-out;
+  }
 }

@@ -1,4 +1,4 @@
-type Place = 'opening' | 'page';
+export type Place = 'opening' | 'page';
 
 // --controls-fade in Header.css has to match, or the controls move before they have faded.
 const CONTROLS_FADE = 220;
@@ -16,7 +16,7 @@ export function initHeader() {
 
   if (!masthead || !compactName || !nav || !navLinks?.length || !hero || !work || !process || !about) return;
 
-  const sections = [about, process, work];
+  const sections = [about, process];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeSection: string | undefined;
   let requestedSection: string | undefined;
@@ -75,13 +75,17 @@ export function initHeader() {
     const sectionOffset = masthead.offsetHeight + 2;
     const { scrollHeight, clientHeight } = root;
     const atPageEnd = scroll > 0 && scroll >= scrollHeight - clientHeight - 1;
+
+    if (!root.hasAttribute('data-dive')) {
+      if (scroll >= heroHeight * 0.85) moveControls('page');
+      else moveControls(scroll <= heroHeight * 0.02 ? 'opening' : undefined);
+    }
+
     const current = atPageEnd
       ? about
-      : sections.find((section) => section.getBoundingClientRect().top <= sectionOffset);
+      : sections.find((section) => section.getBoundingClientRect().top <= sectionOffset)
+        ?? (requestedPlace === 'page' ? work : undefined);
     const section = current ? `#${current.id}` : '';
-
-    if (scroll >= heroHeight * 0.85) moveControls('page');
-    else moveControls(scroll <= heroHeight * 0.02 ? 'opening' : undefined);
 
     setActiveSection(requestedSection ?? section);
     if (requestedSection === section) requestedSection = undefined;
@@ -96,7 +100,7 @@ export function initHeader() {
   };
 
   const sectionObserver = new ResizeObserver(scheduleRender);
-  for (const section of sections) sectionObserver.observe(section);
+  for (const section of [work, ...sections]) sectionObserver.observe(section);
   const linkObserver = new ResizeObserver(placeCurrentMarker);
   for (const link of navLinks) linkObserver.observe(link);
   document.addEventListener('scrollend', () => {
@@ -112,8 +116,15 @@ export function initHeader() {
   });
   renderScrollState();
 
-  return (section: string) => {
-    requestedSection = section;
-    setActiveSection(section);
+  return {
+    requestSection(section: string) {
+      requestedSection = section;
+      setActiveSection(section);
+    },
+    placeControls(place: Place | undefined) {
+      if (place === requestedPlace) return;
+      moveControls(place);
+      scheduleRender();
+    },
   };
 }

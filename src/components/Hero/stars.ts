@@ -1,3 +1,7 @@
+import { clamp, ease } from './passage';
+
+const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
+
 type Point = [x: number, y: number];
 type Scene = {
   size: Point;
@@ -81,13 +85,6 @@ const scenes: Record<SceneName, Scene> = {
     sweep: [[-60, 325], [115, 405], [205, 55], [450, 115]], thickness: [27, 42, 30],
     cluster: [58, 34], fade: [285, 360], dust: 0.00425, mid: 0.0021, bright: 20, apart: 24,
   },
-};
-
-const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
-const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
-const ease = (from: number, to: number, value: number) => {
-  const amount = clamp((value - from) / (to - from));
-  return amount * amount * (3 - 2 * amount);
 };
 
 const pickRandom = (index: number, salt: number) => {

@@ -2,7 +2,10 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { initHero } from './hero';
 
 const { drawStars } = vi.hoisted(() => ({ drawStars: vi.fn() }));
-vi.mock('./stars', () => ({ createStars: () => ({ resizeStars() {}, drawStars }) }));
+vi.mock('./stars', () => ({
+  createStars: () => ({ resizeStars() {}, drawStars }),
+  measureStage: () => ({ focus: [0, 0] }),
+}));
 
 afterEach(() => {
   vi.useRealTimers();
@@ -12,12 +15,15 @@ afterEach(() => {
 
 test('the control stops and restarts the stars and updates its accessible name', () => {
   document.body.innerHTML = `
-    <section id="top">
-      <img class="sky" alt="" />
-      <canvas class="stars"></canvas>
-      <button class="stars-toggle" aria-label="Pause the stars" hidden></button>
-    </section>
-    <section id="work"></section>
+    <main>
+      <section id="top">
+        <img class="sky" alt="" />
+        <canvas class="stars"></canvas>
+        <div class="hero-identity"></div>
+        <button class="stars-toggle" aria-label="Pause the stars" hidden></button>
+      </section>
+      <section id="work"><div class="arrival"><section></section></div></section>
+    </main>
   `;
   vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'performance'] });
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {} }));
@@ -32,7 +38,7 @@ test('the control stops and restarts the stars and updates its accessible name',
     return drawStars.mock.calls.length;
   };
 
-  initHero();
+  initHero(() => {});
   const toggle = document.querySelector<HTMLButtonElement>('.stars-toggle')!;
   expect(toggle.hidden).toBe(false);
   expect(countDraws(1000)).toBeGreaterThan(0);

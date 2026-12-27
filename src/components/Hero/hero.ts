@@ -1,18 +1,47 @@
-import { createStars, type SceneName } from './stars';
+import { createArrival } from '../Depth/depth';
+import type { Place } from '../Header/header';
+import { createPassage, type Passage, type PassageView } from './passage';
+import { createStars, measureStage, type SceneName } from './stars';
 
 const FRAME_LENGTH = 30;
 const SPEED_CHANGE = 2.5;
+const LAYER_SPEEDS = [1.5, 2, 2.6];
+const NAME_FOCUS = [0.564, 0.494];
+// --reach in Hero.css uses the same query, so the page keeps its height when the dive turns on.
+const DIVE = '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
+const AT_REST: PassageView = {
+  travel: 0,
+  nameSize: 1,
+  nameOpacity: 1,
+  veil: 0,
+  floor: 1,
+  arrived: 1,
+  landed: 1,
+  shown: undefined,
+  isCovered: false,
+};
 
-export function initHero() {
+export function initHero(placeControls: (place: Place | undefined) => void) {
+  const root = document.documentElement;
+  const page = document.querySelector('main');
   const hero = document.getElementById('top');
   const work = document.getElementById('work');
+  const arrival = work?.querySelector<HTMLElement>('.arrival');
+  const firstProject = arrival?.querySelector<HTMLElement>('section');
   const sky = hero?.querySelector<HTMLImageElement>('.sky');
   const canvas = hero?.querySelector<HTMLCanvasElement>('.stars');
+  const layers = hero?.querySelectorAll<HTMLElement>('.layer');
+  const identity = hero?.querySelector<HTMLElement>('.hero-identity');
   const toggle = hero?.querySelector<HTMLButtonElement>('.stars-toggle');
 
-  if (!hero || !work || !sky || !canvas || !toggle) return;
+  if (!page || !hero || !work || !arrival || !firstProject || !sky || !canvas || !layers
+      || !identity || !toggle) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dive = window.matchMedia(DIVE);
+  const placeFirstProject = createArrival(firstProject);
+  let placeTarget: ReturnType<typeof createArrival> | undefined;
+  let passage: Passage | undefined;
   let stars: ReturnType<typeof createStars> | undefined;
   let scene: SceneName | undefined;
   let time = 0;
@@ -20,26 +49,71 @@ export function initHero() {
   let lastFrame = 0;
   let frame = 0;
   let isPaused = false;
-  let isCovered = false;
+
+  const isCovered = () => hero.hasAttribute('data-covered');
+
+  const measureScroll = () =>
+    window.scrollY / Math.max(1, arrival.offsetHeight - firstProject.offsetHeight);
+
+  const isTraveling = () => !!passage && !passage.isSettled(measureScroll());
 
   const shouldRun = () =>
-    !!stars && !reducedMotion.matches && !document.hidden && !isCovered && (!isPaused || speed > 0);
+    !!stars && !reducedMotion.matches && !document.hidden
+    && (isTraveling() || (!isCovered() && (!isPaused || speed > 0)));
 
   const scheduleFrame = () => {
     if (!frame && shouldRun()) frame = requestAnimationFrame(advance);
+  };
+
+  const showView = (view: PassageView) => {
+    layers.forEach((layer, index) => {
+      layer.style.scale = view.travel ? String(Math.exp(view.travel * LAYER_SPEEDS[index])) : '';
+    });
+    identity.style.scale = view.travel ? String(view.nameSize) : '';
+    identity.style.opacity = String(view.nameOpacity);
+    hero.style.setProperty('--veil', String(view.veil));
+    hero.toggleAttribute('data-moving', view.travel > 0);
+    hero.toggleAttribute('data-covered', view.isCovered);
+    work.style.setProperty('--floor', String(view.floor));
+    work.toggleAttribute('data-away', view.arrived < 0.9);
+    placeFirstProject(view.arrived);
+
+    page.toggleAttribute('data-passage', view.shown !== undefined);
+    page.style.setProperty('--shown', String(view.shown ?? 1));
+    placeTarget?.(view.landed);
+    if (view.shown === undefined) {
+      placeTarget = undefined;
+      page.querySelector('[data-target]')?.removeAttribute('data-target');
+    }
+  };
+
+  const showPassage = (current: Passage) => {
+    showView(current.readView());
+    placeControls(current.choosePlace(measureScroll()));
+  };
+
+  const endTrip = (current: Passage) => {
+    current.cancelTrip();
+    showPassage(current);
   };
 
   const advance = (now: number) => {
     frame = 0;
     if (!shouldRun()) return;
 
-    if (now - lastFrame >= FRAME_LENGTH) {
+    const canTravel = isTraveling();
+    if (canTravel || now - lastFrame >= FRAME_LENGTH) {
       const step = Math.min(0.1, (now - lastFrame) / 1000);
       const change = step * SPEED_CHANGE;
       lastFrame = now;
       speed = isPaused ? Math.max(0, speed - change) : Math.min(1, speed + change);
       time += step * speed;
-      stars?.drawStars(time, 0);
+
+      if (passage && canTravel) {
+        passage.stepPassage(now, step, measureScroll());
+        showPassage(passage);
+      }
+      if (!isCovered()) stars?.drawStars(time, passage?.readView().travel ?? 0);
     }
     scheduleFrame();
   };
@@ -50,21 +124,38 @@ export function initHero() {
   };
 
   const fitStars = () => {
+    passage?.holdPlace(measureScroll());
     if (reducedMotion.matches) return;
 
     const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ?? 'desktop') as SceneName;
     if (!stars || scene !== nextScene) stars = createStars(canvas, nextScene);
     scene = nextScene;
-    stars.resizeStars(hero.clientWidth, hero.clientHeight);
-    stars.drawStars(time, 0);
+
+    const { clientWidth: width, clientHeight: height } = hero;
+    const [x, y] = measureStage(nextScene, width, height).focus;
+    for (const layer of layers) layer.style.transformOrigin = `${x}px ${y}px`;
+    identity.style.transformOrigin = `${NAME_FOCUS[0] * width - identity.offsetLeft}px ${
+      NAME_FOCUS[1] * height - identity.offsetTop}px`;
+
+    stars.resizeStars(width, height);
+    stars.drawStars(time, passage?.readView().travel ?? 0);
     canvas.setAttribute('data-ready', '');
     resumeStars();
   };
 
   const checkCover = () => {
-    isCovered = work.getBoundingClientRect().top < -0.3 * hero.clientHeight;
-    hero.toggleAttribute('data-covered', isCovered);
+    if (!passage) {
+      hero.toggleAttribute('data-covered', work.getBoundingClientRect().top < -0.3 * hero.clientHeight);
+    }
     resumeStars();
+  };
+
+  const chooseMotion = () => {
+    root.toggleAttribute('data-dive', dive.matches);
+    passage = dive.matches ? createPassage(measureScroll()) : undefined;
+    if (passage) showPassage(passage);
+    else showView(AT_REST);
+    checkCover();
   };
 
   toggle.addEventListener('click', () => {
@@ -76,11 +167,46 @@ export function initHero() {
     resumeStars();
   });
 
+  work.addEventListener('focusin', ({ target }) => {
+    if (target !== work && work.hasAttribute('data-away') && firstProject.contains(target as Node)) {
+      work.scrollIntoView();
+    }
+  });
+
   new ResizeObserver(fitStars).observe(hero);
   sky.addEventListener('load', fitStars);
   reducedMotion.addEventListener('change', fitStars);
+  dive.addEventListener('change', chooseMotion);
   document.addEventListener('visibilitychange', resumeStars);
   window.addEventListener('scroll', checkCover, { passive: true });
+  window.addEventListener('popstate', () => {
+    if (passage) endTrip(passage);
+    resumeStars();
+  });
   toggle.hidden = false;
-  checkCover();
+  chooseMotion();
+
+  return (hash: string) => {
+    if (!passage) return false;
+
+    const { arrived } = passage.readView();
+    const now = performance.now();
+
+    if (!hash) {
+      if (arrived < 0.5) return false;
+      endTrip(passage);
+      passage.startTrip(now, 'home', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+    } else {
+      const section = document.querySelector<HTMLElement>(hash);
+      if (!section || arrived >= 0.5) return false;
+      passage.startTrip(now, section === work ? 'first' : 'later', () => {
+        section.scrollIntoView({ behavior: 'instant' });
+        if (section === work) return;
+        section.setAttribute('data-target', '');
+        placeTarget = createArrival(section);
+      });
+    }
+    resumeStars();
+    return true;
+  };
 }

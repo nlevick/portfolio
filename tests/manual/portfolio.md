@@ -11,9 +11,15 @@ wireframe at the same inner viewport size, excluding its toolbar.
    and no console or network errors. Expect the waves to frame the stars and
    the name to stay clear of the sweep. The stars drift with no flash when they
    start. Pause and resume them. With reduced motion enabled, reload and check
-   that they are still, their control hidden and the navigation usable. Scroll slowly and check that the first
-   project rises over the stars. The buttons fade out in place, then return
-   at the top and bottom of the page.
+   that they are still, their control hidden and the navigation usable. On a
+   phone, scroll slowly and check that the first project rises over the stars.
+   The buttons fade out in place, then return at the top and bottom of the page.
+   On a computer, scroll slowly and check that the view dives past the name into
+   the dark, and that the first project's waves and text come in from it. Scroll
+   back up and check that the project fades almost at once and the opening
+   follows. From the opening, choose Process and About. Each dives straight to
+   its section. The home mark fades the page out and returns to the opening. With
+   reduced motion, each jump is instant.
 2. Scroll both ways through Home, Work, Process and About. Expect a wave at
    each change between near-black and teal, a coral glow only against
    near-black, readable contrast and no hard seams. Expect no wave behind text.
@@ -25,13 +31,14 @@ wireframe at the same inner viewport size, excluding its toolbar.
 3. Re-enable JavaScript. Tab and Shift+Tab through links, videos, buttons, and
    summaries. Check for rounded focus rings on project links and both Penpot
    summaries. All rings must clear both fixed edges. Use Enter and Space on
-   buttons. Interrupt a navigation jump, reverse scroll direction, then open
+   buttons. Interrupt a navigation jump, reverse scroll direction in the dark, then open
    and refresh #top, #process, #work and #about directly. Check Back, Forward,
    the compact home mark and one current link per section, none at Home.
    Recheck after media loads and after opening disclosures. At page end
    About must be current.
-4. Verify the viewer precedes the dashboard. Play the inline workflow with
-   native controls. Inspect text alternatives and static gestures before
+4. Verify the viewer precedes the dashboard. Play the inline workflow,
+   pause it, drag its progress line, and replay it. Open it full screen and
+   leave with Escape. Inspect text alternatives and static gestures before
    playing the comparison. In a visible tab, check both clips together.
    The mouse lights during 1.00–1.80, 2.10–2.90, 3.20–3.90 and 4.40–5.10s.
    Space flashes for 0.38s at 0.64 and 5.43s with the second clip highlighted

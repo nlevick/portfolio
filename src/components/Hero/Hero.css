@@ -11,6 +11,13 @@
   --words-bottom: calc(var(--nav-bottom) + var(--control-size) + var(--nav-gap));
   --name-bottom: calc(var(--words-bottom) + var(--tagline-lines) * 1.2 * var(--tagline-size) + var(--tagline-gap));
   --hero-height: max(100svh, var(--name-bottom) + var(--name-lines) * var(--name-size) + var(--space-48));
+  --reach: var(--hero-height);
+}
+
+@media (width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference) {
+  :root {
+    --reach: max(110svh, var(--hero-height));
+  }
 }
 
 .hero {
@@ -23,6 +30,25 @@
   height: var(--hero-height);
   overflow: clip;
   background: var(--bg-primary);
+}
+
+[data-passage] > .hero {
+  position: fixed;
+  inset-inline: 0;
+  opacity: calc(1 - var(--shown));
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-deep);
+  opacity: var(--veil, 0);
+  pointer-events: none;
+  content: '';
+}
+
+.hero[data-moving] :is(.stars, .layer) {
+  will-change: transform;
 }
 
 .hero :is(.sky, .stars, .layer) {
@@ -76,6 +102,11 @@
   scroll-margin-block-end: calc(-1 * (var(--footer-height) + var(--footer-fade-overhang)));
 }
 
+[data-dive]:is([data-controls-hidden], [data-place='page']) .stars-toggle {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .stars-toggle:not([data-paused]) .play-icon,
 .stars-toggle[data-paused] .pause-icon {
   display: none;
@@ -111,6 +142,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .stars {
     transition: opacity 400ms ease;
+  }
+
+  [data-dive] .stars-toggle {
+    transition: opacity var(--controls-fade) ease 160ms, visibility var(--controls-fade) ease 160ms;
+  }
+
+  [data-dive][data-controls-hidden] .stars-toggle {
+    transition-delay: 0s;
   }
 }
 

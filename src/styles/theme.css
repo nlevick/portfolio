@@ -182,7 +182,7 @@ main {
   background: var(--bg-deep);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: var(--hero-height);
+  grid-template-rows: var(--reach);
   grid-template-areas: 'home' 'work' 'process' 'about';
   padding-block-end: var(--footer-height);
 }
@@ -217,7 +217,11 @@ kbd {
   display: none !important;
 }
 
-main :focus-visible {
+main > section:focus-visible {
+  outline: none;
+}
+
+main :not(section):focus-visible {
   scroll-margin-block: 0.5rem;
 }
 

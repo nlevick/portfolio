@@ -1,3 +1,5 @@
+import { showButtonState } from './button-state';
+
 const playbackControls = {
   idle: { label: 'Play both videos', icon: 'play' },
   buffering: { label: 'Pause both videos', icon: 'pause' },
@@ -31,7 +33,6 @@ export function initPanning() {
 
   if (!comparison || !controls || !button || !progress || !status || !drag || !dragFree) return;
 
-  const icons = button.querySelectorAll<SVGElement>('[data-icon]');
   let state: PlaybackState = 'idle';
   let playbackRequest = 0;
   let frame: number | undefined;
@@ -39,11 +40,7 @@ export function initPanning() {
   const setState = (next: PlaybackState) => {
     state = next;
     const { label, icon } = playbackControls[next];
-    button.setAttribute('aria-label', label);
-    button.querySelector('span')!.textContent = label;
-    for (const element of icons) {
-      element.toggleAttribute('hidden', element.dataset.icon !== icon);
-    }
+    showButtonState(button, label, icon);
   };
 
   const updateProgress = (time: number, dragTime = time) => {

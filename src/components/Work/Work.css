@@ -113,6 +113,70 @@ summary:active {
   aspect-ratio: 16/9;
   background: var(--bg-deep);
 }
+.viewer-player,
+.comparison {
+  margin: 0;
+}
+.viewer-player video:not([controls]) {
+  cursor: pointer;
+}
+.viewer-player video[controls] + .viewer-controls {
+  visibility: hidden;
+}
+.viewer-seek {
+  --thumb: 1rem;
+  --track: linear-gradient(
+    90deg,
+    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--played, 0)),
+    color-mix(in srgb, var(--control-edge) 34%, transparent) 0
+  );
+
+  flex: 1;
+  min-width: 0;
+  height: var(--control-size);
+  margin: 0;
+  appearance: none;
+  border-radius: var(--corner-control);
+  background: none;
+  cursor: pointer;
+}
+.viewer-seek::-webkit-slider-runnable-track {
+  height: 0.22rem;
+  border-radius: 1rem;
+  background: var(--track);
+}
+.viewer-seek::-moz-range-track {
+  height: 0.22rem;
+  border-radius: 1rem;
+  background: var(--track);
+}
+.viewer-seek::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((0.22rem - var(--thumb)) / 2);
+  appearance: none;
+  border-radius: var(--corner-round);
+  background: var(--accent);
+}
+.viewer-seek::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: var(--corner-round);
+  background: var(--accent);
+}
+.viewer-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16);
+  background: var(--bg-deep);
+}
+.viewer-player:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
 @media (max-width: 960px) {
   #work {
     width: 88%;
@@ -129,9 +193,6 @@ summary:active {
     row-gap: var(--space-24);
     min-height: 0;
   }
-}
-.comparison {
-  margin: 0;
 }
 .comparison-track-name {
   display: flex;
@@ -151,9 +212,6 @@ summary:active {
   .comparison-tracks {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-.comparison-play {
-  padding-inline-start: var(--space-16);
 }
 .comparison-description {
   position: absolute;
@@ -226,7 +284,8 @@ summary:active {
   outline-offset: 1px;
 }
 
-.comparison-controls {
+.comparison-controls,
+.viewer-controls {
   display: flex;
   align-items: center;
   gap: var(--space-16);
@@ -256,7 +315,8 @@ summary:active {
   background: var(--accent);
 }
 
-.comparison-status:not(:empty) {
+.comparison-status:not(:empty),
+.viewer-status:not(:empty) {
   margin-block-start: var(--space-8);
   font: var(--type-label);
 }
