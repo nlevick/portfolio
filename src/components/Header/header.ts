@@ -1,4 +1,10 @@
+type Place = 'opening' | 'page';
+
+// --controls-fade in Header.css has to match, or the controls move before they have faded.
+const CONTROLS_FADE = 220;
+
 export function initHeader() {
+  const root = document.documentElement;
   const masthead = document.querySelector<HTMLElement>('.masthead');
   const compactName = masthead?.querySelector<HTMLAnchorElement>('.compact-name');
   const nav = masthead?.querySelector<HTMLElement>('.site-nav');
@@ -7,17 +13,17 @@ export function initHeader() {
   const work = document.getElementById('work');
   const process = document.getElementById('process');
   const about = document.getElementById('about');
-  const marker = document.getElementById('waterline-marker');
 
-  if (!masthead || !compactName || !nav || !navLinks?.length
-      || !hero || !work || !process || !about || !marker) return;
+  if (!masthead || !compactName || !nav || !navLinks?.length || !hero || !work || !process || !about) return;
 
   const sections = [about, process, work];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let activeSection: string | undefined;
   let requestedSection: string | undefined;
+  let requestedPlace: Place | undefined;
+  let hiddenAt = -Infinity;
   let frame = 0;
+  let timer = 0;
 
   const placeCurrentMarker = () => {
     const link = nav.querySelector<HTMLAnchorElement>('[aria-current]');
@@ -35,43 +41,47 @@ export function initHeader() {
     placeCurrentMarker();
   };
 
+  const hideControls = () => {
+    if (root.hasAttribute('data-controls-hidden')) return;
+    if (document.activeElement === compactName) navLinks[0].focus({ preventScroll: true });
+    compactName.setAttribute('inert', '');
+    root.setAttribute('data-controls-hidden', '');
+    hiddenAt = performance.now();
+  };
+
+  const showControls = (place: Place) => {
+    root.dataset.place = place;
+    root.removeAttribute('data-controls-hidden');
+    compactName.toggleAttribute('inert', place !== 'page');
+  };
+
+  const moveControls = (place: Place | undefined) => {
+    if (place === requestedPlace) return;
+    requestedPlace = place;
+    clearTimeout(timer);
+
+    const isMoving = root.dataset.place !== undefined && root.dataset.place !== place;
+    if (isMoving) hideControls();
+    if (!place) return;
+
+    const wait = hiddenAt + CONTROLS_FADE - performance.now();
+    if (!isMoving || reducedMotion.matches || wait <= 0) showControls(place);
+    else timer = window.setTimeout(showControls, wait, place);
+  };
+
   const renderScrollState = () => {
-    const heroHeight = hero.offsetHeight;
-    const headerHeight = masthead.offsetHeight;
-    const waveTop = marker.getBoundingClientRect().top;
-    const compactAt = Math.min(250, heroHeight * 0.34);
-    const reducedMotionCompactAt = 60;
-    const navTravel = Math.min(190, heroHeight * 0.24);
-    const surfaceRevealStart = headerHeight + 150;
-    const surfaceRevealDistance = 270;
     const scroll = window.scrollY;
-    const fade = reducedMotion.matches
-      ? Number(scroll >= reducedMotionCompactAt)
-      : clamp(scroll / compactAt);
-    const navProgress = reducedMotion.matches
-      ? fade
-      : clamp((scroll - compactAt) / navTravel);
-    const surfaceReveal = reducedMotion.matches
-      ? Number(waveTop <= headerHeight)
-      : clamp((surfaceRevealStart - waveTop) / surfaceRevealDistance);
-    const sectionOffset = headerHeight + 2;
-    const { scrollHeight, clientHeight } = document.documentElement;
+    const heroHeight = hero.offsetHeight;
+    const sectionOffset = masthead.offsetHeight + 2;
+    const { scrollHeight, clientHeight } = root;
     const atPageEnd = scroll > 0 && scroll >= scrollHeight - clientHeight - 1;
     const current = atPageEnd
       ? about
       : sections.find((section) => section.getBoundingClientRect().top <= sectionOffset);
     const section = current ? `#${current.id}` : '';
 
-    masthead.style.setProperty('--hero-visibility', String(1 - fade));
-    masthead.style.setProperty('--nav-progress', String(navProgress));
-    masthead.style.setProperty('--surface-visibility', String(surfaceReveal));
-
-    const navSettled = navProgress === 1;
-    masthead.toggleAttribute('data-nav-settled', navSettled);
-    if (!navSettled && document.activeElement === compactName) {
-      navLinks[0].focus({ preventScroll: true });
-    }
-    compactName.toggleAttribute('inert', !navSettled);
+    if (scroll >= heroHeight * 0.85) moveControls('page');
+    else moveControls(scroll <= heroHeight * 0.02 ? 'opening' : undefined);
 
     setActiveSection(requestedSection ?? section);
     if (requestedSection === section) requestedSection = undefined;
@@ -116,7 +126,5 @@ export function initHeader() {
     if (window.location.hash !== requestedSection) requestedSection = undefined;
     scheduleRender();
   });
-  reducedMotion.addEventListener('change', scheduleRender);
-  masthead.setAttribute('data-enhanced', '');
   renderScrollState();
 }

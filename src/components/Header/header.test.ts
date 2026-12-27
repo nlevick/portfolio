@@ -14,7 +14,7 @@ test('the header tracks scrolling and immediately selects a requested section', 
       <a class="compact-name" href="./" inert>Home</a>
       <nav class="site-nav"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
     </header>
-    <section id="top"><span id="waterline-marker"></span></section>
+    <section id="top"></section>
     <section id="work"></section>
     <section id="process"></section>
     <section id="about"></section>

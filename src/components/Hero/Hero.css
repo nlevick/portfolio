@@ -1,171 +1,82 @@
+:root {
+  --opening-gutter: max(var(--space-24), 5.55vw);
+  --opening-bottom: clamp(2.625rem, 1.41rem + 1.765vw, 3rem);
+  --name-size: min(15.9vw - 1.44rem, 26svh);
+  --name-lines: 1;
+  --tagline-size: min(3.9vw, clamp(1.5rem, 0.2575rem + 2.353vw, 4rem));
+  --tagline-lines: 1;
+  --tagline-gap: clamp(0.25rem, 0.36vw, 0.5rem);
+  --nav-gap: clamp(2.25rem, 1.441rem + 1.176vw, 3rem);
+  --nav-bottom: var(--opening-bottom);
+  --words-bottom: calc(var(--nav-bottom) + var(--control-size) + var(--nav-gap));
+  --name-bottom: calc(var(--words-bottom) + var(--tagline-lines) * 1.2 * var(--tagline-size) + var(--tagline-gap));
+  --hero-height: max(100svh, var(--name-bottom) + var(--name-lines) * var(--name-size) + var(--space-48));
+}
+
 .hero {
-  --wave-height: clamp(12rem, 44svh, 32rem);
-  --wave-bottom: calc(var(--footer-height) + var(--footer-fade-overhang));
-
-  position: relative;
+  position: sticky;
+  z-index: -3;
+  top: min(0px, 100svh - var(--hero-height));
   isolation: isolate;
-  grid-area: home;
-  display: flex;
-  align-items: end;
-  min-height: max(100svh, 470px);
-  padding-block-end: var(--wave-bottom);
+  grid-area: 1 / 1 / 3;
+  align-self: start;
+  height: var(--hero-height);
   overflow: clip;
+  background: var(--bg-primary);
 }
 
-.hero-sky {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 55% 52% at 54% 43%, #218c8b5c, transparent),
-    linear-gradient(#01142259, transparent 66%),
-    radial-gradient(ellipse at 67% 58%, #29666995, transparent 72%),
-    radial-gradient(ellipse at 22% 82%, #217e8140, transparent 58%),
-    linear-gradient(150deg, #15323e, #102e39 50%, #0c2531);
-  mask:
-    linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-bottom) - var(--wave-height) + 1px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 24 150 32' preserveAspectRatio='none'%3E%3Cpath d='M-112 50.5c30 0 58-18 88-18s58 18 88 18 58-18 88-18V24H-112z'/%3E%3C/svg%3E") left bottom var(--wave-bottom) / 100% var(--wave-height) no-repeat;
-  pointer-events: none;
-}
-
-.hero:has(.waterline[data-enhanced]) .hero-sky {
-  mask: url(#sky-edge);
-}
-
-.sky-texture {
+.hero :is(.sky, .layer) {
   position: absolute;
   inset: 0;
-  filter: brightness(1.4);
-  mask-image: radial-gradient(ellipse at 50% 22%, #0006 5%, #000b 40%, #000 79%);
-}
-
-.sky-grain {
-  display: block;
   width: 100%;
   height: 100%;
 }
 
-.waterline {
-  position: relative;
-  width: 100%;
-  height: var(--wave-height);
+.sky {
+  object-fit: cover;
+  object-position: 69% 60%;
 }
 
-.waterline > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 6px 14px #41e9c833);
-}
-
-.waterline > svg use {
-  animation-duration: 12s;
-  animation-delay: -6s;
-  animation-timing-function: cubic-bezier(0.55, 0.5, 0.45, 0.5);
-  animation-iteration-count: infinite;
-}
-
-@keyframes drift {
-  from { transform: translateX(-88px); }
-  to { transform: translateX(88px); }
-}
-
-.waterline .wave-counter {
-  animation-duration: 16s;
-  animation-delay: -8s;
-  animation-direction: reverse;
-}
-
-.waterline .wave-echo {
-  animation-duration: 19s;
-  animation-delay: -9.5s;
-}
-
-.waterline[data-paused] > svg use {
-  animation-play-state: paused;
-}
-
-.water-body {
-  fill: var(--water-fill);
-  opacity: 0.79;
-}
-
-.water-foam {
-  fill: var(--water-foam);
-  opacity: 0.58;
-}
-
-.water-shadow {
-  fill: var(--water-shadow);
-}
-
-.water-mark {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.wave-crest {
-  stroke: var(--water-foam);
-  stroke-width: 1.15;
-  opacity: 0.61;
-}
-
-.wave-counter-ribbon {
-  stroke: #419f99;
-  stroke-width: 8;
-  opacity: 0.2;
-}
-
-.wave-counter-line {
-  stroke: #a6f5e2;
-  stroke-width: 1.85;
-  opacity: 0.83;
-}
-
-.wave-echo {
-  stroke: #568f91;
-  stroke-width: 1.1;
-  opacity: 0.46;
-}
-
-#waterline-marker {
+.hero-identity {
   position: absolute;
-  inset: 44% auto auto 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
+  inset: auto var(--opening-gutter) var(--words-bottom);
+  text-shadow: 1px 0 6px var(--shadow);
 }
 
-.wave-toggle {
-  position: absolute;
-  z-index: 1;
-  inset: auto var(--edge-gutter) 0.625rem auto;
+.hero-name {
+  width: max-content;
+  margin: 0 0 calc(0.035em + var(--tagline-gap)) -0.033em;
+  color: var(--text-name);
+  font: 700 var(--name-size)/0.9 var(--font-title);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
 }
 
-.wave-toggle .play-icon,
-.waterline[data-paused] .pause-icon {
-  display: none;
+.tagline {
+  color: var(--text-subtitle);
+  font: 400 var(--tagline-size)/1.2 var(--font);
+  white-space: nowrap;
 }
 
-.waterline[data-paused] .play-icon {
-  display: block;
-}
-
-@media (max-width: 46rem) {
-  .hero {
-    --wave-height: max(9rem, 30svh);
+@media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
+  :root {
+    --opening-gutter: var(--space-24);
+    --opening-bottom: var(--space-48);
+    --name-size: min(35.4vw - 1.062rem, 22svh);
+    --name-lines: 1.8;
+    --tagline-size: min(6.4vw, 1.5rem);
+    --tagline-lines: 2;
+    --tagline-gap: 1.25rem;
+    --nav-gap: 2.25rem;
+    --nav-bottom: calc(var(--opening-bottom) + var(--control-size) + 1.25rem);
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  .waterline[data-enhanced] > svg use {
-    animation-name: drift;
+  .hero-name {
+    width: min-content;
+    margin-bottom: var(--tagline-gap);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .wave-toggle {
-    display: none;
+  .tag-line {
+    display: block;
   }
 }

@@ -4,9 +4,11 @@
 }
 
 .waves,
+#work::before,
 #market::before,
 #replay::before,
-#process::before {
+#process::before,
+#about::before {
   position: absolute;
   inset-inline: calc(50% - 50vw);
   pointer-events: none;
@@ -30,6 +32,25 @@
   display: none;
 }
 
+#work::before {
+  z-index: -2;
+  inset-block: 0 calc(-365 * var(--wave-unit));
+  clip-path: polygon(
+    0 calc(266 * var(--wave-unit)),
+    calc(100 * var(--wave-unit)) calc(176 * var(--wave-unit)),
+    calc(190 * var(--wave-unit)) calc(140 * var(--wave-unit)),
+    calc(280 * var(--wave-unit)) calc(118 * var(--wave-unit)),
+    calc(460 * var(--wave-unit)) calc(104 * var(--wave-unit)),
+    calc(820 * var(--wave-unit)) calc(113 * var(--wave-unit)),
+    calc(1000 * var(--wave-unit)) calc(104 * var(--wave-unit)),
+    100% calc(86 * var(--wave-unit)),
+    100% 100%,
+    0 100%
+  );
+  background: var(--bg-deep);
+  content: '';
+}
+
 #market::before,
 #replay::before,
 #process::before {
@@ -39,6 +60,7 @@
   content: '';
 }
 
+#work,
 #work > section,
 #replay,
 #process,
@@ -80,6 +102,13 @@
 
 #process::before {
   bottom: calc(-20 * var(--wave-unit));
+}
+
+#about::before {
+  z-index: -2;
+  inset-block: calc(20 * var(--wave-unit)) calc(-1 * var(--footer-height));
+  background: var(--bg-deep);
+  content: '';
 }
 
 #about {
@@ -175,6 +204,19 @@
     display: none;
   }
 
+  #work::before {
+    clip-path: polygon(
+      0 calc(127 * var(--wave-unit)),
+      calc(59 * var(--wave-unit)) calc(100 * var(--wave-unit)),
+      calc(117 * var(--wave-unit)) calc(92 * var(--wave-unit)),
+      calc(235 * var(--wave-unit)) calc(84 * var(--wave-unit)),
+      calc(293 * var(--wave-unit)) calc(67 * var(--wave-unit)),
+      100% calc(41 * var(--wave-unit)),
+      100% 100%,
+      0 100%
+    );
+  }
+
   .waves .phone-wave {
     --width: 352;
 
@@ -211,6 +253,10 @@
 
   #process::before {
     bottom: 0;
+  }
+
+  #about::before {
+    top: 0;
   }
 
   #about {

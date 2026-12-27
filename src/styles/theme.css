@@ -112,7 +112,6 @@
   --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05 var(--font-title);
   --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
   --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1 var(--font-title);
-  --type-subtitle: 400 min(7.5vw, clamp(1.5rem, 1.294rem + 0.845vw, 1.875rem))/1.2 var(--font);
   --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
   --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
   --type-summary: 400 1rem/1.5 var(--font);
@@ -155,17 +154,12 @@
     color-mix(in srgb, var(--bg-deep) 16%, transparent) 88%, transparent;
   --card-edge: rgb(146 174 174 / 0.16);
   --control-size: 2.75rem;
-  --sky-grain-rgb: 177 220 236;
-  --water-fill: #239f9c;
-  --water-foam: #9ce6dd;
-  --water-shadow: #24666c;
 
   --header-height: 4.25rem;
   --edge-gutter: clamp(0.875rem, 3vw, 3rem);
   --footer-height: calc(4.75rem + env(safe-area-inset-bottom));
   --footer-fade-overhang: 1.5rem;
   --section-min-height: calc(100svh - var(--header-height) - var(--footer-height));
-  --gutter: clamp(1rem, 5vw, 4rem);
 
   color: var(--text-secondary);
   font-family: var(--font);
@@ -188,6 +182,7 @@ main {
   background: var(--bg-deep);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--hero-height);
   grid-template-areas: 'home' 'work' 'process' 'about';
   padding-block-end: var(--footer-height);
 }
