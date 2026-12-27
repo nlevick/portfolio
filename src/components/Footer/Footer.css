@@ -13,11 +13,7 @@
   position: absolute;
   z-index: -1;
   inset: calc(-1 * var(--footer-fade-overhang)) 0 0;
-  background: linear-gradient(
-    transparent,
-    rgb(var(--chrome-edge-rgb) / 0.94) 32%,
-    var(--surface-chrome) 58%
-  );
+  background: linear-gradient(to top, var(--edge-fade));
   pointer-events: none;
   content: '';
 }

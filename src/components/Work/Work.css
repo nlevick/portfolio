@@ -97,7 +97,7 @@ summary:active {
     transition-duration: var(--motion-press);
   }
 }
-#work img,
+#work img:not(:where(.waves *)),
 .opening video {
   display: block;
   width: 100%;
@@ -107,11 +107,11 @@ summary:active {
 .opening img,
 .proof > img {
   border-radius: var(--corner-card);
-  box-shadow: 0 20px 48px -20px #00121eaa;
+  box-shadow: 0 20px 48px -20px color-mix(in srgb, var(--shadow) 67%, transparent);
 }
 .opening video {
   aspect-ratio: 16/9;
-  background: #08121c;
+  background: var(--bg-deep);
 }
 @media (max-width: 960px) {
   #work {
@@ -207,7 +207,7 @@ summary:active {
 .comparison[data-space-tap] .comparison-keycap {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--surface-chrome);
+  color: var(--bg-deep);
 }
 
 .comparison-video {
@@ -218,7 +218,7 @@ summary:active {
   object-fit: contain;
   border: 1px solid var(--card-edge);
   border-radius: var(--corner-card);
-  background: var(--surface-chrome);
+  background: var(--bg-deep);
 }
 
 .comparison[data-drag-free-active] .comparison-track:last-child .comparison-video {
@@ -260,9 +260,6 @@ summary:active {
   margin-block-start: var(--space-8);
   font: var(--type-label);
 }
-#market {
-  margin-top: clamp(var(--space-48), 7vw, var(--space-96));
-}
 .screen {
   padding: 0;
   border: 0;
@@ -277,7 +274,7 @@ summary:active {
   display: none;
 }
 #dashboard-dialog {
-  background: var(--surface-chrome);
+  background: var(--bg-deep);
   color: var(--text-primary);
   max-width: 96vw;
   border: 1px solid var(--control-edge);

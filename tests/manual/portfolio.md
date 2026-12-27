@@ -11,8 +11,9 @@ wireframe at the same inner viewport size, excluding its toolbar.
    and no console or network errors. Pause and resume the
    wave. With reduced motion enabled, reload and check that the wave is still,
    its control hidden and the navigation usable.
-2. Scroll both ways through Home, Work, Process and About. Look for continuous
-   curved swells below the waterline, readable contrast and no hard seams.
+2. Scroll both ways through Home, Work, Process and About. Expect a wave at
+   each change between near-black and teal, a coral glow only against
+   near-black, readable contrast and no hard seams. Expect no wave behind text.
    Check 320, 820, 1024 and 1366px widths, 568 × 320 landscape and 200% zoom.
    Expect no horizontal page scroll or cropped headings. The center stays
    square, THE PROBLEM stays white and centered, and connectors align with

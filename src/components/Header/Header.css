@@ -27,11 +27,7 @@
 .masthead::before {
   position: absolute;
   inset: 0 0 -1.5rem;
-  background: linear-gradient(
-    var(--surface-chrome),
-    rgb(var(--chrome-edge-rgb) / 0.94) 42%,
-    transparent
-  );
+  background: linear-gradient(var(--edge-fade));
   opacity: var(--surface-visibility);
   content: '';
 }
