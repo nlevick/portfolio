@@ -71,7 +71,7 @@
   font-size: clamp(16px, 1.38vw, 20px);
 }
 #about-title {
-  color: var(--text-strong);
+  color: var(--text-primary);
   font-size: clamp(32px, 4.65vw, 72px);
   line-height: 1.06;
   letter-spacing: -0.045em;
@@ -82,5 +82,5 @@
 }
 .copyright {
   text-align: center;
-  color: var(--text-soft);
+  color: var(--text-secondary);
 }

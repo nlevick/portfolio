@@ -43,7 +43,7 @@
 
 .footer-links a:hover,
 .footer-links a:active {
-  color: var(--interaction-accent);
+  color: var(--accent);
 }
 
 .footer-links svg {

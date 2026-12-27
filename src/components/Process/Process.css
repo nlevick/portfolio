@@ -9,7 +9,7 @@
   line-height: 1.36;
 }
 #process h2 {
-  color: var(--text-strong);
+  color: var(--text-primary);
   font-weight: 680;
   font-size: clamp(38px, 4.65vw, 72px);
   line-height: 1.06;
@@ -48,7 +48,7 @@
   font-size: clamp(21px, 1.86vw, 29px);
   line-height: 1.2;
   letter-spacing: -0.025em;
-  color: var(--text-strong);
+  color: var(--text-primary);
   margin-bottom: 5px;
 }
 .hub {
@@ -70,7 +70,7 @@
   letter-spacing: -0.035em;
   font-weight: 800;
   font-size: clamp(15px, 1.53vw, 23px);
-  color: var(--text-strong);
+  color: var(--text-primary);
 }
 .compact {
   display: none;
@@ -138,7 +138,7 @@
     padding-block: 6px;
   }
   .map b {
-    color: var(--interaction-accent);
+    color: var(--accent);
   }
 }
 @media (max-width: 580px) {
@@ -165,7 +165,7 @@
     position: absolute;
     left: 0;
     top: 15px;
-    background: var(--interaction-accent);
+    background: var(--accent);
     border-radius: 50%;
   }
 }

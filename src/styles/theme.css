@@ -18,9 +18,9 @@
   --surface-chrome: rgb(var(--chrome-edge-rgb));
   --surface-card: rgb(18 38 43 / 0.68);
   --card-edge: rgb(146 174 174 / 0.16);
-  --text-strong: #edf9f9;
-  --text-soft: #c1d9dc;
-  --interaction-accent: #85f5df;
+  --text-primary: #edf9f9;
+  --text-secondary: #c1d9dc;
+  --accent: #85f5df;
   --interaction-glow-rgb: 109 232 213;
   --control-size: 2.75rem;
   --control-press-offset: 1px;
@@ -43,7 +43,7 @@
   --section-min-height: calc(100svh - var(--header-height) - var(--footer-height));
   --gutter: clamp(1rem, 5vw, 4rem);
 
-  color: var(--text-soft);
+  color: var(--text-secondary);
   font-family: Inter, system-ui, sans-serif;
   scroll-padding-block: var(--header-height) calc(var(--footer-height) + var(--footer-fade-overhang));
   scroll-behavior: smooth;
@@ -80,11 +80,11 @@ a {
 }
 
 a:hover {
-  color: var(--interaction-accent);
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--interaction-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
