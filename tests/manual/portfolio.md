@@ -5,9 +5,10 @@ Use Node 24. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` and
 Use the bundled media and the public SPY demo. Compare against the full review
 wireframe at the same inner viewport size, excluding its toolbar.
 
-1. At 1440 × 900 and 390 × 844, hard reload with cache disabled. Expect navy
-   before the hero appears, no flash of unstyled content, local Inter, intact
-   icons and media, and no console or network errors. Pause and resume the
+1. At 1440 × 900 and 390 × 844, hard reload with cache disabled. Expect the
+   name and links in the first paint, with no jump when the fonts or script
+   arrive. Expect local Inter and Barlow Condensed, intact icons and media,
+   and no console or network errors. Pause and resume the
    wave. With reduced motion enabled, reload and check that the wave is still,
    its control hidden and the navigation usable.
 2. Scroll both ways through Home, Work, Process and About. Look for continuous

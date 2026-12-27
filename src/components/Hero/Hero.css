@@ -1,11 +1,14 @@
 .hero {
+  --wave-height: clamp(12rem, 44svh, 32rem);
+  --wave-bottom: calc(var(--footer-height) + var(--footer-fade-overhang));
+
   position: relative;
   isolation: isolate;
   grid-area: home;
   display: flex;
   align-items: end;
   min-height: max(100svh, 470px);
-  padding-block-end: calc(var(--footer-height) + var(--footer-fade-overhang));
+  padding-block-end: var(--wave-bottom);
   overflow: clip;
 }
 
@@ -19,8 +22,14 @@
     radial-gradient(ellipse at 67% 58%, #29666995, transparent 72%),
     radial-gradient(ellipse at 22% 82%, #217e8140, transparent 58%),
     linear-gradient(150deg, #15323e, #102e39 50%, #0c2531);
-  mask: url(#sky-edge);
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-bottom) - var(--wave-height) + 1px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 24 150 32' preserveAspectRatio='none'%3E%3Cpath d='M-112 50.5c30 0 58-18 88-18s58 18 88 18 58-18 88-18V24H-112z'/%3E%3C/svg%3E") left bottom var(--wave-bottom) / 100% var(--wave-height) no-repeat;
   pointer-events: none;
+}
+
+.hero:has(.waterline[data-enhanced]) .hero-sky {
+  mask: url(#sky-edge);
 }
 
 .sky-texture {
@@ -39,7 +48,7 @@
 .waterline {
   position: relative;
   width: 100%;
-  height: clamp(12rem, 44svh, 32rem);
+  height: var(--wave-height);
 }
 
 .waterline > svg {
@@ -52,6 +61,7 @@
 
 .waterline > svg use {
   animation-duration: 12s;
+  animation-delay: -6s;
   animation-timing-function: cubic-bezier(0.55, 0.5, 0.45, 0.5);
   animation-iteration-count: infinite;
 }
@@ -63,11 +73,13 @@
 
 .waterline .wave-counter {
   animation-duration: 16s;
+  animation-delay: -8s;
   animation-direction: reverse;
 }
 
 .waterline .wave-echo {
   animation-duration: 19s;
+  animation-delay: -9.5s;
 }
 
 .waterline[data-paused] > svg use {
@@ -141,8 +153,8 @@
 }
 
 @media (max-width: 46rem) {
-  .waterline {
-    height: max(9rem, 30svh);
+  .hero {
+    --wave-height: max(9rem, 30svh);
   }
 }
 

@@ -27,6 +27,35 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90.7%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  font-weight: 600;
+  size-adjust: 73.5%;
+  ascent-override: 136%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  font-weight: 700;
+  size-adjust: 69.3%;
+  ascent-override: 144.3%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
 :root {
   --gray-50: #f2f4f5;
   --gray-100: #dae5e4;
@@ -77,13 +106,13 @@
   --glow: var(--coral-400);
   --glow-falloff: var(--coral-600);
 
-  --font: Inter, system-ui, sans-serif;
-  --font-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font: Inter, 'Inter Fallback', system-ui, sans-serif;
+  --font-title: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
   --type-result: 600 clamp(3.0625rem, 1.998rem + 4.366vw, 5rem)/1 var(--font);
   --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05 var(--font-title);
   --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
   --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1 var(--font-title);
-  --type-subtitle: 400 clamp(1.5rem, 1.294rem + 0.845vw, 1.875rem)/1.2 var(--font);
+  --type-subtitle: 400 min(7.5vw, clamp(1.5rem, 1.294rem + 0.845vw, 1.875rem))/1.2 var(--font);
   --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
   --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
   --type-summary: 400 1rem/1.5 var(--font);

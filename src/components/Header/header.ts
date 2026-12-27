@@ -1,6 +1,5 @@
 export function initHeader() {
   const masthead = document.querySelector<HTMLElement>('.masthead');
-  const identity = masthead?.querySelector<HTMLElement>('.hero-identity');
   const compactName = masthead?.querySelector<HTMLAnchorElement>('.compact-name');
   const navLinks = masthead?.querySelectorAll<HTMLAnchorElement>('.site-nav a');
   const hero = document.getElementById('top');
@@ -9,7 +8,7 @@ export function initHeader() {
   const about = document.getElementById('about');
   const marker = document.getElementById('waterline-marker');
 
-  if (!masthead || !identity || !compactName || !navLinks?.length
+  if (!masthead || !compactName || !navLinks?.length
       || !hero || !work || !process || !about || !marker) return;
 
   const sections = [about, process, work];
@@ -79,14 +78,8 @@ export function initHeader() {
     });
   };
 
-  const measureIdentity = () => {
-    masthead.style.setProperty('--hero-identity-height', `${identity.offsetHeight}px`);
-    scheduleRender();
-  };
-
   const sectionObserver = new ResizeObserver(scheduleRender);
   for (const section of sections) sectionObserver.observe(section);
-  new ResizeObserver(measureIdentity).observe(identity);
   for (const link of [compactName, ...navLinks]) {
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.altKey
@@ -116,6 +109,5 @@ export function initHeader() {
   });
   reducedMotion.addEventListener('change', scheduleRender);
   masthead.setAttribute('data-enhanced', '');
-  measureIdentity();
   renderScrollState();
 }

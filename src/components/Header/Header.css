@@ -1,6 +1,9 @@
 .masthead {
   --hero-start: clamp(3.5rem, 15svh, 10rem);
-  --hero-identity-height: 7.75rem;
+  --name-size: min(31vw, 22svh, 9.5rem);
+  --name-lines: 2;
+  --name-leading: 0.9;
+  --tagline-lines: 1;
   --intro-rise: clamp(1.5rem, 7svh, 4rem);
   --hero-visibility: 1;
   --nav-progress: 0;
@@ -11,6 +14,7 @@
   inset: 0 0 auto;
   z-index: 4;
   height: var(--header-height);
+  font: var(--type-subtitle);
   pointer-events: none;
 }
 
@@ -46,23 +50,14 @@
 .hero-name {
   width: min-content;
   color: var(--text-name);
-  font: 700 min(31vw, 22svh, 9.5rem)/0.9 var(--font-title);
+  font: 700 var(--name-size)/var(--name-leading) var(--font-title);
   letter-spacing: 0.005em;
   text-transform: uppercase;
 }
 
 .tagline {
-  width: max-content;
-  max-width: 100%;
-  margin-block-start: 0.35rem;
-  color: var(--accent);
-  font-size: clamp(1.18rem, 4.3vw, 1.875rem);
-  font-weight: 400;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.tag-line {
+  margin-block-start: var(--space-8);
+  color: var(--text-subtitle);
   white-space: nowrap;
 }
 
@@ -97,7 +92,8 @@
 }
 
 .site-nav {
-  --nav-start: calc(var(--hero-start) + var(--hero-identity-height) + 1.1rem + (var(--hero-visibility) - 1) * var(--intro-rise));
+  --nav-start: calc(var(--hero-start) + var(--name-lines) * var(--name-leading) * var(--name-size)
+    + var(--space-8) + var(--tagline-lines) * 1lh + var(--space-24) + (var(--hero-visibility) - 1) * var(--intro-rise));
 
   position: absolute;
   inset-block-start: calc(var(--nav-start) + (var(--nav-arrival) - var(--nav-start)) * var(--nav-progress));
@@ -113,14 +109,15 @@
   border-color: var(--control-edge);
 }
 
-:root:not([data-page-ready]) :is(.compact-name, .site-nav .control) {
-  transition: none;
-}
+@media (min-width: 1100px),
+  (min-width: 30rem) and (max-height: 590px) and (orientation: landscape) {
+  .masthead {
+    --name-size: min(15.9vw - 1.44rem, 26svh);
+    --name-lines: 1;
+  }
 
-@media (min-width: 1100px) {
   .hero-name {
     width: max-content;
-    font-size: min(15.9vw - 1.44rem, 26svh);
   }
 }
 
@@ -130,17 +127,15 @@
   }
 }
 
-@media (max-width: 32rem) {
-  .tagline {
-    font-size: clamp(1.2rem, 5.2vw, 1.65rem);
+@media (max-width: 35rem) {
+  .masthead {
+    --tagline-lines: 2;
   }
 
   .tag-line {
     display: block;
   }
-}
 
-@media (max-width: 35rem) {
   .site-nav {
     inset-inline-start: calc(50% + (50% - var(--edge-gutter)) * var(--nav-progress));
     gap: 0.3rem;

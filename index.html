@@ -47,29 +47,7 @@
         --surface-page: #061921;
         background: var(--surface-page);
       }
-
-      @media (scripting: enabled) {
-        :root:not([data-page-ready]) body {
-          visibility: hidden;
-        }
-      }
     </style>
-    <script>
-      window.addEventListener(
-        'error',
-        (event) => {
-          const target = event.target;
-          if (
-            (target instanceof HTMLLinkElement &&
-              target.rel === 'stylesheet') ||
-            (target instanceof HTMLScriptElement && target.type === 'module')
-          ) {
-            document.documentElement.setAttribute('data-page-ready', '');
-          }
-        },
-        true
-      );
-    </script>
     <link rel="stylesheet" href="/src/styles/theme.css" />
   </head>
   <body>

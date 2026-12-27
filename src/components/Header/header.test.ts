@@ -11,7 +11,6 @@ afterEach(() => {
 test('the header tracks scrolling and immediately selects a requested section', async () => {
   document.body.innerHTML = `
     <header class="masthead">
-      <div class="hero-identity"><h1 class="hero-name">Nathan Levick</h1><p class="tagline">Frontend engineer</p></div>
       <a class="compact-name" href="./" inert>Home</a>
       <nav class="site-nav"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
     </header>
