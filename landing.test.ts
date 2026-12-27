@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
 import { assembleHtml } from './scripts/assemble-html';
 
@@ -104,4 +105,8 @@ test('About ends with the only copyright and the fixed links retain their names'
   expect(page.querySelector('#about > :last-child')?.textContent?.trim()).toBe('© 2026');
   expect(Array.from(page.querySelectorAll('footer a'), link => link.getAttribute('aria-label')))
     .toEqual(['GitHub', 'LinkedIn', 'CodePen']);
+});
+
+test('the assembled page stays under 30 KB compressed', () => {
+  expect(gzipSync(assembleHtml()).length).toBeLessThan(30_000);
 });

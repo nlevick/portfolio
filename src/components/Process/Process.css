@@ -52,12 +52,6 @@
   margin-bottom: 5px;
 }
 .hub {
-  --shell: #f5bcc1;
-  --peach: #ffd1b6;
-  --salmon: #f48b73;
-  --coral: #cb423a;
-  --iris: #a6bfff;
-  --sea: #66e6f9;
   grid-area: 1/2;
   position: relative;
   display: grid;
