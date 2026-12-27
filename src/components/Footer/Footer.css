@@ -1,7 +1,7 @@
 .site-footer {
   position: fixed;
   z-index: 5;
-  inset: calc(var(--hero-height) - var(--name-bottom) - 0.432 * var(--name-size)) calc(var(--opening-gutter) - 5px) auto auto;
+  inset: calc(var(--hero-height) - var(--name-bottom) - 0.432 * var(--name-size)) var(--opening-gutter) auto auto;
   translate: 0 -50%;
 }
 
@@ -25,65 +25,56 @@
 .footer-links {
   display: flex;
   height: 100%;
+  min-height: calc(0.704 * var(--name-size));
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: var(--space-8);
 }
 
 [data-place='page'] .footer-links {
+  min-height: 0;
   flex-direction: row;
+  justify-content: center;
 }
 
 @media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
   .site-footer {
-    inset: calc(var(--hero-height) - var(--opening-bottom) - var(--control-size)) auto auto calc(var(--opening-gutter) - 5px);
+    inset: calc(var(--hero-height) - var(--opening-bottom) - var(--control-size)) 0 auto;
     translate: none;
   }
 
   .footer-links {
+    min-height: 0;
     flex-direction: row;
+    justify-content: center;
   }
 }
 
 .footer-links a {
-  display: grid;
+  --tint: 45;
+  --base: 24;
+  --light: 0.75;
+  --rim: 0.6;
+
   width: var(--control-size);
-  height: var(--control-size);
-  place-items: center;
+  padding: 0;
   border-radius: var(--corner-round);
-  color: var(--icon-secondary);
 }
 
 @media (hover: hover) {
   .footer-links a:hover {
-    color: var(--icon-hover);
+    --tint: 80;
+    --base: 60;
   }
 }
 
 .footer-links a:active {
-  color: var(--icon-pressed);
-  translate: 0 1px;
-}
-
-.footer-links a:focus-visible {
-  outline-offset: 0;
-  box-shadow: 0 0 0 5px var(--bg-deep);
+  --tint: 30;
+  --base: 14;
 }
 
 .footer-links svg {
-  width: 2.125rem;
-  height: 2.125rem;
-  fill: currentColor;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .footer-links a {
-    transition: var(--motion-hover) ease;
-    transition-property: color, translate;
-  }
-
-  .footer-links a:active {
-    transition-duration: var(--motion-press);
-  }
+  width: calc(var(--control-size) * 0.59);
+  height: calc(var(--control-size) * 0.59);
 }

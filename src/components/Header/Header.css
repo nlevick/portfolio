@@ -75,6 +75,27 @@
   translate: -50%;
 }
 
+.site-nav .control {
+  --tint: 30;
+  --base: 13;
+
+  padding-inline: calc(var(--control-size) * 6 / 11);
+  font-size: calc(var(--control-size) * 4 / 11);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .site-nav .control:hover {
+    --tint: 58;
+    --base: 38;
+  }
+}
+
+.site-nav .control:active {
+  --tint: 0;
+  --base: 0;
+}
+
 [data-place='page']:not([data-controls-hidden]) .masthead::before,
 [data-place='page']:not([data-controls-hidden]) .compact-name {
   opacity: 1;

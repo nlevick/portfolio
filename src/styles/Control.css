@@ -56,13 +56,10 @@
 .control::before {
   position: absolute;
   inset: 0;
-  padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(
-    color-mix(in srgb, var(--control-light) calc(var(--light) * 100%), transparent),
-    color-mix(in srgb, var(--control-edge) calc(var(--rim) * 100%), transparent) 45%
-  );
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow:
+    inset 0 1.5px 1.5px -0.5px color-mix(in srgb, var(--control-light) calc(var(--light) * 100%), transparent),
+    inset 0 0 2px 0.5px color-mix(in srgb, var(--control-edge) calc(var(--rim) * 100%), transparent);
   content: '';
   pointer-events: none;
 }
@@ -78,8 +75,8 @@
 }
 
 .icon-control svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: calc(var(--control-size) * 6 / 11);
+  height: calc(var(--control-size) * 6 / 11);
 }
 
 .icon-control:not(:active, :focus-visible) {

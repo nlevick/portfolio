@@ -90,9 +90,6 @@
   --control-pressed: var(--gray-950);
   --control-edge: var(--teal-500);
   --control-light: var(--teal-100);
-  --icon-secondary: var(--teal-600);
-  --icon-hover: var(--teal-300);
-  --icon-pressed: var(--teal-700);
   --bg-primary: var(--teal-950);
   --bg-lit: var(--teal-800);
   --bg-deep: var(--gray-950);
