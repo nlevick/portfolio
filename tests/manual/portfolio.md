@@ -12,7 +12,8 @@ wireframe at the same inner viewport size, excluding its toolbar.
    the name to stay clear of the sweep. The stars drift with no flash when they
    start. Pause and resume them. With reduced motion enabled, reload and check
    that they are still, their control hidden and the navigation usable. On a
-   phone, scroll slowly and check that the first project rises over the stars.
+   phone, scroll slowly and check that the name scrolls away and fades, the stars
+   drift up at different speeds, and the first project rises over them.
    The buttons fade out in place, then return at the top and bottom of the page.
    On a computer, scroll slowly and check that the view dives past the name into
    the dark, and that the first project's waves and text come in from it. Scroll

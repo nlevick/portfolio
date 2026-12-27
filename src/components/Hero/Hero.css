@@ -14,6 +14,12 @@
   --reach: var(--hero-height);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --reach: max(130svh, var(--hero-height));
+  }
+}
+
 @media (width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference) {
   :root {
     --reach: max(110svh, var(--hero-height));
@@ -102,7 +108,8 @@
   scroll-margin-block-end: calc(-1 * (var(--footer-height) + var(--footer-fade-overhang)));
 }
 
-[data-dive]:is([data-controls-hidden], [data-place='page']) .stars-toggle {
+[data-controls-hidden] .stars-toggle,
+[data-place='page'] .stars-toggle {
   opacity: 0;
   visibility: hidden;
 }
@@ -144,11 +151,11 @@
     transition: opacity 400ms ease;
   }
 
-  [data-dive] .stars-toggle {
+  .stars-toggle {
     transition: opacity var(--controls-fade) ease 160ms, visibility var(--controls-fade) ease 160ms;
   }
 
-  [data-dive][data-controls-hidden] .stars-toggle {
+  [data-controls-hidden] .stars-toggle {
     transition-delay: 0s;
   }
 }

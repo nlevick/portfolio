@@ -34,6 +34,8 @@ type Star = {
   driftPhase: number;
   sprite?: Sprite;
 };
+type Motion = { travel: number; lift: number; part: number };
+type Frame = { time: number; travel: number; lift: number; clearing: number; spread: number };
 type Sky = {
   columns: number;
   rows: number;
@@ -57,6 +59,9 @@ const STAR_SWAY = 7;
 const CORAL_LAP = 50;
 const CORAL_BOB = 24;
 const CORAL_NEAR = 0.85;
+const CORAL_RISE = 0.2;
+const GLOW_RISE = 0.2;
+const FIELD_EDGE = 20;
 
 const GRID = 4;
 const PAD = 80;
@@ -236,6 +241,20 @@ function placeStars(scene: Scene, sky: Sky) {
   return { dust, bright };
 }
 
+function placeField({ size: [width, height], dust }: Scene) {
+  const across = width + EDGE;
+  const tall = height + 2 * FIELD_EDGE;
+  const count = Math.round(across * tall * dust * 0.34);
+  return Array.from({ length: count }, (_, index) => {
+    const size = pickRandom(index, 503);
+    const near = pickRandom(index, 504);
+    const [x, y] = [pickRandom(index, 500) * across, pickRandom(index, 501) * tall];
+    return index % 9 === 0
+      ? makeStar(x, y, 0.65 + 1.3 * size ** 3, 0.6 + 0.4 * size, 0, index + 60000, 0.45 + 0.55 * near)
+      : makeStar(x, y, 0.35 + 0.35 * size, 0.2 + 0.4 * size, 0, index + 60000, 0.5 * near ** 1.4);
+  });
+}
+
 function makeCanvas(width: number, height: number) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(width);
@@ -339,21 +358,27 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
   const glow = makeGlow(scene, path);
 
   const sprites = new Map<number, Sprite>();
-  for (const star of bright) {
-    const radius = Math.round(star.radius * 12) / 12;
-    if (!sprites.has(radius)) sprites.set(radius, makeSprite(radius));
-    star.sprite = sprites.get(radius);
-  }
+  const addSprites = (stars: Star[]) => {
+    for (const star of stars) {
+      const radius = Math.round(star.radius * 12) / 12;
+      if (!sprites.has(radius)) sprites.set(radius, makeSprite(radius));
+      star.sprite = sprites.get(radius);
+    }
+  };
+  addSprites(bright);
 
   const span = sceneWidth + EDGE;
   const lifts = new Float32Array(sky.columns);
   const lights = new Float32Array(sky.columns);
+  const middles = new Float32Array(sky.columns);
+  for (const [x, y] of path) middles.fill(y, clamp(Math.round((x + EDGE) / GRID), 0, sky.columns));
   const nearlyShowing = { dust: Array.from({ length: GROUPS }, (): Star[] => []), bright: Array.from({ length: GROUPS }, (): Star[] => []) };
   const at = { x: 0, y: 0, alpha: 0, lit: 0, showing: 0, size: 1 };
   let width = 0;
   let height = 0;
   let pixels = 1;
   let turn = 0;
+  let field: Star[] | undefined;
   let lastTime = Infinity;
 
   const growFromHeart = (x: number, y: number, growth: number) => {
@@ -362,7 +387,7 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     at.size = Math.min(2.4, growth ** 0.55);
   };
 
-  const placeStar = (star: Star, time: number, travel: number, clearing: number) => {
+  const placeStar = (star: Star, { time, travel, lift: rise, clearing, spread }: Frame) => {
     const gone = star.x + STAR_SPEED * reach * time * star.pace;
     const x = gone - span * Math.floor(gone / span) - EDGE / 2;
     const column = Math.round((x + EDGE) / GRID);
@@ -385,20 +410,61 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
       y + sway * Math.sin(TAU * time / star.beat + star.beatPhase),
       Math.exp(travel * (0.35 + 1.9 * star.near)),
     );
+    if (rise) at.y += (y - middles[column]) * (spread - 1) * swept - rise * (0.08 + 0.5 * star.near);
     at.alpha = Math.min(1, at.showing) * calm * lights[column];
     at.lit = Math.max(swept, sky.heart[cell]);
   };
 
-  const recheckGroup = (stars: Star[], groups: Star[][], group: number, time: number, travel: number, clearing: number) => {
+  const placeFieldStar = (star: Star, { time, lift, clearing }: Frame) => {
+    const gone = star.x + STAR_SPEED * reach * time * star.pace;
+    const tall = sceneHeight + 2 * FIELD_EDGE;
+    const y = star.y - lift * (0.08 + 0.5 * star.near);
+    const isBack = y < -FIELD_EDGE;
+    at.x = gone - span * Math.floor(gone / span) - EDGE / 2;
+    at.y = isBack ? y - tall * Math.floor((y + FIELD_EDGE) / tall) : y;
+    at.size = 1;
+    at.lit = 0;
+    at.alpha = isBack ? 0.75 : ease(...scene.fade, star.y) * clearing;
+  };
+
+  const drawDust = (star: Star) => {
+    const alpha = at.alpha * (star.alpha + 0.22 * at.lit);
+    if (alpha < 0.015) return;
+    const side = star.radius * 1.78 * at.size;
+    context.globalAlpha = Math.min(1, alpha);
+    context.fillRect(at.x - side / 2, at.y - side / 2, side, side);
+  };
+
+  const drawBright = (star: Star) => {
+    const alpha = at.alpha * star.alpha;
+    if (alpha < 0.015) return;
+    const half = star.sprite!.half * at.size;
+    context.globalAlpha = Math.min(1, alpha);
+    context.drawImage(star.sprite!.canvas, at.x - half, at.y - half, 2 * half, 2 * half);
+  };
+
+  const drawField = (frame: Frame) => {
+    if (!field) {
+      field = placeField(scene);
+      addSprites(field.filter((_, index) => index % 9 === 0));
+    }
+    for (const star of field) {
+      placeFieldStar(star, frame);
+      if (star.sprite) drawBright(star);
+      else drawDust(star);
+    }
+  };
+
+  const recheckGroup = (stars: Star[], groups: Star[][], group: number, frame: Frame) => {
     const list = groups[group];
     list.length = 0;
     for (let index = group; index < stars.length; index += GROUPS) {
-      placeStar(stars[index], time, travel, clearing);
+      placeStar(stars[index], frame);
       if (at.showing > -1.5) list.push(stars[index]);
     }
   };
 
-  const drawCoral = (time: number, travel: number) => {
+  const drawCoral = ({ time, travel, lift }: Frame) => {
     const seen = 1 - ease(0.3375, 0.6375, travel);
     if (!seen) return;
 
@@ -409,7 +475,8 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     const restY = heart[1] + orbitX * tiltSine + orbitY * tiltCosine + CORAL_BOB * reach / 2 * Math.sin(TAU * time / 6);
     const light = 0.75 + 0.2 * measureCrest(scene, restX, time);
     growFromHeart(restX, restY, Math.exp(travel * (0.35 + 1.9 * CORAL_NEAR)));
-    const { x, y, size } = at;
+    const { x, size } = at;
+    const y = at.y - lift * CORAL_RISE;
     const radius = (26 + 48 * light) * unit * size;
 
     const halo = context.createRadialGradient(x, y, 0, x, y, radius);
@@ -437,9 +504,15 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     canvas.height = Math.round(height * pixels);
   };
 
-  const drawStars = (time: number, travel: number) => {
+  const drawStars = (time: number, { travel, lift, part }: Motion) => {
     const { scale, left, top } = measureStage(name, width, height);
-    const clearing = ease(0.068, 0.545, travel);
+    const frame: Frame = {
+      time,
+      travel,
+      lift: lift / scale,
+      clearing: lift ? ease(0.05, 0.4, part) : ease(0.068, 0.545, travel),
+      spread: 1 + 0.96 * ease(0, 1, part),
+    };
 
     for (let column = 0; column < sky.columns; column++) {
       const x = column * GRID - EDGE;
@@ -452,45 +525,40 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     lastTime = time;
     turn = (turn + 1) % GROUPS;
     for (let group = 0; group < GROUPS; group++) {
-      if (!hasJumped && !travel && group !== turn) continue;
-      recheckGroup(dust, nearlyShowing.dust, group, time, travel, clearing);
-      recheckGroup(bright, nearlyShowing.bright, group, time, travel, clearing);
+      if (!hasJumped && !travel && !lift && group !== turn) continue;
+      recheckGroup(dust, nearlyShowing.dust, group, frame);
+      recheckGroup(bright, nearlyShowing.bright, group, frame);
     }
 
     const growth = Math.exp(travel * 0.8);
+    const tallness = growth * frame.spread;
     glow.drawGlow(time);
     context.setTransform(scale * pixels, 0, 0, scale * pixels, left * pixels, top * pixels);
     context.globalAlpha = 1;
     context.fillStyle = '#011115';
     context.fillRect(0, 0, sceneWidth, sceneHeight);
-    context.globalAlpha = growth ** -0.7;
+    context.globalAlpha = tallness ** -0.7;
     context.drawImage(
       glow.canvas, 0, 0, sceneWidth / GLOW_CELL, sceneHeight / GLOW_CELL,
-      heart[0] * (1 - growth), heart[1] * (1 - growth), sceneWidth * growth, sceneHeight * growth,
+      heart[0] * (1 - growth), heart[1] * (1 - tallness) - frame.lift * GLOW_RISE,
+      sceneWidth * growth, sceneHeight * tallness,
     );
 
     context.fillStyle = '#d3f3ee';
     for (const group of nearlyShowing.dust) {
       for (const star of group) {
-        placeStar(star, time, travel, clearing);
-        const alpha = at.alpha * (star.alpha + 0.22 * at.lit);
-        if (alpha < 0.015) continue;
-        const side = star.radius * 1.78 * at.size;
-        context.globalAlpha = Math.min(1, alpha);
-        context.fillRect(at.x - side / 2, at.y - side / 2, side, side);
+        placeStar(star, frame);
+        drawDust(star);
       }
     }
     for (const group of nearlyShowing.bright) {
       for (const star of group) {
-        placeStar(star, time, travel, clearing);
-        const alpha = at.alpha * star.alpha;
-        if (alpha < 0.015) continue;
-        const half = star.sprite!.half * at.size;
-        context.globalAlpha = Math.min(1, alpha);
-        context.drawImage(star.sprite!.canvas, at.x - half, at.y - half, 2 * half, 2 * half);
+        placeStar(star, frame);
+        drawBright(star);
       }
     }
-    drawCoral(time, travel);
+    if (lift) drawField(frame);
+    drawCoral(frame);
   };
 
   return { resizeStars, drawStars };

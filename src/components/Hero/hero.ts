@@ -1,11 +1,13 @@
 import { createArrival } from '../Depth/depth';
 import type { Place } from '../Header/header';
-import { createPassage, type Passage, type PassageView } from './passage';
+import { CATCH_UP_TIME, clamp, createPassage, measureRise, type Passage, type PassageView } from './passage';
 import { createStars, measureStage, type SceneName } from './stars';
 
 const FRAME_LENGTH = 30;
 const SPEED_CHANGE = 2.5;
 const LAYER_SPEEDS = [1.5, 2, 2.6];
+const RISE_SPREADS = [1, 1.25, 1.55];
+const RISE_ORIGIN = '62% 60%';
 const NAME_FOCUS = [0.564, 0.494];
 // --reach in Hero.css uses the same query, so the page keeps its height when the dive turns on.
 const DIVE = '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
@@ -42,6 +44,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const placeFirstProject = createArrival(firstProject);
   let placeTarget: ReturnType<typeof createArrival> | undefined;
   let passage: Passage | undefined;
+  let risen: number | undefined;
   let stars: ReturnType<typeof createStars> | undefined;
   let scene: SceneName | undefined;
   let time = 0;
@@ -55,10 +58,21 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const measureScroll = () =>
     window.scrollY / Math.max(1, arrival.offsetHeight - firstProject.offsetHeight);
 
-  const isTraveling = () => !!passage && !passage.isSettled(measureScroll());
+  const measureRiseGoal = () => clamp(window.scrollY, 0, work.offsetTop);
+
+  const isTraveling = () =>
+    passage ? !passage.isSettled(measureScroll()) : risen !== undefined && risen !== measureRiseGoal();
+
+  const readMotion = () => {
+    const travel = passage?.readView().travel ?? 0;
+    if (!risen) return { travel, lift: 0, part: 0 };
+
+    const overflow = Math.max(0, hero.clientHeight - window.innerHeight);
+    return { travel, lift: Math.max(0, risen - overflow), part: risen / work.offsetTop };
+  };
 
   const shouldRun = () =>
-    !!stars && !reducedMotion.matches && !document.hidden
+    !!stars && (!!passage || risen !== undefined) && !document.hidden
     && (isTraveling() || (!isCovered() && (!isPaused || speed > 0)));
 
   const scheduleFrame = () => {
@@ -92,6 +106,24 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     placeControls(current.choosePlace(measureScroll()));
   };
 
+  const showRise = () => {
+    const { lift, part } = readMotion();
+    const { nameOpacity, opened } = measureRise(part);
+    layers.forEach((layer, index) => {
+      layer.style.scale = part ? String(1 + opened * RISE_SPREADS[index]) : '';
+    });
+    identity.style.translate = lift ? `0 ${-lift}px` : '';
+    identity.style.opacity = String(nameOpacity);
+    hero.toggleAttribute('data-moving', part > 0);
+  };
+
+  const followScroll = (step: number) => {
+    const goal = measureRiseGoal();
+    const gap = goal - (risen ?? goal);
+    risen = Math.abs(gap) < 0.5 ? goal : goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME);
+    showRise();
+  };
+
   const endTrip = (current: Passage) => {
     current.cancelTrip();
     showPassage(current);
@@ -112,8 +144,8 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
       if (passage && canTravel) {
         passage.stepPassage(now, step, measureScroll());
         showPassage(passage);
-      }
-      if (!isCovered()) stars?.drawStars(time, passage?.readView().travel ?? 0);
+      } else if (canTravel) followScroll(step);
+      if (!isCovered()) stars?.drawStars(time, readMotion());
     }
     scheduleFrame();
   };
@@ -121,6 +153,16 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const resumeStars = () => {
     if (!frame) lastFrame = performance.now();
     scheduleFrame();
+  };
+
+  const placeOrigins = () => {
+    if (!scene) return;
+
+    const { clientWidth: width, clientHeight: height } = hero;
+    const [x, y] = measureStage(scene, width, height).focus;
+    for (const layer of layers) layer.style.transformOrigin = passage ? `${x}px ${y}px` : RISE_ORIGIN;
+    identity.style.transformOrigin = `${NAME_FOCUS[0] * width - identity.offsetLeft}px ${
+      NAME_FOCUS[1] * height - identity.offsetTop}px`;
   };
 
   const fitStars = () => {
@@ -131,14 +173,9 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     if (!stars || scene !== nextScene) stars = createStars(canvas, nextScene);
     scene = nextScene;
 
-    const { clientWidth: width, clientHeight: height } = hero;
-    const [x, y] = measureStage(nextScene, width, height).focus;
-    for (const layer of layers) layer.style.transformOrigin = `${x}px ${y}px`;
-    identity.style.transformOrigin = `${NAME_FOCUS[0] * width - identity.offsetLeft}px ${
-      NAME_FOCUS[1] * height - identity.offsetTop}px`;
-
-    stars.resizeStars(width, height);
-    stars.drawStars(time, passage?.readView().travel ?? 0);
+    placeOrigins();
+    stars.resizeStars(hero.clientWidth, hero.clientHeight);
+    stars.drawStars(time, readMotion());
     canvas.setAttribute('data-ready', '');
     resumeStars();
   };
@@ -153,8 +190,12 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const chooseMotion = () => {
     root.toggleAttribute('data-dive', dive.matches);
     passage = dive.matches ? createPassage(measureScroll()) : undefined;
+    risen = passage || reducedMotion.matches ? undefined : measureRiseGoal();
+    showView(AT_REST);
+    identity.style.translate = '';
     if (passage) showPassage(passage);
-    else showView(AT_REST);
+    else if (risen !== undefined) showRise();
+    placeOrigins();
     checkCover();
   };
 
@@ -175,7 +216,10 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   new ResizeObserver(fitStars).observe(hero);
   sky.addEventListener('load', fitStars);
-  reducedMotion.addEventListener('change', fitStars);
+  reducedMotion.addEventListener('change', () => {
+    chooseMotion();
+    fitStars();
+  });
   dive.addEventListener('change', chooseMotion);
   document.addEventListener('visibilitychange', resumeStars);
   window.addEventListener('scroll', checkCover, { passive: true });

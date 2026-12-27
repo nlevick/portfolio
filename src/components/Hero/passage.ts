@@ -10,7 +10,7 @@ const ARRIVAL_TIME = 1400;
 const TRIP_TIME = 1400;
 const LEAVING = 0.3;
 const REST_BEFORE_ARRIVAL = 250;
-const CATCH_UP_TIME = 40;
+export const CATCH_UP_TIME = 40;
 const RETURN_CATCH_UP_TIME = 120;
 const RETURN_START = 0.9;
 const NAME_BACK = 0.38;
@@ -33,6 +33,11 @@ export const ease = (from: number, to: number, value: number) => {
 };
 
 const easeTrip = (part: number) => (part < 0.5 ? 4 * part ** 3 : 1 - (2 - 2 * part) ** 3 / 2);
+
+export const measureRise = (part: number) => ({
+  nameOpacity: 1 - ease(0.25, 1, part / NAME_GONE),
+  opened: part ** 1.15,
+});
 
 export function createPassage(startScroll: number) {
   let part = clamp(startScroll);

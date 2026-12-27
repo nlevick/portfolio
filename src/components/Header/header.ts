@@ -77,8 +77,8 @@ export function initHeader() {
     const atPageEnd = scroll > 0 && scroll >= scrollHeight - clientHeight - 1;
 
     if (!root.hasAttribute('data-dive')) {
-      if (scroll >= heroHeight * 0.85) moveControls('page');
-      else moveControls(scroll <= heroHeight * 0.02 ? 'opening' : undefined);
+      if (scroll <= heroHeight * 0.02) moveControls('opening');
+      else moveControls(work.getBoundingClientRect().top <= heroHeight * 0.2 ? 'page' : undefined);
     }
 
     const current = atPageEnd
