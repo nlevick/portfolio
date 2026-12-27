@@ -9,7 +9,9 @@ wireframe at the same inner viewport size, excluding its toolbar.
    name and links in the first paint, with no jump when the fonts or script
    arrive. Expect local Inter and Barlow Condensed, intact icons and media,
    and no console or network errors. Expect the waves to frame the stars and
-   the name to stay clear of the sweep. Scroll slowly and check that the first
+   the name to stay clear of the sweep. The stars drift with no flash when they
+   start. Pause and resume them. With reduced motion enabled, reload and check
+   that they are still, their control hidden and the navigation usable. Scroll slowly and check that the first
    project rises over the stars. The buttons fade out in place, then return
    at the top and bottom of the page.
 2. Scroll both ways through Home, Work, Process and About. Expect a wave at

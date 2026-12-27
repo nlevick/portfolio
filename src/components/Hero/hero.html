@@ -4,6 +4,7 @@
     <source media="(min-width: 80rem)" srcset="/media/stars-wide.avif" />
     <img class="sky" src="/media/stars.avif" alt="" fetchpriority="high" />
   </picture>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <picture>
     <source media="(max-width: 46rem) and (max-aspect-ratio: 7/10)" srcset="/media/waves/phone-opening.avif" />
     <source media="(min-width: 80rem)" srcset="/media/waves/opening-wide-back.avif" />
@@ -26,4 +27,18 @@
       <span class="tag-line">navigating complex data</span>
     </p>
   </div>
+  <button
+    type="button"
+    class="control icon-control stars-toggle"
+    aria-label="Pause the stars"
+    title="Pause the stars"
+    hidden
+  >
+    <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <use href="/icons/pause.svg#icon" />
+    </svg>
+    <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <use href="/icons/play.svg#icon" />
+    </svg>
+  </button>
 </section>

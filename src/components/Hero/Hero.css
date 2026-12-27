@@ -25,7 +25,7 @@
   background: var(--bg-primary);
 }
 
-.hero :is(.sky, .layer) {
+.hero :is(.sky, .stars, .layer) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -35,6 +35,18 @@
 .sky {
   object-fit: cover;
   object-position: 69% 60%;
+}
+
+.stars {
+  opacity: 0;
+}
+
+.stars[data-ready] {
+  opacity: 1;
+}
+
+.hero[data-covered] :is(.sky, .stars, .layer, .stars-toggle) {
+  visibility: hidden;
 }
 
 .hero-identity {
@@ -58,6 +70,17 @@
   white-space: nowrap;
 }
 
+.hero .stars-toggle {
+  position: absolute;
+  inset: auto calc(var(--opening-gutter) - 5px) var(--opening-bottom) auto;
+  scroll-margin-block-end: calc(-1 * (var(--footer-height) + var(--footer-fade-overhang)));
+}
+
+.stars-toggle:not([data-paused]) .play-icon,
+.stars-toggle[data-paused] .pause-icon {
+  display: none;
+}
+
 @media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
   :root {
     --opening-gutter: var(--space-24);
@@ -78,5 +101,22 @@
 
   .tag-line {
     display: block;
+  }
+
+  .hero .stars-toggle {
+    right: var(--opening-gutter);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stars {
+    transition: opacity 400ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .stars-toggle {
+    display: none;
   }
 }

@@ -6,4 +6,8 @@ import { initPanning } from './components/Work/panning';
 initHeader();
 initPanning();
 initProcess();
+requestAnimationFrame(() => setTimeout(async () => {
+  const { initHero } = await import('./components/Hero/hero');
+  initHero();
+}));
 initDashboardDialog();
