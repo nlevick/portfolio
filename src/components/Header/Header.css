@@ -89,7 +89,6 @@
 .compact-name svg {
   width: 1.625rem;
   height: auto;
-  fill: currentColor;
 }
 
 .masthead[data-nav-settled] .compact-name {
