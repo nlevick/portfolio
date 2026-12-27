@@ -1,3 +1,15 @@
+@property --mark-warmth {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --mark-drift {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 :root {
   --controls-fade: 160ms;
 }
@@ -37,8 +49,17 @@
 }
 
 .compact-name svg {
+  --mark-out: calc(mod(var(--mark-drift), 1) * var(--mark-warmth));
+
   width: auto;
   height: 2.25rem;
+  overflow: visible;
+}
+
+@media (hover: hover) {
+  .compact-name:is(:hover, :focus-visible) svg {
+    --mark-warmth: 1;
+  }
 }
 
 .site-nav {
@@ -135,5 +156,17 @@
 
   .site-nav::after {
     transition: translate var(--motion-slide) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .compact-name svg {
+    transition: --mark-warmth 300ms ease-out, --mark-drift 0s 300ms;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .compact-name:is(:hover, :focus-visible) svg {
+    --mark-drift: 1000;
+
+    transition: --mark-warmth 120ms ease-out, --mark-drift 700s linear 120ms;
   }
 }
