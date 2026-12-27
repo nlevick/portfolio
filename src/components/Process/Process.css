@@ -10,10 +10,7 @@
 }
 #process h2 {
   color: var(--text-primary);
-  font-weight: 680;
-  font-size: clamp(38px, 4.65vw, 72px);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
+  font: var(--type-title);
 }
 #process p {
   margin-top: 0.7em;
@@ -66,19 +63,13 @@
 .hub strong {
   position: relative;
   text-align: center;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  font-size: clamp(15px, 1.53vw, 23px);
+  font: var(--type-card);
   color: var(--text-primary);
 }
 .compact {
   display: none;
 }
 @media (min-width: 821px) and (max-height: 800px) {
-  #process h2 {
-    font-size: clamp(38px, 6.8svh, 58px);
-  }
   #process p {
     font-size: clamp(16px, 2.35svh, 18px);
   }
@@ -142,14 +133,8 @@
   }
 }
 @media (max-width: 580px) {
-  #process h2 {
-    font-size: clamp(32px, 8vw, 44px);
-  }
   .hub {
     width: min(100%, 172px);
-  }
-  .hub strong {
-    font-size: 14px;
   }
   .map ul {
     display: block;

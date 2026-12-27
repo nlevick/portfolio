@@ -72,10 +72,7 @@
 }
 #about-title {
   color: var(--text-primary);
-  font-size: clamp(32px, 4.65vw, 72px);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
-  font-weight: 680;
+  font: var(--type-title);
 }
 #about-title span {
   display: inline-block;
