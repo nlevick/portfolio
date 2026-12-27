@@ -99,22 +99,6 @@ export function initHeader() {
   for (const section of sections) sectionObserver.observe(section);
   const linkObserver = new ResizeObserver(placeCurrentMarker);
   for (const link of navLinks) linkObserver.observe(link);
-  for (const link of [compactName, ...navLinks]) {
-    link.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.altKey
-          || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-      if (link === compactName) {
-        event.preventDefault();
-        const { hash, pathname, search } = window.location;
-        if (hash) window.history.pushState(null, '', pathname + search);
-        window.scrollTo({ top: 0 });
-      }
-
-      requestedSection = link.hash;
-      setActiveSection(requestedSection);
-    });
-  }
   document.addEventListener('scrollend', () => {
     requestedSection = undefined;
     scheduleRender();
@@ -127,4 +111,9 @@ export function initHeader() {
     scheduleRender();
   });
   renderScrollState();
+
+  return (section: string) => {
+    requestedSection = section;
+    setActiveSection(section);
+  };
 }

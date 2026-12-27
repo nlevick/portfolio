@@ -2,8 +2,10 @@ import { initHeader } from './components/Header/header';
 import { initProcess } from './components/Process/process';
 import { initDashboardDialog } from './components/Work/dashboard-dialog';
 import { initPanning } from './components/Work/panning';
+import { initNavigation } from './navigation';
 
-initHeader();
+const requestSection = initHeader();
+if (requestSection) initNavigation(requestSection);
 initPanning();
 initProcess();
 requestAnimationFrame(() => setTimeout(async () => {

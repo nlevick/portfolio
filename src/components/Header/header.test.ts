@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
+import { initNavigation } from '../../navigation';
 import { initHeader } from './header';
 
 afterEach(() => {
@@ -47,7 +48,7 @@ test('the header tracks scrolling and immediately selects a requested section', 
   };
 
   vi.stubGlobal('scrollY', 732);
-  initHeader();
+  initNavigation(initHeader()!);
   expect(workLink.getAttribute('aria-current')).toBe('location');
   expect(home.hasAttribute('inert')).toBe(false);
 
