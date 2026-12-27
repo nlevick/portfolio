@@ -100,6 +100,18 @@
   top: 0;
 }
 
+.waves .glow:not(.flare) {
+  mask: var(--glow-shape) 0 0 / 100% 100%, linear-gradient(rgb(0 0 0 / 0.3) 0 0);
+}
+
+.waves .flare {
+  opacity: 0;
+}
+
+.waves .glow[data-gone] {
+  visibility: hidden;
+}
+
 .waves img[data-late],
 .waves .glow[data-unlit] {
   opacity: 0 !important;
@@ -168,6 +180,7 @@
 }
 
 .viewer-glow {
+  --glow-shape: url('/media/waves/viewer-glow.avif');
   --x: -260;
   --y: 96;
   --width: 1563;
@@ -204,6 +217,7 @@
 }
 
 .replay-glow {
+  --glow-shape: url('/media/waves/replay-glow.avif');
   --x: -260;
   --y: -365;
   --width: 1620;
@@ -228,6 +242,7 @@
 }
 
 .about-glow {
+  --glow-shape: url('/media/waves/about-glow.avif');
   --x: -260;
   --y: 24;
   --width: 1620;
@@ -364,7 +379,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .waves .glow:not([data-unlit]) {
+  .waves .glow {
     transition: opacity var(--motion-glow) ease-out;
+  }
+  .waves .glow[data-unlit] {
+    transition-duration: 200ms;
+  }
+  .waves .flare[data-seen]:not([data-unlit]) {
+    animation: glow-flare calc(2 * var(--motion-glow)) ease-in-out;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .waves .glow:not([data-seen]) {
+    opacity: 0;
+  }
+}
+
+@keyframes glow-flare {
+  40% {
+    opacity: 1;
   }
 }

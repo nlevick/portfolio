@@ -24,7 +24,10 @@ wireframe at the same inner viewport size, excluding its toolbar.
    window taller at the first project and check that it stays fully shown.
    From the opening, choose Process and About. Each dives straight to
    its section. The home mark and Back both fade the page out and return to the
-   opening. With reduced motion, each jump is instant.
+   opening. With reduced motion, each jump is instant. Reach the first project,
+   Trade replay and About by scrolling, then use the Work and About links from
+   other sections. Each time, the coral glow fades in, spreads, then settles
+   smaller. No glow shows over the opening on the way back.
 2. Scroll both ways through Home, Work, Process and About. Expect a wave at
    each change between near-black and teal, a coral glow only against
    near-black, readable contrast and no hard seams. Expect no wave behind text.

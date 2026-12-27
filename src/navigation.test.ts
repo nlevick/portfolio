@@ -17,6 +17,7 @@ beforeEach(() => {
     constructor(private notify: (entries: object[]) => void) {}
     observe() { this.notify([{ contentRect: new DOMRect() }]); }
   });
+  vi.stubGlobal('IntersectionObserver', class { observe() {} });
   vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'performance', 'setTimeout', 'clearTimeout'] });
 });
 
