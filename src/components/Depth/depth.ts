@@ -1,4 +1,4 @@
-import { clamp, ease } from '../Hero/passage';
+import { clamp, ease } from '../../easing';
 
 const SLIDE = 14.5;
 const TEXT_RISE = 14;

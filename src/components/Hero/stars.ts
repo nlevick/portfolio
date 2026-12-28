@@ -1,4 +1,4 @@
-import { clamp, ease } from './passage';
+import { clamp, ease } from '../../easing';
 
 const mix = (from: number, to: number, amount: number) =>
   from + (to - from) * amount;

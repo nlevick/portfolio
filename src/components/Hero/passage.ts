@@ -1,3 +1,4 @@
+import { clamp, ease } from '../../easing';
 import type { Place } from '../Header/header';
 
 const DARK = 0.55;
@@ -21,14 +22,6 @@ type Trip = {
   began: number;
   landedAt?: number;
   land: () => void;
-};
-
-export const clamp = (value: number, low = 0, high = 1) =>
-  Math.min(high, Math.max(low, value));
-
-export const ease = (from: number, to: number, value: number) => {
-  const part = clamp((value - from) / (to - from));
-  return part * part * (3 - 2 * part);
 };
 
 export const measureRise = (part: number) => ({

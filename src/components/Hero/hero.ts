@@ -1,7 +1,7 @@
+import { clamp } from '../../easing';
 import { createArrival } from '../Depth/depth';
 import type { Place } from '../Header/header';
 import {
-  clamp,
   createPassage,
   measureRise,
   type Passage,
