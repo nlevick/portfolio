@@ -15,9 +15,10 @@ Open [the development site](http://localhost:5173/portfolio/).
 
 ## Checking and Previewing the Build
 
-Run the type check and tests, then build and serve the production files in `dist/`.
+Run the format check, type check, and tests, then build and serve the production files in `dist/`. If the format check fails, `npm run format` fixes the files.
 
 ```bash
+npm run format:check
 npm run typecheck
 npm test
 npm run build
