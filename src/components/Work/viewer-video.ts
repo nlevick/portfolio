@@ -53,10 +53,17 @@ export function initViewerVideo() {
     else video.webkitEnterFullscreen?.();
   };
 
+  // On iPhone, webkitEnterFullscreen throws until the video's metadata has loaded.
+  const showFullScreen = () => {
+    const canEnterOnPhone = !!video.webkitEnterFullscreen && video.readyState > 0;
+    fullScreen.hidden = !document.fullscreenEnabled && !canEnterOnPhone;
+  };
+
   for (const type of ['play', 'pause', 'ended', 'seeked']) video.addEventListener(type, showState);
   video.addEventListener('loadedmetadata', () => {
     if (Number.isFinite(video.duration)) seek.max = String(video.duration);
     showTime();
+    showFullScreen();
   });
   video.addEventListener('error', () => {
     video.pause();
@@ -76,6 +83,6 @@ export function initViewerVideo() {
     else showButtonState(fullScreen, 'Full screen', 'full-screen');
   });
 
-  fullScreen.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+  showFullScreen();
   video.controls = false;
 }
