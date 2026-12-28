@@ -125,7 +125,8 @@ export function initHeader() {
   const sectionObserver = new ResizeObserver(scheduleRender);
   for (const section of [work, ...sections]) sectionObserver.observe(section);
   const linkObserver = new ResizeObserver(placeCurrentMarker);
-  for (const link of navLinks) linkObserver.observe(link);
+  for (const link of navLinks)
+    linkObserver.observe(link, { box: 'border-box' });
   document.addEventListener('scrollend', () => {
     requestedSection = undefined;
     scheduleRender();
