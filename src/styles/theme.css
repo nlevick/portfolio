@@ -87,7 +87,7 @@
   --accent-pressed: var(--teal-400);
   --control-surface: var(--teal-900);
   --control-hover: var(--teal-850);
-  --control-pressed: var(--gray-950);
+  --control-pressed: var(--teal-900);
   --control-edge: var(--teal-500);
   --control-light: var(--teal-100);
   --bg-primary: var(--teal-950);

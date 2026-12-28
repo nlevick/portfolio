@@ -92,8 +92,8 @@
 }
 
 .site-nav .control:active {
-  --tint: 0;
-  --base: 0;
+  --tint: 6;
+  --base: 16;
 }
 
 [data-place='page']:not([data-controls-hidden]) .masthead::before,
