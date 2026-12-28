@@ -323,6 +323,7 @@ summary:active {
 .screen {
   padding: 0;
   border: 0;
+  border-radius: var(--corner-card);
   background: none;
   cursor: zoom-in;
   width: 100%;
@@ -352,6 +353,7 @@ summary:active {
   overflow: auto;
   max-height: calc(95dvh - var(--space-96));
   width: min(100%, 1280px);
+  border-radius: var(--corner-card);
 }
 #work .pan img {
   width: auto;
