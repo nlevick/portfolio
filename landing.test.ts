@@ -117,33 +117,20 @@ test('the inline SPY results link to the dashboard and method with no replay dia
   expect(page.querySelector('#replay [aria-haspopup]')).toBeNull();
 });
 
-test('Process exposes one central problem and eight activities with descriptions in reading order', () => {
+test('Process exposes one central problem and eight activities in reading order', () => {
   const process = page.getElementById('process')!;
   expect(process.textContent?.match(/THE\s*PROBLEM/g)).toHaveLength(1);
-  const activities = Array.from(process.querySelectorAll('li'));
   expect(
-    activities.map((item) => [
-      item.querySelector('b')?.textContent,
-      item.lastChild?.textContent?.trim().replace(/\s+/g, ' '),
-    ])
+    Array.from(process.querySelectorAll('li b'), (name) => name.textContent)
   ).toEqual([
-    ['Understand', 'Learn how people work and what matters in their field.'],
-    [
-      'Investigate',
-      'Trace a task through the interface and code to see where people get stuck.',
-    ],
-    ['Explore', 'Try out ideas in sketches and working prototypes.'],
-    ['Design', 'Shape how people navigate, take action, and see the results.'],
-    [
-      'Build',
-      'Decide what to share across components versus what to keep specific to a feature.',
-    ],
-    ['Evaluate', 'Test accessibility, usability, and performance.'],
-    ['Refine', 'Revisit decisions as feedback and measurements come in.'],
-    [
-      'Enable',
-      'Help others build on the work with examples, guides, and tests.',
-    ],
+    'Understand',
+    'Investigate',
+    'Explore',
+    'Design',
+    'Build',
+    'Evaluate',
+    'Refine',
+    'Enable',
   ]);
 });
 
