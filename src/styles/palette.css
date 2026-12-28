@@ -1,0 +1,21 @@
+:root {
+  --gray-50: #f2f4f5;
+  --gray-100: #dae5e4;
+  --gray-300: #c5cbce;
+  --gray-400: #adbabc;
+  --gray-950: #010a0d;
+  --teal-100: #d3f3ee;
+  --teal-200: #a6ece2;
+  --teal-300: #86d3c9;
+  --teal-400: #5ccbc3;
+  --teal-500: #46b3ad;
+  --teal-600: #3a9c97;
+  --teal-700: #2f8683;
+  --teal-800: #004b4d;
+  --teal-850: #003538;
+  --teal-900: #051b20;
+  --teal-950: #011115;
+  --coral-200: #ffd1b6;
+  --coral-400: #f48b73;
+  --coral-600: #d2552f;
+}

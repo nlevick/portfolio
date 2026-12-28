@@ -26,7 +26,9 @@
       content="Nathan Levick, Frontend Engineering Portfolio, beside the Digital Pathology Viewer"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
       href="/media/inter.woff2"
@@ -34,15 +36,21 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/media/barlow-condensed-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style>
       :root {
         color-scheme: dark;
-        --surface-page: #061921;
-        background: var(--surface-page);
+        background: var(--teal-950);
       }
 
       @media (scripting: enabled) {
-        :root:not([data-page-ready]) body {
+        body {
           visibility: hidden;
         }
       }
@@ -50,14 +58,9 @@
     <script>
       window.addEventListener(
         'error',
-        (event) => {
-          const target = event.target;
-          if (
-            (target instanceof HTMLLinkElement &&
-              target.rel === 'stylesheet') ||
-            (target instanceof HTMLScriptElement && target.type === 'module')
-          ) {
-            document.documentElement.setAttribute('data-page-ready', '');
+        ({ target }) => {
+          if (target instanceof HTMLLinkElement && target.rel === 'stylesheet') {
+            document.head.insertAdjacentHTML('beforeend', '<style>body { visibility: visible }</style>');
           }
         },
         true
@@ -68,7 +71,6 @@
   <body>
     <!-- include: src/components/Header/header.html -->
     <main>
-      <!-- include: src/components/Depth/depth.html -->
       <!-- include: src/components/Hero/hero.html -->
       <!-- include: src/components/Work/work.html -->
       <!-- include: src/components/Process/process.html -->

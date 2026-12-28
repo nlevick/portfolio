@@ -1,35 +1,54 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { initHero } from './hero';
 
+const { drawStars } = vi.hoisted(() => ({ drawStars: vi.fn() }));
+vi.mock('./stars', () => ({
+  createStars: () => ({ resizeStars() {}, drawStars }),
+  measureStage: () => ({ focus: [0, 0] }),
+}));
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
 
-test('the wave control pauses and resumes the wave and updates its accessible name', () => {
+test('the control stops and restarts the stars and updates its accessible name', () => {
   document.body.innerHTML = `
-    <section id="top">
-      <canvas class="sky-grain"></canvas>
-      <div class="waterline">
-        <svg><g id="sky-wave-position"></g></svg>
-        <button class="wave-toggle" aria-label="Pause wave" hidden></button>
-      </div>
-    </section>
+    <main>
+      <section id="top">
+        <img class="sky" alt="" />
+        <canvas class="stars"></canvas>
+        <div class="hero-identity"></div>
+        <button class="stars-toggle" aria-label="Pause the stars" hidden></button>
+      </section>
+      <section id="work"><div class="arrival"><section></section></div></section>
+    </main>
   `;
-  vi.stubGlobal('ResizeObserver', class { observe() {} });
+  vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'performance'] });
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {} }));
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(private notify: () => void) {}
+    observe() { this.notify(); }
+  });
 
-  initHero();
+  const countDraws = (time: number) => {
+    drawStars.mockClear();
+    vi.advanceTimersByTime(time);
+    return drawStars.mock.calls.length;
+  };
 
-  const wave = document.querySelector('.waterline')!;
-  const toggle = document.querySelector<HTMLButtonElement>('.wave-toggle')!;
+  initHero(() => {})!.startStars();
+  const toggle = document.querySelector<HTMLButtonElement>('.stars-toggle')!;
   expect(toggle.hidden).toBe(false);
-  expect(toggle.getAttribute('aria-label')).toBe('Pause wave');
+  expect(countDraws(1000)).toBeGreaterThan(0);
 
   toggle.click();
-  expect(wave.hasAttribute('data-paused')).toBe(true);
-  expect(toggle.getAttribute('aria-label')).toBe('Play wave');
+  expect(toggle.getAttribute('aria-label')).toBe('Play the stars');
+  countDraws(1000);
+  expect(countDraws(1000)).toBe(0);
 
   toggle.click();
-  expect(wave.hasAttribute('data-paused')).toBe(false);
-  expect(toggle.getAttribute('aria-label')).toBe('Pause wave');
+  expect(toggle.getAttribute('aria-label')).toBe('Pause the stars');
+  expect(countDraws(1000)).toBeGreaterThan(0);
 });

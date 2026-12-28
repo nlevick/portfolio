@@ -1,60 +1,354 @@
-.depth-field {
+:root {
+  --wave-unit: calc(100vw / 1100);
+  --level-fill: var(--bg-lit);
+}
+
+.waves,
+#work::before,
+#market::before,
+#replay::before,
+#process::before,
+#about::before {
   position: absolute;
-  inset: max(100svh, 470px) 0 0;
-  z-index: -1;
+  inset-inline: calc(50% - 50vw);
   pointer-events: none;
 }
-.ocean {
-  display: block;
-  width: 100%;
-  height: 100%;
-  mask-image: linear-gradient(transparent, #000 min(310px, 5%));
+
+.waves {
+  z-index: -1;
+  inset-block: 0;
 }
-.depth-field::after {
-  content: '';
+
+.waves img {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #02112122 15%,
-    #02112140 47%,
-    #02112116 90%,
-    transparent
-  );
+  top: calc(var(--y) * var(--wave-unit));
+  left: calc(var(--x, 0) * var(--wave-unit));
+  /* Waves with a `srcset` state half their drawn width in `sizes`, because sharper pictures stutter without a graphics card. */
+  width: calc(var(--width) * var(--wave-unit));
+  max-width: none;
+  height: auto;
 }
-@media (max-width: 760px) {
-  .depth-field::after {
-    background: #02112133;
+
+.waves .phone-wave {
+  display: none;
+}
+
+#work::before {
+  z-index: -2;
+  inset-block: 0 calc(-365 * var(--wave-unit));
+  clip-path: polygon(
+    0 calc(266 * var(--wave-unit)),
+    calc(100 * var(--wave-unit)) calc(176 * var(--wave-unit)),
+    calc(190 * var(--wave-unit)) calc(140 * var(--wave-unit)),
+    calc(280 * var(--wave-unit)) calc(118 * var(--wave-unit)),
+    calc(460 * var(--wave-unit)) calc(104 * var(--wave-unit)),
+    calc(820 * var(--wave-unit)) calc(113 * var(--wave-unit)),
+    calc(1000 * var(--wave-unit)) calc(104 * var(--wave-unit)),
+    100% calc(86 * var(--wave-unit)),
+    100% 100%,
+    0 100%
+  );
+  background: var(--bg-deep);
+  content: '';
+}
+
+#market::before,
+#replay::before,
+#process::before {
+  z-index: -2;
+  inset-block: calc(var(--level-start) * var(--wave-unit)) 0;
+  background: var(--level-fill);
+  content: '';
+}
+
+#work,
+.arrival > section,
+#market,
+#replay,
+#process,
+#about {
+  position: relative;
+}
+
+#work {
+  --wave-room: max(var(--space-96), 295 * var(--wave-unit));
+
+  scroll-margin-top: calc(-1 * var(--header-height));
+}
+
+[data-dive] #work {
+  margin-top: calc(-1 * var(--reach));
+  scroll-margin-top: calc(-1 * (var(--reach) + var(--header-height)));
+}
+
+[data-dive] #work[data-away] {
+  pointer-events: none;
+}
+
+[data-dive] #work::before {
+  clip-path: none;
+  opacity: var(--floor);
+}
+
+[data-dive] .arrival::after {
+  display: block;
+  height: var(--reach);
+  content: '';
+}
+
+[data-dive] .arrival > section {
+  position: sticky;
+  top: 0;
+}
+
+.waves .flare {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.waves .glow[data-gone] {
+  visibility: hidden;
+}
+
+.waves img[data-late],
+.waves .glow[data-unlit] {
+  opacity: 0 !important;
+}
+
+[data-passage] > section:not(.hero, [data-target]) {
+  z-index: -2;
+  opacity: var(--shown);
+}
+
+[data-passage] > [data-target]::before {
+  opacity: var(--shown);
+}
+
+#pathology-viewer {
+  padding-top: var(--wave-room);
+}
+
+#market {
+  --level-start: 50;
+
+  margin-top: calc(260 * var(--wave-unit));
+}
+
+#stock-dashboard {
+  padding-top: max(var(--space-96), 115 * var(--wave-unit));
+}
+
+#replay {
+  --level-start: -420;
+  --level-fill: var(--bg-deep);
+
+  margin-top: calc(380 * var(--wave-unit));
+}
+
+#process {
+  --level-start: 160;
+  --wave-room: calc(108 * var(--wave-unit));
+
+  margin-top: calc(205 * var(--wave-unit));
+  padding-top: var(--wave-room);
+  padding-bottom: var(--space-64);
+}
+
+#process::before {
+  bottom: calc(-20 * var(--wave-unit));
+}
+
+#about::before {
+  z-index: -2;
+  inset-block: calc(20 * var(--wave-unit)) calc(-1 * var(--footer-height));
+  background: var(--bg-deep);
+  content: '';
+}
+
+#about {
+  --wave-room: calc(200 * var(--wave-unit));
+
+  padding-top: var(--wave-room);
+}
+
+.viewer-front {
+  --x: -260;
+  --y: -40;
+  --width: 1620;
+}
+
+.viewer-glow {
+  --x: -260;
+  --y: 96;
+  --width: 1563;
+}
+
+.market-far {
+  --x: -260;
+  --y: -660;
+  --width: 1166;
+}
+
+.market-back {
+  --x: -260;
+  --y: -860;
+  --width: 1620;
+}
+
+.market-front {
+  --x: -260;
+  --y: -740;
+  --width: 1620;
+}
+
+.replay-back {
+  --x: -260;
+  --y: -416;
+  --width: 1620;
+}
+
+.replay-front {
+  --x: -260;
+  --y: -706;
+  --width: 1620;
+}
+
+.replay-glow {
+  --x: -260;
+  --y: -365;
+  --width: 1620;
+}
+
+.process-back {
+  --x: -2;
+  --y: -650;
+  --width: 1362;
+}
+
+.process-front {
+  --x: -260;
+  --y: -341;
+  --width: 1620;
+}
+
+.about-front {
+  --x: -260;
+  --y: -326;
+  --width: 1620;
+}
+
+.about-glow {
+  --x: -260;
+  --y: 24;
+  --width: 1620;
+}
+
+.waves .about-hill {
+  --x: -260;
+  --width: 1373;
+
+  top: auto;
+  bottom: calc(-213 * var(--wave-unit));
+}
+
+@media (max-width: 46rem) {
+  :root {
+    --wave-unit: calc(100vw / 352);
+  }
+
+  .waves .wave {
+    display: none;
+  }
+
+  #work::before {
+    clip-path: polygon(
+      0 calc(127 * var(--wave-unit)),
+      calc(59 * var(--wave-unit)) calc(100 * var(--wave-unit)),
+      calc(117 * var(--wave-unit)) calc(92 * var(--wave-unit)),
+      calc(235 * var(--wave-unit)) calc(84 * var(--wave-unit)),
+      calc(293 * var(--wave-unit)) calc(67 * var(--wave-unit)),
+      100% calc(41 * var(--wave-unit)),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .waves .phone-wave {
+    --width: 352;
+
+    display: block;
+  }
+
+  #work {
+    --wave-room: calc(195 * var(--wave-unit));
+  }
+
+  #market {
+    --level-start: 165;
+
+    margin-top: calc(10 * var(--wave-unit));
+  }
+
+  #stock-dashboard {
+    padding-top: calc(165 * var(--wave-unit));
+  }
+
+  #replay {
+    --level-start: 0;
+
+    margin-top: 0;
+    padding-top: calc(185 * var(--wave-unit));
+  }
+
+  #process {
+    --level-start: 165;
+    --wave-room: calc(165 * var(--wave-unit));
+
+    margin-top: calc(30 * var(--wave-unit));
+  }
+
+  #process::before {
+    bottom: 0;
+  }
+
+  #about::before {
+    top: 0;
+  }
+
+  #about {
+    --wave-room: calc(160 * var(--wave-unit));
+  }
+
+  .phone-viewer {
+    --y: -68;
+  }
+
+  .phone-market {
+    --y: -52;
+  }
+
+  .phone-replay,
+  .phone-about {
+    --y: -120;
+  }
+
+  .phone-process {
+    --y: -100;
   }
 }
-.depth-textures {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 1320px;
-  overflow: hidden;
-  opacity: 0.5;
-  mask-image: linear-gradient(transparent, #000 46svh, #000 calc(100% - 12svh), transparent);
-  pointer-events: none;
+
+@media (width > 46rem) and (height >= 500px) {
+  #process {
+    scroll-margin-top: min(0px, 10svh - var(--wave-room));
+  }
 }
 
-.depth-textures svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.depth-band {
-  fill: url(#sweep-ink);
-}
-
-.depth-keyline {
-  fill: none;
-  stroke: url(#sweep-edge);
-  stroke-width: 0.85;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+@media (height < 500px) {
+  #work,
+  #process,
+  #about {
+    scroll-margin-top: min(0px, var(--space-48) - var(--wave-room));
+  }
 }
 
 .about {
@@ -62,25 +356,44 @@
   display: grid;
   min-height: var(--section-min-height);
   grid-template-rows: 1fr auto;
-  row-gap: 3rem;
-  padding-block: 3rem var(--footer-fade-overhang);
+  row-gap: var(--space-48);
+  padding-block: var(--space-48) var(--footer-fade-overhang);
 }
 .about .content {
   width: min(86%, 62ch);
-  margin: auto;
-  font-size: clamp(16px, 1.38vw, 20px);
+  margin: 0 auto auto;
+  font: var(--type-body);
 }
 #about-title {
-  color: var(--text-strong);
-  font-size: clamp(32px, 4.65vw, 72px);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
-  font-weight: 680;
-}
-#about-title span {
-  display: inline-block;
+  color: var(--text-primary);
+  font: var(--type-title);
 }
 .copyright {
   text-align: center;
-  color: var(--text-soft);
+  font: var(--type-summary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves .glow {
+    transition: opacity var(--motion-glow) ease-out;
+  }
+  .waves .glow[data-unlit] {
+    transition-duration: 200ms;
+  }
+  .waves .flare[data-seen]:not([data-unlit]) {
+    animation: glow-flare calc(2 * var(--motion-glow)) ease-in-out;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .waves .glow:not([data-seen]) {
+    opacity: 0;
+  }
+}
+
+@keyframes glow-flare {
+  40% {
+    visibility: visible;
+    opacity: 0.65;
+  }
 }

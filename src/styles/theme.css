@@ -1,9 +1,10 @@
+@import './palette.css';
 @import './Control.css';
 @import '../components/Header/Header.css';
 @import '../components/Hero/Hero.css';
-@import '../components/Depth/Depth.css';
 @import '../components/Work/Work.css';
 @import '../components/Process/Process.css';
+@import '../components/Depth/Depth.css';
 @import '../components/Footer/Footer.css';
 
 @font-face {
@@ -13,38 +14,135 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/media/barlow-condensed-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/media/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90.7%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  font-weight: 600;
+  size-adjust: 73.5%;
+  ascent-override: 136%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  font-weight: 700;
+  size-adjust: 69.3%;
+  ascent-override: 144.3%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
 :root {
-  --chrome-edge-rgb: 4 19 29;
-  --surface-chrome: rgb(var(--chrome-edge-rgb));
-  --surface-card: rgb(18 38 43 / 0.68);
-  --card-edge: rgb(146 174 174 / 0.16);
-  --text-strong: #edf9f9;
-  --text-soft: #c1d9dc;
-  --interaction-accent: #85f5df;
-  --interaction-glow-rgb: 109 232 213;
+  --text-primary: var(--gray-50);
+  --text-secondary: var(--gray-300);
+  --text-name: var(--gray-100);
+  --text-subtitle: var(--gray-400);
+  --accent: var(--teal-200);
+  --accent-pressed: var(--teal-400);
+  --control-surface: var(--teal-900);
+  --control-hover: var(--teal-850);
+  --control-pressed: var(--teal-900);
+  --control-edge: var(--teal-500);
+  --control-light: var(--teal-100);
+  --bg-primary: var(--teal-950);
+  --bg-lit: var(--teal-850);
+  --bg-deep: var(--gray-950);
+  --shadow: var(--gray-950);
+  --sky-glow: var(--teal-800);
+  --star: var(--teal-100);
+  --star-halo: var(--teal-300);
+  --glow-core: var(--coral-200);
+  --glow: var(--coral-400);
+  --glow-falloff: var(--coral-600);
+
+  --font: Inter, 'Inter Fallback', system-ui, sans-serif;
+  --font-title: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
+  --type-result: 600 clamp(3.0625rem, 1.998rem + 4.366vw, 5rem)/1 var(--font);
+  --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05 var(--font-title);
+  --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
+  --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1 var(--font-title);
+  --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
+  --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
+  --type-summary: 400 1rem/1.5 var(--font);
+  --type-label: 500 1rem/1.4 var(--font);
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-192: 12rem;
+  --space-384: 24rem;
+
+  --corner-key: 0.25rem;
+  --corner-control: 0.625rem;
+  --corner-card: 1rem;
+  --corner-round: 50%;
+
+  --motion-press: 60ms;
+  --motion-hover: 180ms;
+  --motion-slide: 320ms;
+  --motion-leave: 420ms;
+  --motion-arrive: 1400ms;
+  --motion-glow: 900ms;
+
+  --shadow-rest: 0 1px 2px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 10px 22px -6px color-mix(in srgb, var(--shadow) 80%, transparent), inset 0 0 0 transparent;
+  --shadow-hover: 0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 16px 28px -7px color-mix(in srgb, var(--shadow) 85%, transparent), inset 0 0 0 transparent;
+  --shadow-pressed: 0 0 0 transparent, 0 0 0 transparent,
+    inset 0 2px 8px color-mix(in srgb, var(--shadow) 80%, transparent);
+  --focus-band: 0 0 0 7px var(--bg-deep);
+
+  --edge-fade:
+    black,
+    color-mix(in srgb, black 94%, transparent) 15%,
+    color-mix(in srgb, black 80%, transparent) 30%,
+    color-mix(in srgb, black 60%, transparent) 45%,
+    color-mix(in srgb, black 38%, transparent) 60%,
+    color-mix(in srgb, black 19%, transparent) 75%,
+    color-mix(in srgb, black 6%, transparent) 89%,
+    transparent;
+  --card-edge: color-mix(in srgb, var(--gray-400) 14%, transparent);
   --control-size: 2.75rem;
-  --control-press-offset: 1px;
-  --control-press-duration: 70ms;
-  --control-release-duration: 150ms;
-  --control-surface: linear-gradient(180deg, #122e43, #0b1c2e);
-  --control-hover: #123449;
-  --control-edge: rgb(var(--interaction-glow-rgb) / 0.48);
-  --control-shadow: inset 0 0 0 1px rgb(var(--interaction-glow-rgb) / 0.07), 0 2px 10px #00071173;
-  --sky-grain-rgb: 177 220 236;
-  --water-fill: #239f9c;
-  --water-foam: #9ce6dd;
-  --water-shadow: #24666c;
 
   --header-height: 4.25rem;
   --edge-gutter: clamp(0.875rem, 3vw, 3rem);
-  --footer-icon: #46b3ad;
   --footer-height: calc(4.75rem + env(safe-area-inset-bottom));
-  --footer-fade-overhang: 1.5rem;
+  --footer-fade-overhang: 2.5rem;
   --section-min-height: calc(100svh - var(--header-height) - var(--footer-height));
-  --gutter: clamp(1rem, 5vw, 4rem);
 
-  color: var(--text-soft);
-  font-family: Inter, system-ui, sans-serif;
+  color: var(--text-secondary);
+  font-family: var(--font);
   scroll-padding-block: var(--header-height) calc(var(--footer-height) + var(--footer-fade-overhang));
   scroll-behavior: smooth;
 }
@@ -53,16 +151,23 @@
   box-sizing: border-box;
 }
 
-body, h1, h2, h3, p {
+body, h1, h2, h3, h4, p {
   margin: 0;
+}
+
+/* index.html hides the body until this stylesheet loads. */
+body {
+  visibility: visible;
 }
 
 main {
   position: relative;
   isolation: isolate;
-  background: var(--surface-chrome);
+  overflow: clip;
+  background: var(--bg-deep);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--reach);
   grid-template-areas: 'home' 'work' 'process' 'about';
   padding-block-end: var(--footer-height);
 }
@@ -79,12 +184,17 @@ a {
   text-underline-offset: 0.22em;
 }
 
-a:hover {
-  color: var(--interaction-accent);
+kbd {
+  display: inline-block;
+  padding: 0 var(--space-4);
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: var(--corner-key);
+  font: 500 0.8125rem/1.125rem var(--font);
 }
 
 :focus-visible {
-  outline: 2px solid var(--interaction-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -92,7 +202,11 @@ a:hover {
   display: none !important;
 }
 
-main :focus-visible {
+main > section:focus-visible {
+  outline: none;
+}
+
+main :not(section):focus-visible {
   scroll-margin-block: 0.5rem;
 }
 

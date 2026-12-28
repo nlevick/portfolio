@@ -1,50 +1,134 @@
+@property --tint {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --base {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --light {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --rim {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .control {
+  --surface: var(--control-surface);
+  --tint: 13;
+  --base: 0;
+  --light: 0.42;
+  --rim: 0.3;
+
+  position: relative;
   display: inline-flex;
+  min-width: var(--control-size);
   min-height: var(--control-size);
+  flex: none;
   align-items: center;
   justify-content: center;
-  padding-inline: clamp(0.875rem, 4vw, 2rem);
-  border: 1px solid var(--control-edge);
-  border-radius: 0.65rem;
-  background: var(--control-surface);
-  box-shadow: var(--control-shadow);
-  color: var(--text-strong);
-  font-size: clamp(0.8rem, 2.8vw, 1rem);
-  font-weight: 500;
-  text-transform: uppercase;
+  gap: var(--space-8);
+  padding: 0 var(--space-24);
+  border: 0;
+  border-radius: var(--corner-control);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--control-edge) calc(var(--tint) * 1%), transparent),
+      color-mix(in srgb, var(--control-edge) calc(var(--base) * 1%), transparent) 60%
+    )
+    var(--surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--text-primary);
+  font: var(--type-label);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.control:is([aria-current='location'], :hover, :focus-visible) {
-  border-color: var(--interaction-accent);
-  background: var(--control-hover);
-  box-shadow: var(--control-shadow), 0 0 0 2px rgb(var(--interaction-glow-rgb) / 0.13);
-  color: var(--interaction-accent);
+.control::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1.5px 1.5px -0.5px color-mix(in srgb, var(--control-light) calc(var(--light) * 100%), transparent),
+    inset 0 0 2px 0.5px color-mix(in srgb, var(--control-edge) calc(var(--rim) * 100%), transparent);
+  content: '';
+  pointer-events: none;
 }
 
-.control:active {
-  box-shadow: inset 0 2px 5px #0005;
+.control svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .icon-control {
   width: var(--control-size);
-  padding-inline: 0;
+  padding: 0;
 }
 
 .icon-control svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: calc(var(--control-size) * 6 / 11);
+  height: calc(var(--control-size) * 6 / 11);
+}
+
+.icon-control:not(:active, :focus-visible) {
+  --surface: color-mix(in srgb, var(--control-light) 8%, transparent);
+  --tint: 0;
+  --light: 0;
+  --rim: 0;
+
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    --surface: var(--control-hover);
+    --tint: 42;
+    --base: 24;
+    --light: 0.9;
+    --rim: 0.8;
+
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.control:active {
+  --surface: var(--control-pressed);
+  --tint: 0;
+  --base: 0;
+  --light: 0.3;
+  --rim: 0.7;
+
+  box-shadow: var(--shadow-pressed);
+  translate: 0 1px;
+}
+
+.control:focus-visible {
+  outline-offset: 2px;
+  box-shadow: var(--focus-band), var(--shadow-rest);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .control {
-    transition: color 150ms ease, border-color 150ms ease, box-shadow 150ms ease,
-      translate var(--control-release-duration) ease-out;
+    transition: var(--motion-hover) ease;
+    transition-property: background-color, box-shadow, --tint, --base, --light, --rim, translate;
   }
 
   .control:active {
-    translate: 0 var(--control-press-offset);
-    transition-duration: 150ms, 150ms, var(--control-press-duration), var(--control-press-duration);
+    transition-duration: var(--motion-press);
+  }
+}
+
+@media (forced-colors: active) {
+  .control {
+    border: 1px solid;
   }
 }

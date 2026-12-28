@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <defs>
+    <path id="n" d="M2.29 26.4L5.90 3.6L10.10 12.4L13.71 -10.4"/>
+    <mask id="edge" fill="white"><circle cx="8" cy="8" r="8"/></mask>
+  </defs>
+  <g mask="url(#edge)" fill="none" stroke-linejoin="round">
+    <path fill="var(--teal-950)" d="M0 0h16v16H0z"/>
+    <use href="#n" stroke="var(--teal-600)" stroke-width="8.5"/>
+    <use href="#n" stroke="var(--teal-950)" stroke-width="6.7"/>
+    <use href="#n" stroke="var(--teal-400)" stroke-width="5"/>
+    <use href="#n" stroke="var(--teal-950)" stroke-width="3"/>
+    <use href="#n" stroke="var(--gray-50)" stroke-width="1.7"/>
+  </g>
+</svg>

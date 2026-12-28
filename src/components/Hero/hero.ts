@@ -1,82 +1,287 @@
-export function initHero() {
+import { createArrival } from '../Depth/depth';
+import type { Place } from '../Header/header';
+import { clamp, createPassage, measureRise, type Passage, type PassageView } from './passage';
+import { createStars, measureStage, type SceneName } from './stars';
+
+const FRAME_LENGTH = 30;
+const SPEED_CHANGE = 2.5;
+const LAYER_SPEEDS = [1.5, 2, 2.6];
+const RISE_SPREADS = [1, 1.25, 1.55];
+const RISE_ORIGIN = '62% 60%';
+const RISE_CATCH_UP_TIME = 40;
+const NAME_FOCUS = [0.564, 0.494];
+// --reach in Hero.css uses the same query, so the page keeps its height when the dive turns on.
+const DIVE = '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
+const AT_REST: PassageView = {
+  travel: 0,
+  nameSize: 1,
+  nameOpacity: 1,
+  veil: 0,
+  floor: 1,
+  arrived: 1,
+  landed: 1,
+  shown: undefined,
+  isCovered: false,
+};
+
+export function initHero(placeControls: (place: Place | undefined) => void) {
+  const root = document.documentElement;
+  const page = document.querySelector('main');
   const hero = document.getElementById('top');
-  const wave = hero?.querySelector<HTMLElement>('.waterline');
-  const waveSvg = wave?.querySelector<SVGSVGElement>(':scope > svg');
-  const skyWavePosition = document.getElementById('sky-wave-position');
-  const skyGrain = hero?.querySelector<HTMLCanvasElement>('.sky-grain');
-  const waveToggle = wave?.querySelector<HTMLButtonElement>('.wave-toggle');
+  const work = document.getElementById('work');
+  const arrival = work?.querySelector<HTMLElement>('.arrival');
+  const firstProject = arrival?.querySelector<HTMLElement>('section');
+  const sky = hero?.querySelector<HTMLImageElement>('.sky');
+  const canvas = hero?.querySelector<HTMLCanvasElement>('.stars');
+  const layers = hero?.querySelectorAll<HTMLElement>('.layer');
+  const identity = hero?.querySelector<HTMLElement>('.hero-identity');
+  const toggle = hero?.querySelector<HTMLButtonElement>('.stars-toggle');
 
-  if (!hero || !wave || !skyWavePosition || !skyGrain || !waveToggle) return;
+  if (!page || !hero || !work || !arrival || !firstProject || !sky || !canvas || !layers
+      || !identity || !toggle) return;
 
-  const paintSkyGrain = ({ width, height }: DOMRectReadOnly) => {
-    if (!width || !height) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dive = window.matchMedia(DIVE);
+  const placeFirstProject = createArrival(firstProject);
+  let placeTarget: ReturnType<typeof createArrival> | undefined;
+  let passage: Passage | undefined;
+  let risen: number | undefined;
+  let stars: ReturnType<typeof createStars> | undefined;
+  let scene: SceneName | undefined;
+  let diveLength = 1;
+  let time = 0;
+  let speed = 0;
+  let lastFrame = 0;
+  let frame = 0;
+  let isPaused = false;
+  let canStart = false;
 
-    const color = getComputedStyle(skyGrain).getPropertyValue('--sky-grain-rgb').trim();
-    if (!color) return;
+  const isCovered = () => hero.hasAttribute('data-covered');
 
-    const context = skyGrain.getContext('2d');
-    if (!context) return;
+  const measureDive = () => {
+    diveLength = Math.max(1, arrival.offsetHeight - firstProject.offsetHeight);
+  };
 
-    const scale = Math.min(window.devicePixelRatio, 2);
-    skyGrain.width = Math.ceil(width * scale);
-    skyGrain.height = Math.ceil(height * scale);
-    context.scale(scale, scale);
+  const measureScroll = () => window.scrollY / diveLength;
 
-    const brush = document.createElement('canvas');
-    brush.width = brush.height = 24;
-    const stamp = brush.getContext('2d');
-    if (!stamp) return;
+  const measureRiseGoal = () => clamp(window.scrollY, 0, work.offsetTop);
 
-    const gradient = stamp.createRadialGradient(12, 12, 0, 12, 12, 12);
-    gradient.addColorStop(0, `rgb(${color})`);
-    gradient.addColorStop(0.38, `rgb(${color} / 68%)`);
-    gradient.addColorStop(1, `rgb(${color} / 0)`);
-    stamp.fillStyle = gradient;
-    stamp.fillRect(0, 0, 24, 24);
+  const isTraveling = () =>
+    passage ? !passage.isSettled(measureScroll()) : risen !== undefined && risen !== measureRiseGoal();
 
-    let seed = 6947;
-    const random = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
+  const readMotion = () => {
+    const travel = passage?.readView().travel ?? 0;
+    if (!risen) return { travel, lift: 0, part: 0 };
 
-    const dotCount = Math.round(width * height / 800);
-    for (let index = 0; index < dotCount; index++) {
-      const x = random() * width;
-      const y = random() * height;
-      const radius = random() < 0.08 ? 1.85 + random() * 0.8 : 1 + random() * 0.58;
-      const verticalRadius = radius * 1.12;
-      context.globalAlpha = 0.21 + random() * 0.21;
-      context.drawImage(brush, x - radius, y - verticalRadius, radius * 2, verticalRadius * 2);
+    const overflow = Math.max(0, hero.clientHeight - window.innerHeight);
+    return { travel, lift: Math.max(0, risen - overflow), part: risen / work.offsetTop };
+  };
+
+  const shouldRun = () =>
+    (!!passage || risen !== undefined) && !document.hidden
+    && (isTraveling() || (!isCovered() && (stars ? !isPaused || speed > 0 : canStart)));
+
+  const scheduleFrame = () => {
+    if (!frame && shouldRun()) frame = requestAnimationFrame(advance);
+  };
+
+  const showView = (view: PassageView) => {
+    layers.forEach((layer, index) => {
+      layer.style.scale = view.travel ? String(Math.exp(view.travel * LAYER_SPEEDS[index])) : '';
+    });
+    identity.style.scale = view.travel ? String(view.nameSize) : '';
+    identity.style.opacity = String(view.nameOpacity);
+    hero.style.setProperty('--veil', String(view.veil));
+    hero.toggleAttribute('data-moving', view.travel > 0);
+    hero.toggleAttribute('data-covered', view.isCovered);
+    work.style.setProperty('--floor', String(view.floor));
+    work.toggleAttribute('data-away', view.arrived < 0.9);
+    placeFirstProject(view.arrived);
+
+    page.toggleAttribute('data-passage', view.shown !== undefined);
+    page.style.setProperty('--shown', String(view.shown ?? 1));
+    placeTarget?.(view.landed);
+    if (view.shown === undefined) {
+      placeTarget = undefined;
+      page.querySelector('[data-target]')?.removeAttribute('data-target');
     }
   };
 
-  const alignSkyToWave = () => {
-    const viewBox = waveSvg?.viewBox?.baseVal;
-    const heroBox = hero.getBoundingClientRect();
-    const waveBox = wave.getBoundingClientRect();
-    if (!viewBox?.width || !viewBox.height || !heroBox.height) return;
-
-    // The sky mask uses coordinates normalized to the hero box.
-    const scaleX = 1 / viewBox.width;
-    const scaleY = waveBox.height / heroBox.height / viewBox.height;
-    const left = -viewBox.x * scaleX;
-    const top = (waveBox.top - heroBox.top) / heroBox.height - viewBox.y * scaleY;
-    skyWavePosition.setAttribute('transform', `matrix(${scaleX} 0 0 ${scaleY} ${left} ${top})`);
+  const showPassage = (current: Passage) => {
+    showView(current.readView());
+    placeControls(current.choosePlace());
   };
 
-  new ResizeObserver(([entry]) => paintSkyGrain(entry.contentRect)).observe(skyGrain);
-  const waveObserver = new ResizeObserver(alignSkyToWave);
-  waveObserver.observe(wave);
-  waveObserver.observe(hero);
-  alignSkyToWave();
+  const showRise = () => {
+    const { lift, part } = readMotion();
+    const { nameOpacity, opened } = measureRise(part);
+    layers.forEach((layer, index) => {
+      layer.style.scale = part ? String(1 + opened * RISE_SPREADS[index]) : '';
+    });
+    identity.style.translate = lift ? `0 ${-lift}px` : '';
+    identity.style.opacity = String(nameOpacity);
+    hero.toggleAttribute('data-moving', part > 0);
+  };
 
-  waveToggle.addEventListener('click', () => {
-    const paused = wave.toggleAttribute('data-paused');
-    const label = paused ? 'Play wave' : 'Pause wave';
-    waveToggle.setAttribute('aria-label', label);
-    waveToggle.title = label;
+  const followScroll = (step: number) => {
+    const goal = measureRiseGoal();
+    const gap = goal - (risen ?? goal);
+    risen = Math.abs(gap) < 0.5 ? goal : goal - gap * Math.exp((-step * 1000) / RISE_CATCH_UP_TIME);
+    showRise();
+  };
+
+  const endTrip = (current: Passage) => {
+    current.cancelTrip();
+    showPassage(current);
+  };
+
+  const advance = (now: number) => {
+    frame = 0;
+    if (!shouldRun()) return;
+
+    const canTravel = isTraveling();
+    if (!stars && !canTravel && scene) {
+      stars = createStars(canvas, scene);
+      showStars();
+      resumeStars();
+      return;
+    }
+    if (canTravel || now - lastFrame >= FRAME_LENGTH) {
+      const step = Math.min(0.1, (now - lastFrame) / 1000);
+      const change = step * SPEED_CHANGE;
+      lastFrame = now;
+      speed = isPaused || !stars ? Math.max(0, speed - change) : Math.min(1, speed + change);
+      time += step * speed;
+
+      if (passage && canTravel) {
+        passage.stepPassage(now, step, measureScroll());
+        showPassage(passage);
+      } else if (canTravel) followScroll(step);
+      if (!isCovered()) stars?.drawStars(time, readMotion());
+    }
+    scheduleFrame();
+  };
+
+  const resumeStars = () => {
+    if (!frame) lastFrame = performance.now();
+    scheduleFrame();
+  };
+
+  const placeOrigins = () => {
+    if (!scene) return;
+
+    const { clientWidth: width, clientHeight: height } = hero;
+    const [x, y] = measureStage(scene, width, height).focus;
+    for (const layer of layers) layer.style.transformOrigin = passage ? `${x}px ${y}px` : RISE_ORIGIN;
+    identity.style.transformOrigin = `${NAME_FOCUS[0] * width - identity.offsetLeft}px ${
+      NAME_FOCUS[1] * height - identity.offsetTop}px`;
+  };
+
+  const showStars = () => {
+    if (!stars) return;
+
+    stars.resizeStars(hero.clientWidth, hero.clientHeight);
+    stars.drawStars(time, readMotion());
+    canvas.setAttribute('data-ready', '');
+  };
+
+  const fitStars = () => {
+    if (reducedMotion.matches) return;
+
+    const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ?? 'desktop') as SceneName;
+    if (scene !== nextScene) stars = undefined;
+    scene = nextScene;
+    placeOrigins();
+    showStars();
+    resumeStars();
+  };
+
+  const fitDive = () => {
+    measureDive();
+    if (passage && isCovered() && window.scrollY < diveLength) {
+      window.scrollTo({ top: diveLength, behavior: 'instant' });
+    }
+    resumeStars();
+  };
+
+  const checkCover = () => {
+    if (!passage) {
+      hero.toggleAttribute('data-covered', work.getBoundingClientRect().top < -0.3 * hero.clientHeight);
+    }
+    resumeStars();
+  };
+
+  const chooseMotion = () => {
+    root.toggleAttribute('data-dive', dive.matches);
+    measureDive();
+    passage = dive.matches ? createPassage(measureScroll()) : undefined;
+    risen = passage || reducedMotion.matches ? undefined : measureRiseGoal();
+    showView(AT_REST);
+    identity.style.translate = '';
+    if (passage) showPassage(passage);
+    else if (risen !== undefined) showRise();
+    placeOrigins();
+    checkCover();
+  };
+
+  toggle.addEventListener('click', () => {
+    isPaused = !isPaused;
+    toggle.toggleAttribute('data-paused', isPaused);
+    const label = isPaused ? 'Play the stars' : 'Pause the stars';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    resumeStars();
   });
-  waveToggle.hidden = false;
-  wave.setAttribute('data-enhanced', '');
+
+  work.addEventListener('focusin', ({ target }) => {
+    if (target !== work && work.hasAttribute('data-away') && firstProject.contains(target as Node)) {
+      work.scrollIntoView();
+    }
+  });
+
+  new ResizeObserver(fitStars).observe(hero);
+  new ResizeObserver(fitDive).observe(arrival);
+  sky.addEventListener('load', fitStars);
+  reducedMotion.addEventListener('change', () => {
+    chooseMotion();
+    fitStars();
+  });
+  dive.addEventListener('change', chooseMotion);
+  document.addEventListener('visibilitychange', resumeStars);
+  window.addEventListener('scroll', checkCover, { passive: true });
+  toggle.hidden = false;
+  chooseMotion();
+
+  const startStars = () => {
+    canStart = true;
+    resumeStars();
+  };
+
+  const startPassage = (hash: string, scroll = 0) => {
+    if (!passage) return false;
+
+    const { arrived } = passage.readView();
+    const now = performance.now();
+
+    if (!hash) {
+      const to = scroll / diveLength;
+      endTrip(passage);
+      resumeStars();
+      if (arrived < 0.5 || to >= 0.5) return false;
+      passage.startTrip(now, 'home', to, () => window.scrollTo({ top: scroll, behavior: 'instant' }));
+    } else {
+      const section = document.querySelector<HTMLElement>(hash);
+      if (!section || arrived >= 0.5) return false;
+      passage.startTrip(now, section === work ? 'first' : 'later', 1, () => {
+        section.scrollIntoView({ behavior: 'instant' });
+        if (section === work) return;
+        section.setAttribute('data-target', '');
+        placeTarget = createArrival(section);
+      });
+    }
+    resumeStars();
+    return true;
+  };
+
+  return { startPassage, startStars };
 }
