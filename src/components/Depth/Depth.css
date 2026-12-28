@@ -351,28 +351,6 @@
   }
 }
 
-.about {
-  grid-area: about;
-  display: grid;
-  min-height: var(--section-min-height);
-  grid-template-rows: 1fr auto;
-  row-gap: var(--space-48);
-  padding-block: var(--space-48) var(--footer-fade-overhang);
-}
-.about .content {
-  width: min(86%, 62ch);
-  margin: 0 auto auto;
-  font: var(--type-body);
-}
-#about-title {
-  color: var(--text-primary);
-  font: var(--type-title);
-}
-.copyright {
-  text-align: center;
-  font: var(--type-summary);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .waves .glow {
     transition: opacity var(--motion-glow) ease-out;
