@@ -1,4 +1,3 @@
-const NAME_FONTS = ['700 1em "Barlow Condensed"', '1em Inter'];
 const SKIP_EVENTS = ['scroll', 'click'];
 
 const findParts = <Part extends HTMLElement>(selector: string) => [...document.querySelectorAll<Part>(selector)];
@@ -14,12 +13,21 @@ function endDelay(animation: Animation) {
   if (Number(animation.currentTime) < delay) animation.currentTime = delay;
 }
 
+async function playStage({ parts, arrival }: { parts: HTMLElement[]; arrival: Promise<unknown> }) {
+  await Promise.race([arrival, waitForEnd(parts)]);
+  readAnimations(parts).forEach(endDelay);
+  await waitForEnd(parts);
+}
+
 export async function playEntrance(heroScript: Promise<void>) {
-  const words = findParts('.hero-identity, .site-nav, .site-footer, .stars-toggle');
+  const nameFont = document.fonts.load('700 1em "Barlow Condensed"');
+  const name = findParts('.hero-name');
+  const words = findParts('.tagline, .site-nav, .site-footer, .stars-toggle');
   const waves = findParts<HTMLImageElement>('.hero .layer');
   const sky = findParts<HTMLImageElement>('.sky');
   const stages = [
-    { parts: words, files: [heroScript, ...NAME_FONTS.map((font) => document.fonts.load(font))] },
+    { parts: name, files: [nameFont] },
+    { parts: words, files: [heroScript, nameFont, document.fonts.load('1em Inter')] },
     { parts: waves, files: waves.map((image) => image.decode()) },
     { parts: sky, files: sky.map((image) => image.decode()) },
   ].map(({ parts, files }) => ({ parts, arrival: Promise.allSettled(files) }));
@@ -31,10 +39,8 @@ export async function playEntrance(heroScript: Promise<void>) {
   if (window.location.hash || window.scrollY) skipEntrance();
   for (const type of SKIP_EVENTS) window.addEventListener(type, skipEntrance, { passive: true });
 
-  for (const { parts, arrival } of stages) {
-    await Promise.race([arrival, waitForEnd(parts)]);
-    readAnimations(parts).forEach(endDelay);
-    await waitForEnd(parts);
-  }
+  const [nameStage, ...laterStages] = stages;
+  playStage(nameStage);
+  for (const stage of laterStages) await playStage(stage);
   for (const type of SKIP_EVENTS) window.removeEventListener(type, skipEntrance);
 }

@@ -168,7 +168,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  :is(.hero-identity, .site-nav, .site-footer, .stars-toggle) {
+  :is(.hero-name, .tagline, .site-nav, .site-footer, .stars-toggle) {
     animation: fade-in 300ms ease-out 2s backwards;
   }
 
