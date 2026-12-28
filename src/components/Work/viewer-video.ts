@@ -7,7 +7,9 @@ export function initViewerVideo() {
   const video = player?.querySelector<PhoneVideo>('video');
   const button = player?.querySelector<HTMLButtonElement>('.viewer-play');
   const seek = player?.querySelector<HTMLInputElement>('.viewer-seek');
-  const fullScreen = player?.querySelector<HTMLButtonElement>('.viewer-full-screen');
+  const fullScreen = player?.querySelector<HTMLButtonElement>(
+    '.viewer-full-screen'
+  );
   const status = player?.querySelector<HTMLElement>('.viewer-status');
 
   if (!player || !video || !button || !seek || !fullScreen || !status) return;
@@ -17,8 +19,14 @@ export function initViewerVideo() {
   const showTime = () => {
     const length = Number(seek.max);
     seek.value = String(video.currentTime);
-    seek.style.setProperty('--played', String(Math.min(1, video.currentTime / length)));
-    seek.setAttribute('aria-valuetext', `${Math.round(video.currentTime)} of ${Math.round(length)} seconds`);
+    seek.style.setProperty(
+      '--played',
+      String(Math.min(1, video.currentTime / length))
+    );
+    seek.setAttribute(
+      'aria-valuetext',
+      `${Math.round(video.currentTime)} of ${Math.round(length)} seconds`
+    );
   };
 
   const followVideo = () => {
@@ -55,11 +63,13 @@ export function initViewerVideo() {
 
   // On iPhone, webkitEnterFullscreen throws until the video's metadata has loaded.
   const showFullScreen = () => {
-    const canEnterOnPhone = !!video.webkitEnterFullscreen && video.readyState > 0;
+    const canEnterOnPhone =
+      !!video.webkitEnterFullscreen && video.readyState > 0;
     fullScreen.hidden = !document.fullscreenEnabled && !canEnterOnPhone;
   };
 
-  for (const type of ['play', 'pause', 'ended', 'seeked']) video.addEventListener(type, showState);
+  for (const type of ['play', 'pause', 'ended', 'seeked'])
+    video.addEventListener(type, showState);
   video.addEventListener('loadedmetadata', () => {
     if (Number.isFinite(video.duration)) seek.max = String(video.duration);
     showTime();
@@ -79,7 +89,8 @@ export function initViewerVideo() {
   });
   fullScreen.addEventListener('click', toggleFullScreen);
   document.addEventListener('fullscreenchange', () => {
-    if (document.fullscreenElement === player) showButtonState(fullScreen, 'Exit full screen', 'close');
+    if (document.fullscreenElement === player)
+      showButtonState(fullScreen, 'Exit full screen', 'close');
     else showButtonState(fullScreen, 'Full screen', 'full-screen');
   });
 

@@ -26,11 +26,19 @@ test('the control stops and restarts the stars and updates its accessible name',
     </main>
   `;
   vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'performance'] });
-  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {} }));
-  vi.stubGlobal('ResizeObserver', class {
-    constructor(private notify: () => void) {}
-    observe() { this.notify(); }
-  });
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener() {},
+  }));
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(private notify: () => void) {}
+      observe() {
+        this.notify();
+      }
+    }
+  );
 
   const countDraws = (time: number) => {
     drawStars.mockClear();

@@ -14,7 +14,9 @@ afterEach(() => {
 });
 
 test('the site controls replace the browser controls, then play, pause, seek, and replay', () => {
-  const video = document.querySelector<HTMLVideoElement>('.viewer-player video')!;
+  const video = document.querySelector<HTMLVideoElement>(
+    '.viewer-player video'
+  )!;
   const button = document.querySelector<HTMLButtonElement>('.viewer-play')!;
   const seek = document.querySelector<HTMLInputElement>('.viewer-seek')!;
   let isPaused = true;

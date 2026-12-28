@@ -40,10 +40,18 @@
   padding: 0 var(--space-24);
   border: 0;
   border-radius: var(--corner-control);
-  background:
-    linear-gradient(
-      color-mix(in srgb, var(--control-edge) calc(var(--tint) * 1%), transparent),
-      color-mix(in srgb, var(--control-edge) calc(var(--base) * 1%), transparent) 60%
+  background: linear-gradient(
+      color-mix(
+        in srgb,
+        var(--control-edge) calc(var(--tint) * 1%),
+        transparent
+      ),
+      color-mix(
+          in srgb,
+          var(--control-edge) calc(var(--base) * 1%),
+          transparent
+        )
+        60%
     )
     var(--surface);
   box-shadow: var(--shadow-rest);
@@ -58,8 +66,18 @@
   inset: 0;
   border-radius: inherit;
   box-shadow:
-    inset 0 1.5px 1.5px -0.5px color-mix(in srgb, var(--control-light) calc(var(--light) * 100%), transparent),
-    inset 0 0 2px 0.5px color-mix(in srgb, var(--control-edge) calc(var(--rim) * 100%), transparent);
+    inset 0 1.5px 1.5px -0.5px
+      color-mix(
+        in srgb,
+        var(--control-light) calc(var(--light) * 100%),
+        transparent
+      ),
+    inset 0 0 2px 0.5px
+      color-mix(
+        in srgb,
+        var(--control-edge) calc(var(--rim) * 100%),
+        transparent
+      );
   content: '';
   pointer-events: none;
 }
@@ -119,7 +137,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .control {
     transition: var(--motion-hover) ease;
-    transition-property: background-color, box-shadow, --tint, --base, --light, --rim, translate;
+    transition-property:
+      background-color, box-shadow, --tint, --base, --light, --rim, translate;
   }
 
   .control:active {

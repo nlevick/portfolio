@@ -5,9 +5,7 @@ import { initPanning } from './panning';
 const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 beforeEach(() => {
-  document.body.replaceChildren(
-    page.getElementById('work')!.cloneNode(true),
-  );
+  document.body.replaceChildren(page.getElementById('work')!.cloneNode(true));
   vi.useFakeTimers();
 });
 
@@ -19,15 +17,22 @@ afterEach(() => {
 
 function setupComparison() {
   const comparison = document.querySelector<HTMLElement>('.comparison')!;
-  const button = comparison.querySelector<HTMLButtonElement>('.comparison-play')!;
+  const button =
+    comparison.querySelector<HTMLButtonElement>('.comparison-play')!;
   const progress = comparison.querySelector('progress')!;
   const status = comparison.querySelector('[role="status"]')!;
   const videos = [...comparison.querySelectorAll('video')];
   const playback = videos.map((video) => {
-    vi.spyOn(video, 'ended', 'get').mockImplementation(() => video.currentTime >= progress.max);
-    vi.spyOn(video, 'load').mockImplementation(() => { video.currentTime = 0; });
+    vi.spyOn(video, 'ended', 'get').mockImplementation(
+      () => video.currentTime >= progress.max
+    );
+    vi.spyOn(video, 'load').mockImplementation(() => {
+      video.currentTime = 0;
+    });
     return {
-      readiness: vi.spyOn(video, 'readyState', 'get').mockReturnValue(HTMLMediaElement.HAVE_FUTURE_DATA),
+      readiness: vi
+        .spyOn(video, 'readyState', 'get')
+        .mockReturnValue(HTMLMediaElement.HAVE_FUTURE_DATA),
       play: vi.spyOn(video, 'play').mockResolvedValue(undefined),
       pause: vi.spyOn(video, 'pause').mockImplementation(() => {}),
     };
@@ -67,7 +72,9 @@ test('one control plays, pauses, resumes, and replays both clips', async () => {
   expect(label(button)).toBe('Pause both videos');
   for (const { play } of playback) expect(play).toHaveBeenCalledTimes(2);
 
-  videos.forEach((video) => { video.currentTime = progress.max; });
+  videos.forEach((video) => {
+    video.currentTime = progress.max;
+  });
   await nextFrame();
   expect(label(button)).toBe('Replay both videos');
   expect(progress.value).toBe(progress.max);
@@ -81,64 +88,81 @@ test('one control plays, pauses, resumes, and replays both clips', async () => {
   for (const { play } of playback) expect(play).toHaveBeenCalledTimes(3);
 });
 
-test.each([0, 1])('clip %i can fail to start or load and the pair can retry', async (index) => {
-  const { comparison, button, progress, status, videos, playback } = setupComparison();
-  playback[index].play.mockRejectedValueOnce(new Error('Clip unavailable'));
+test.each([0, 1])(
+  'clip %i can fail to start or load and the pair can retry',
+  async (index) => {
+    const { comparison, button, progress, status, videos, playback } =
+      setupComparison();
+    playback[index].play.mockRejectedValueOnce(new Error('Clip unavailable'));
 
-  button.click();
-  await nextFrame();
-  expect(label(button)).toBe('Play both videos');
-  expect(status.textContent).toContain('could not play');
-  for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
+    button.click();
+    await nextFrame();
+    expect(label(button)).toBe('Play both videos');
+    expect(status.textContent).toContain('could not play');
+    for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
 
-  button.click();
-  await nextFrame();
-  expect(label(button)).toBe('Pause both videos');
-  expect(status.textContent).toBe('');
+    button.click();
+    await nextFrame();
+    expect(label(button)).toBe('Pause both videos');
+    expect(status.textContent).toBe('');
 
-  videos.forEach((video) => { video.currentTime = 1; });
-  await nextFrame();
-  expect(comparison.hasAttribute('data-drag-held')).toBe(true);
-  videos[index].dispatchEvent(new Event('error'));
-  expect(label(button)).toBe('Play both videos');
-  expect(status.textContent).toContain('could not play');
-  expect(progress.value).toBe(0);
-  expect(comparison.hasAttribute('data-drag-held')).toBe(false);
-  expect(videos.every((video) => !video.hasAttribute('src'))).toBe(true);
-  for (const { pause } of playback) expect(pause).toHaveBeenCalledTimes(2);
-});
+    videos.forEach((video) => {
+      video.currentTime = 1;
+    });
+    await nextFrame();
+    expect(comparison.hasAttribute('data-drag-held')).toBe(true);
+    videos[index].dispatchEvent(new Event('error'));
+    expect(label(button)).toBe('Play both videos');
+    expect(status.textContent).toContain('could not play');
+    expect(progress.value).toBe(0);
+    expect(comparison.hasAttribute('data-drag-held')).toBe(false);
+    expect(videos.every((video) => !video.hasAttribute('src'))).toBe(true);
+    for (const { pause } of playback) expect(pause).toHaveBeenCalledTimes(2);
+  }
+);
 
-test.each(['fulfills', 'rejects'] as const)('a canceled start that %s cannot interrupt later playback', async (result) => {
-  const { button, progress, status, videos, playback } = setupComparison();
-  let settleStart!: () => void;
-  playback[1].play.mockReturnValueOnce(new Promise<void>((resolve, reject) => {
-    settleStart = result === 'fulfills'
-      ? resolve
-      : () => reject(new DOMException('Playback was canceled', 'AbortError'));
-  }));
+test.each(['fulfills', 'rejects'] as const)(
+  'a canceled start that %s cannot interrupt later playback',
+  async (result) => {
+    const { button, progress, status, videos, playback } = setupComparison();
+    let settleStart!: () => void;
+    playback[1].play.mockReturnValueOnce(
+      new Promise<void>((resolve, reject) => {
+        settleStart =
+          result === 'fulfills'
+            ? resolve
+            : () =>
+                reject(new DOMException('Playback was canceled', 'AbortError'));
+      })
+    );
 
-  button.click();
-  button.click();
-  expect(label(button)).toBe('Resume both videos');
-  for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
-  videos.forEach((video) => { video.currentTime = 0.8; });
-  await nextFrame();
-  expect(progress.value).toBe(0);
+    button.click();
+    button.click();
+    expect(label(button)).toBe('Resume both videos');
+    for (const { pause } of playback) expect(pause).toHaveBeenCalledOnce();
+    videos.forEach((video) => {
+      video.currentTime = 0.8;
+    });
+    await nextFrame();
+    expect(progress.value).toBe(0);
 
-  button.click();
-  await nextFrame();
-  settleStart();
-  await nextFrame();
-  expect(label(button)).toBe('Pause both videos');
-  expect(status.textContent).toBe('');
-  expect(progress.value).toBe(0.8);
+    button.click();
+    await nextFrame();
+    settleStart();
+    await nextFrame();
+    expect(label(button)).toBe('Pause both videos');
+    expect(status.textContent).toBe('');
+    expect(progress.value).toBe(0.8);
 
-  button.click();
-  expect(label(button)).toBe('Resume both videos');
-  videos.forEach((video) => { video.currentTime = 1.2; });
-  await nextFrame();
-  expect(progress.value).toBe(0.8);
-});
+    button.click();
+    expect(label(button)).toBe('Resume both videos');
+    videos.forEach((video) => {
+      video.currentTime = 1.2;
+    });
+    await nextFrame();
+    expect(progress.value).toBe(0.8);
+  }
+);
 
 test('progress and the Space cues follow the shared playback clock', async () => {
   const { comparison, button, progress, videos } = setupComparison();

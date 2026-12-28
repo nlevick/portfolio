@@ -64,7 +64,8 @@
 
 .site-nav {
   position: absolute;
-  inset: calc(var(--hero-height) - var(--nav-bottom) - var(--control-size)) auto auto var(--opening-gutter);
+  inset: calc(var(--hero-height) - var(--nav-bottom) - var(--control-size)) auto
+    auto var(--opening-gutter);
   display: flex;
   gap: var(--space-8);
   pointer-events: auto;
@@ -106,7 +107,11 @@
   pointer-events: auto;
 }
 
-[data-controls-hidden] :is(.site-nav:not(:has(:focus-visible)), .site-footer:not(:has(:focus-visible))) {
+[data-controls-hidden]
+  :is(
+    .site-nav:not(:has(:focus-visible)),
+    .site-footer:not(:has(:focus-visible))
+  ) {
   opacity: 0;
   pointer-events: none;
 }
@@ -117,7 +122,12 @@
   left: 0;
   width: var(--space-64);
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent) 35% 65%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 35% 65%,
+    transparent
+  );
   content: '';
   pointer-events: none;
   translate: calc(var(--current-link-center) - 50%);
@@ -162,7 +172,9 @@
   .compact-name,
   .site-nav,
   .site-footer {
-    transition: opacity var(--controls-fade) ease 160ms, visibility var(--controls-fade) ease 160ms;
+    transition:
+      opacity var(--controls-fade) ease 160ms,
+      visibility var(--controls-fade) ease 160ms;
   }
 
   .compact-name {
@@ -180,7 +192,9 @@
   }
 
   .compact-name svg {
-    transition: --mark-warmth 300ms ease-out, --mark-drift 0s 300ms;
+    transition:
+      --mark-warmth 300ms ease-out,
+      --mark-drift 0s 300ms;
   }
 }
 
@@ -188,6 +202,8 @@
   .compact-name:is(:hover, :focus-visible) svg {
     --mark-drift: 1000;
 
-    transition: --mark-warmth 120ms ease-out, --mark-drift 700s linear 120ms;
+    transition:
+      --mark-warmth 120ms ease-out,
+      --mark-drift 700s linear 120ms;
   }
 }

@@ -6,7 +6,8 @@ const CONTROLS_FADE = 160;
 export function initHeader() {
   const root = document.documentElement;
   const masthead = document.querySelector<HTMLElement>('.masthead');
-  const compactName = masthead?.querySelector<HTMLAnchorElement>('.compact-name');
+  const compactName =
+    masthead?.querySelector<HTMLAnchorElement>('.compact-name');
   const nav = masthead?.querySelector<HTMLElement>('.site-nav');
   const navLinks = nav?.querySelectorAll<HTMLAnchorElement>('a');
   const hero = document.getElementById('top');
@@ -14,7 +15,17 @@ export function initHeader() {
   const process = document.getElementById('process');
   const about = document.getElementById('about');
 
-  if (!masthead || !compactName || !nav || !navLinks?.length || !hero || !work || !process || !about) return;
+  if (
+    !masthead ||
+    !compactName ||
+    !nav ||
+    !navLinks?.length ||
+    !hero ||
+    !work ||
+    !process ||
+    !about
+  )
+    return;
 
   const sections = [about, process];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,7 +38,11 @@ export function initHeader() {
 
   const placeCurrentMarker = () => {
     const link = nav.querySelector<HTMLAnchorElement>('[aria-current]');
-    if (link) nav.style.setProperty('--current-link-center', `${link.offsetLeft + link.offsetWidth / 2}px`);
+    if (link)
+      nav.style.setProperty(
+        '--current-link-center',
+        `${link.offsetLeft + link.offsetWidth / 2}px`
+      );
   };
 
   const setActiveSection = (section: string) => {
@@ -43,7 +58,8 @@ export function initHeader() {
 
   const hideControls = () => {
     if (root.hasAttribute('data-controls-hidden')) return;
-    if (document.activeElement === compactName) navLinks[0].focus({ preventScroll: true });
+    if (document.activeElement === compactName)
+      navLinks[0].focus({ preventScroll: true });
     compactName.setAttribute('inert', '');
     root.setAttribute('data-controls-hidden', '');
     hiddenAt = performance.now();
@@ -60,7 +76,8 @@ export function initHeader() {
     requestedPlace = place;
     clearTimeout(timer);
 
-    const isMoving = root.dataset.place !== undefined && root.dataset.place !== place;
+    const isMoving =
+      root.dataset.place !== undefined && root.dataset.place !== place;
     if (isMoving) hideControls();
     if (!place) return;
 
@@ -78,13 +95,19 @@ export function initHeader() {
 
     if (!root.hasAttribute('data-dive')) {
       if (scroll <= heroHeight * 0.02) moveControls('opening');
-      else moveControls(work.getBoundingClientRect().top <= heroHeight * 0.2 ? 'page' : undefined);
+      else
+        moveControls(
+          work.getBoundingClientRect().top <= heroHeight * 0.2
+            ? 'page'
+            : undefined
+        );
     }
 
     const current = atPageEnd
       ? about
-      : sections.find((section) => section.getBoundingClientRect().top <= sectionOffset)
-        ?? (requestedPlace === 'page' ? work : undefined);
+      : (sections.find(
+          (section) => section.getBoundingClientRect().top <= sectionOffset
+        ) ?? (requestedPlace === 'page' ? work : undefined));
     const section = current ? `#${current.id}` : '';
 
     setActiveSection(requestedSection ?? section);

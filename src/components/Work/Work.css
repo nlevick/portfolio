@@ -57,7 +57,8 @@ summary {
   min-height: var(--control-size);
   margin-inline: calc(-1 * var(--space-8));
   padding-inline: var(--space-8);
-  text-decoration: underline 1px color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration: underline 1px
+    color-mix(in srgb, currentColor 50%, transparent);
   text-underline-offset: 5px;
 }
 .actions svg {
@@ -107,7 +108,8 @@ summary:active {
 .opening img,
 .proof > img {
   border-radius: var(--corner-card);
-  box-shadow: 0 20px 48px -20px color-mix(in srgb, var(--shadow) 67%, transparent);
+  box-shadow: 0 20px 48px -20px
+    color-mix(in srgb, var(--shadow) 67%, transparent);
 }
 .opening video {
   aspect-ratio: 16/9;
@@ -127,7 +129,8 @@ summary:active {
   --thumb: 1rem;
   --track: linear-gradient(
     90deg,
-    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--played, 0)),
+    var(--accent)
+      calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--played, 0)),
     color-mix(in srgb, var(--control-edge) 34%, transparent) 0
   );
 
@@ -250,7 +253,9 @@ summary:active {
   border-radius: 0.1rem 0.32rem 0.12rem 0.1rem;
 }
 
-.comparison[data-drag-held] .comparison-track:first-child .comparison-mouse::before {
+.comparison[data-drag-held]
+  .comparison-track:first-child
+  .comparison-mouse::before {
   background: var(--accent);
   opacity: 1;
   transform: translateY(2px);
@@ -279,7 +284,9 @@ summary:active {
   background: var(--bg-deep);
 }
 
-.comparison[data-drag-free-active] .comparison-track:last-child .comparison-video {
+.comparison[data-drag-free-active]
+  .comparison-track:last-child
+  .comparison-video {
   outline: 1px solid var(--control-edge);
   outline-offset: 1px;
 }

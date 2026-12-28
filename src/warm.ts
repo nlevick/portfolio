@@ -10,7 +10,9 @@ function warmWaves(section: HTMLElement) {
 
 // LibreWolf loads a lazy picture only once it is on screen, so a quick scroll shows bare background.
 function loadDrawnWaves() {
-  for (const wave of document.querySelectorAll<HTMLImageElement>('.waves img')) {
+  for (const wave of document.querySelectorAll<HTMLImageElement>(
+    '.waves img'
+  )) {
     if (wave.getClientRects().length) wave.loading = 'eager';
   }
 }
@@ -18,7 +20,9 @@ function loadDrawnWaves() {
 export function initWarm() {
   window.addEventListener('load', loadDrawnWaves);
 
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-nav a')) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    '.site-nav a'
+  )) {
     const section = document.querySelector<HTMLElement>(link.hash);
     if (!section) continue;
 

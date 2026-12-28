@@ -1,7 +1,10 @@
 .site-footer {
   position: fixed;
   z-index: 5;
-  inset: calc(var(--hero-height) - var(--name-bottom) - 0.432 * var(--name-size)) var(--opening-gutter) auto auto;
+  inset: calc(
+      var(--hero-height) - var(--name-bottom) - 0.432 * var(--name-size)
+    )
+    var(--opening-gutter) auto auto;
   translate: 0 -50%;
   pointer-events: none;
 }
@@ -40,7 +43,10 @@
 
 @media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
   .site-footer {
-    inset: calc(var(--hero-height) - var(--opening-bottom) - var(--control-size)) 0 auto;
+    inset: calc(
+        var(--hero-height) - var(--opening-bottom) - var(--control-size)
+      )
+      0 auto;
     translate: none;
   }
 

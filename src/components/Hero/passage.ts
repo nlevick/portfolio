@@ -23,7 +23,8 @@ type Trip = {
   land: () => void;
 };
 
-export const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+export const clamp = (value: number, low = 0, high = 1) =>
+  Math.min(high, Math.max(low, value));
 
 export const ease = (from: number, to: number, value: number) => {
   const part = clamp((value - from) / (to - from));
@@ -47,8 +48,20 @@ export function createPassage(startScroll: number) {
     shown = undefined;
   };
 
-  const startTrip = (now: number, target: 'home' | 'first' | 'later', to: number, land: () => void) => {
-    trip = { isHome: target === 'home', isFirst: target === 'first', from: part, to, began: now, land };
+  const startTrip = (
+    now: number,
+    target: 'home' | 'first' | 'later',
+    to: number,
+    land: () => void
+  ) => {
+    trip = {
+      isHome: target === 'home',
+      isFirst: target === 'first',
+      from: part,
+      to,
+      began: now,
+      land,
+    };
   };
 
   const stepHome = (trip: Trip, now: number) => {
@@ -91,7 +104,10 @@ export function createPassage(startScroll: number) {
   const followScroll = (step: number, scroll: number) => {
     const goal = clamp(scroll);
     const gap = goal - part;
-    part = Math.abs(gap) > SETTLED ? goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME) : goal;
+    part =
+      Math.abs(gap) > SETTLED
+        ? goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME)
+        : goal;
   };
 
   const stepPassage = (now: number, step: number, scroll: number) => {
@@ -104,7 +120,9 @@ export function createPassage(startScroll: number) {
 
   const choosePlace = (): Place | undefined => {
     if (part < 0.02 && (!trip || trip.isHome)) return 'opening';
-    return !trip?.isHome && part > (1 + DARK) / 2 && landed > 0.5 ? 'page' : undefined;
+    return !trip?.isHome && part > (1 + DARK) / 2 && landed > 0.5
+      ? 'page'
+      : undefined;
   };
 
   const readView = () => {
@@ -123,7 +141,14 @@ export function createPassage(startScroll: number) {
     };
   };
 
-  return { cancelTrip, startTrip, stepPassage, isSettled, choosePlace, readView };
+  return {
+    cancelTrip,
+    startTrip,
+    stepPassage,
+    isSettled,
+    choosePlace,
+    readView,
+  };
 }
 
 export type Passage = ReturnType<typeof createPassage>;

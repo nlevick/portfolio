@@ -5,7 +5,9 @@ import { initDashboardDialog } from './dashboard-dialog';
 const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 beforeEach(() => {
-  document.body.replaceChildren(page.getElementById('stock-dashboard')!.cloneNode(true));
+  document.body.replaceChildren(
+    page.getElementById('stock-dashboard')!.cloneNode(true)
+  );
 });
 
 afterEach(() => document.body.replaceChildren());
@@ -29,11 +31,12 @@ test('keyboard activation opens the image and native Escape and Close return foc
     expect(dialog.open).toBe(true);
     expect(document.activeElement).toBe(close);
     if (action === 'Escape') {
-      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
+      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })))
+        dialog.close();
     } else {
       expect(close.getAttribute('aria-label')).toBe('Close');
       expect(close.form?.getAttribute('method')).toBe('dialog');
-      close.form!.onsubmit = event => {
+      close.form!.onsubmit = (event) => {
         event.preventDefault();
         dialog.close();
       };
@@ -45,7 +48,9 @@ test('keyboard activation opens the image and native Escape and Close return foc
 });
 
 test('without showModal the preview and description remain available', () => {
-  Object.defineProperty(document.querySelector('dialog')!, 'showModal', { value: undefined });
+  Object.defineProperty(document.querySelector('dialog')!, 'showModal', {
+    value: undefined,
+  });
   initDashboardDialog();
   expect(document.querySelector('button')!.disabled).toBe(true);
   expect(document.querySelector('img')!.alt).toContain('SPY chart');

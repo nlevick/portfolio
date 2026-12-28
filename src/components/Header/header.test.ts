@@ -21,25 +21,56 @@ test('the header tracks scrolling and immediately selects a requested section', 
     <section id="about"></section>
   `;
 
-  vi.stubGlobal('ResizeObserver', class { observe() {} });
-  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {} }));
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+    }
+  );
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener() {},
+  }));
 
   const home = document.querySelector<HTMLAnchorElement>('.compact-name')!;
   const work = document.getElementById('work')!;
   const process = document.getElementById('process')!;
   const about = document.getElementById('about')!;
-  const workLink = document.querySelector<HTMLAnchorElement>('a[href="#work"]')!;
-  const processLink = document.querySelector<HTMLAnchorElement>('a[href="#process"]')!;
-  const aboutLink = document.querySelector<HTMLAnchorElement>('a[href="#about"]')!;
+  const workLink =
+    document.querySelector<HTMLAnchorElement>('a[href="#work"]')!;
+  const processLink =
+    document.querySelector<HTMLAnchorElement>('a[href="#process"]')!;
+  const aboutLink =
+    document.querySelector<HTMLAnchorElement>('a[href="#about"]')!;
 
-  vi.spyOn(document.getElementById('top')!, 'offsetHeight', 'get').mockReturnValue(800);
-  vi.spyOn(document.querySelector<HTMLElement>('.masthead')!, 'offsetHeight', 'get').mockReturnValue(68);
-  vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2722);
-  const viewportHeight = vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(760);
-  vi.spyOn(work, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 800 - window.scrollY));
-  vi.spyOn(process, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 1450 - window.scrollY));
-  vi.spyOn(about, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 2030 - window.scrollY));
-  const currentLinks = () => [...document.querySelectorAll('.site-nav a[aria-current="location"]')];
+  vi.spyOn(
+    document.getElementById('top')!,
+    'offsetHeight',
+    'get'
+  ).mockReturnValue(800);
+  vi.spyOn(
+    document.querySelector<HTMLElement>('.masthead')!,
+    'offsetHeight',
+    'get'
+  ).mockReturnValue(68);
+  vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(
+    2722
+  );
+  const viewportHeight = vi
+    .spyOn(document.documentElement, 'clientHeight', 'get')
+    .mockReturnValue(760);
+  vi.spyOn(work, 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, 800 - window.scrollY)
+  );
+  vi.spyOn(process, 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, 1450 - window.scrollY)
+  );
+  vi.spyOn(about, 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, 2030 - window.scrollY)
+  );
+  const currentLinks = () => [
+    ...document.querySelectorAll('.site-nav a[aria-current="location"]'),
+  ];
 
   const scrollTo = async (position: number) => {
     vi.stubGlobal('scrollY', position);
