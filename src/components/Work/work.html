@@ -601,15 +601,19 @@
       <div class="intro">
         <h2>Stock Dashboard</h2>
         <p class="words">
-          I built a dashboard with React and D3 to explore how prices change over time. Select a row
-          in the price history to pin that date on the chart, or replay simulated trades to watch
-          new candles form.
+          I started this project to try a stock price API and build a simple chart with React and D3. It
+          grew to include a price table linked to the chart, and a replay that tests how often the chart
+          needs to update.
         </p>
         <div class="actions">
-          <a href="https://nlevick.github.io/stock-dashboard/" target="_blank" rel="noopener"
+          <a
+            href="https://nlevick.github.io/stock-dashboard/"
+            target="_blank"
+            rel="noopener"
             >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
-          ><a
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+          <a
             href="https://github.com/nlevick/stock-dashboard"
             aria-label="Stock Dashboard source code"
             target="_blank"
@@ -619,56 +623,152 @@
           ></a>
         </div>
       </div>
-      <button
-        type="button"
-        class="screen"
-        aria-label="Enlarge Stock Dashboard"
-        aria-haspopup="dialog"
-        disabled=""
-      >
+      <div class="proof">
         <img
           loading="lazy"
-          src="/media/dashboard.png"
-          width="1280"
-          height="800"
-          alt="Stock Dashboard showing the SPY chart, its controls, and price history"
+          src="/media/dashboard-cover.avif"
+          srcset="/media/dashboard-cover-small.avif 864w, /media/dashboard-cover.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="The SPY price chart in Stock Dashboard, light on a computer and dark on a phone"
         />
-      </button>
-      <dialog id="dashboard-dialog" aria-label="Stock Dashboard">
-        <form method="dialog">
-          <button class="control icon-control" aria-label="Close" title="Close" autofocus="">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/icons/close.svg#icon"></use></svg>
-          </button>
-        </form>
-        <div class="pan" tabindex="0" role="region" aria-label="Full dashboard screenshot">
-          <img
-            loading="lazy"
-            src="/media/dashboard.png"
-            width="1280"
-            height="800"
-            alt="Stock Dashboard showing the SPY chart, its controls, and price history"
-          />
-        </div>
-      </dialog>
+      </div>
     </article>
-    <article class="study" id="replay">
-      <h3>Trade replay performance</h3>
+    <article class="study" id="table">
+      <h3>Linking the table to the chart</h3>
       <div class="narrative">
         <p class="words">
-          I replayed 12,000 simulated trades twice at 2,000 trades per second. First I requested a
-          chart update for every trade. Then I grouped trades into at most one update per screen
-          refresh.
-        </p>
-        <p class="words">
-          All six candles matched with 97% fewer React commits. Trades waited
-          longer for a chart update. At the 95th percentile, the delay from trade receipt to React
-          commit rose from 0.7 to 17.0 ms.
+          The chart shows how prices moved, and the table gives the exact numbers, so I linked them.
+          Select a day in the table, and the chart marks it. The day stays selected when you sort the
+          table. This works with a mouse, touch, or keyboard.
         </p>
         <div class="actions">
-          <a href="https://nlevick.github.io/stock-dashboard/?mode=live" target="_blank" rel="noopener"
+          <a
+            href="https://nlevick.github.io/stock-dashboard/"
+            aria-label="Price table demo"
+            target="_blank"
+            rel="noopener"
+            >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+          <a
+            href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
+            aria-label="Price table source code"
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <img
+          loading="lazy"
+          src="/media/dashboard-row-to-candle.avif"
+          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="November 20 selected in the price table, with its candle highlighted on the chart"
+        />
+        <figure class="clip-player">
+          <video
+            controls=""
+            muted=""
+            playsinline=""
+            preload="none"
+            loading="lazy"
+            width="1920"
+            height="1080"
+            poster="/media/dashboard-table-poster.webp"
+            src="/media/dashboard-table.webm"
+            aria-label="December 18 is selected in the table, and the chart marks it. The table is sorted by volume, and the day stays selected."
+          ></video>
+          <div class="clip-controls">
+            <button
+              class="control icon-control clip-play"
+              type="button"
+              aria-label="Play"
+              title="Play"
+            >
+              <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="/icons/play.svg#icon"></use>
+              </svg>
+              <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <use href="/icons/pause.svg#icon"></use>
+              </svg>
+              <svg
+                data-icon="replay"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                hidden=""
+              >
+                <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+              </svg>
+            </button>
+            <input
+              class="clip-seek"
+              type="range"
+              min="0"
+              max="11"
+              step="any"
+              value="0"
+              aria-label="Position in the video"
+              aria-valuetext="0 of 11 seconds"
+            />
+            <button
+              class="control icon-control clip-full-screen"
+              type="button"
+              aria-label="Full screen"
+              title="Full screen"
+            >
+              <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="/icons/full-screen.svg#icon"></use>
+              </svg>
+              <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <use href="/icons/close.svg#icon"></use>
+              </svg>
+            </button>
+          </div>
+          <div class="clip-status" role="status"></div>
+        </figure>
+      </div>
+    </article>
+    <article class="study" id="replay">
+      <h3>Pacing live updates</h3>
+      <div class="narrative">
+        <p class="words">
+          The dashboard only showed daily and weekly prices. I wanted to see how its chart would handle
+          live trades, so I built a simulated feed that sends 2,000 trades a second for 6s.
+        </p>
+        <p class="words">
+          The line behind the candles in the picture has a dot for every trade. It's too busy to read,
+          so each candle sums up one second of trades.
+        </p>
+        <p class="words">
+          The trades also arrive much faster than a screen can refresh, so I changed the chart to update
+          at most once per refresh. In my tests, that cut chart updates from 2,000 a second to about 60.
+          The chart still counted every trade and drew the same candles. Each trade waits about one
+          refresh to appear, which is too short to notice.
+        </p>
+        <p class="words">
+          You can run both versions in the demo. The exact numbers depend on your device.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/?mode=live"
+            target="_blank"
+            rel="noopener"
             >Replay<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
-          ><a
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+          <a
             href="https://github.com/nlevick/stock-dashboard#simulated-live"
             target="_blank"
             rel="noopener"
@@ -678,47 +778,102 @@
         </div>
       </div>
       <div class="proof">
-        <div class="result">
-          <img
+        <img
+          loading="lazy"
+          src="/media/dashboard-trades.avif"
+          srcset="/media/dashboard-trades-small.avif 864w, /media/dashboard-trades.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="Six one-second candles over a line that traces 12,000 simulated trades"
+        />
+        <figure class="clip-player">
+          <video
+            controls=""
+            muted=""
+            playsinline=""
+            preload="none"
             loading="lazy"
-            src="/media/replay-spy.png"
-            width="571"
-            height="395"
-            alt="SPY replay showing six one-second candles after Replay start, closing at $691.45"
-          />
-          <table aria-label="SPY replay results by chart update strategy">
-            <thead>
-              <tr>
-                <th scope="col">SPY</th>
-                <th scope="col">Per trade</th>
-                <th scope="col">Per refresh</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Trades received</th>
-                <td>12,000</td>
-                <td>12,000</td>
-              </tr>
-              <tr>
-                <th scope="row">Update requests</th>
-                <td>12,000</td>
-                <td>361</td>
-              </tr>
-              <tr>
-                <th scope="row">React commits</th>
-                <td>12,000</td>
-                <td>361</td>
-              </tr>
-              <tr>
-                <th scope="row">Latency (p95)</th>
-                <td>0.7 ms</td>
-                <td>17.0 ms</td>
-              </tr>
-            </tbody>
-          </table>
-          <small>Timing varies by device.</small>
-        </div>
+            width="1280"
+            height="720"
+            poster="/media/dashboard-replay-poster.webp"
+            src="/media/dashboard-replay.webm"
+            aria-label="The same trades replay twice. The first run ends at 12,000 React commits, the second ends at 361, and all six candles match."
+          ></video>
+          <div class="clip-controls">
+            <button
+              class="control icon-control clip-play"
+              type="button"
+              aria-label="Play"
+              title="Play"
+            >
+              <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="/icons/play.svg#icon"></use>
+              </svg>
+              <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <use href="/icons/pause.svg#icon"></use>
+              </svg>
+              <svg
+                data-icon="replay"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                hidden=""
+              >
+                <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+              </svg>
+            </button>
+            <input
+              class="clip-seek"
+              type="range"
+              min="0"
+              max="19"
+              step="any"
+              value="0"
+              aria-label="Position in the video"
+              aria-valuetext="0 of 19 seconds"
+            />
+            <button
+              class="control icon-control clip-full-screen"
+              type="button"
+              aria-label="Full screen"
+              title="Full screen"
+            >
+              <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="/icons/full-screen.svg#icon"></use>
+              </svg>
+              <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <use href="/icons/close.svg#icon"></use>
+              </svg>
+            </button>
+          </div>
+          <div class="clip-status" role="status"></div>
+        </figure>
+        <table class="result" aria-label="Replay results by how often the chart updates">
+          <thead>
+            <tr>
+              <th scope="col">Result</th>
+              <th scope="col">Update every trade</th>
+              <th scope="col">Update every refresh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Chart updates (React commits)</th>
+              <td>12,000</td>
+              <td>361</td>
+            </tr>
+            <tr>
+              <th scope="row">Time for 95% of trades to reach the chart</th>
+              <td>under 1 ms</td>
+              <td>about 17 ms</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </article>
   </section>

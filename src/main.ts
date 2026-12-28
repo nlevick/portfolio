@@ -3,7 +3,6 @@ import { initHeader } from './components/Header/header';
 import { playEntrance } from './components/Hero/entrance';
 import { initProcess } from './components/Process/process';
 import { initClipPlayers } from './components/Work/clip-player';
-import { initDashboardDialog } from './components/Work/dashboard-dialog';
 import { initPanning } from './components/Work/panning';
 import { initNavigation } from './navigation';
 import { initWarm } from './warm';
@@ -26,4 +25,3 @@ const heroScript = import('./components/Hero/hero').then(({ initHero }) => {
 playEntrance(heroScript)
   .then(() => heroScript)
   .then(() => hero?.startStars());
-initDashboardDialog();

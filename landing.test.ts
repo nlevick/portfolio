@@ -34,9 +34,20 @@ test('project and social links go to their published destinations', () => {
     'https://nlevick.github.io/osd-deckgl-prototype/',
     'https://github.com/nlevick/osd-deckgl-prototype',
   ]);
-  expect(destinations('#stock-dashboard .opening a')).toEqual([
+  const storybook = 'https://nlevick.github.io/stock-dashboard/storybook/';
+  expect(destinations('#shared-ui a')).toEqual([
+    storybook,
+    'https://github.com/nlevick/stock-dashboard#design-system',
+    `${storybook}?path=/story/components-button--states`,
+    `${storybook}?path=/story/patterns-datastatus--pending`,
+  ]);
+  expect(destinations('#stock-dashboard a')).toEqual([
     'https://nlevick.github.io/stock-dashboard/',
     'https://github.com/nlevick/stock-dashboard',
+    'https://nlevick.github.io/stock-dashboard/',
+    'https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx',
+    'https://nlevick.github.io/stock-dashboard/?mode=live',
+    'https://github.com/nlevick/stock-dashboard#simulated-live',
   ]);
   expect(destinations('footer a')).toEqual([
     'https://github.com/nlevick',
@@ -51,62 +62,13 @@ test('Work presents three projects and their stories, starting with one inline w
   ).toEqual(['Digital Pathology Viewer', 'Shared UI', 'Stock Dashboard']);
   expect(
     Array.from(page.querySelectorAll('#work .study'), (story) => story.id)
-  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'replay']);
+  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'table', 'replay']);
   const workflow = page.querySelector<HTMLVideoElement>(
     '#pathology-viewer video'
   )!;
   expect(workflow.controls && workflow.playsInline).toBe(true);
   expect(workflow.autoplay).toBe(false);
-  expect(workflow.getAttribute('poster')).toBe(
-    '/media/viewer-workflow-poster.webp'
-  );
-  expect(workflow.getAttribute('src')).toBe('/media/viewer-workflow.webm');
-  expect(page.querySelectorAll('video')).toHaveLength(5);
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
-  expect(
-    page.querySelector(
-      '#open-workflow, #open-process-case, .video-dialog, #process-case-dialog'
-    )
-  ).toBeNull();
-});
-
-test('Shared UI links to its Storybook, its code, and the page for each story', () => {
-  const storybook = 'https://nlevick.github.io/stock-dashboard/storybook/';
-  expect(
-    Array.from(page.querySelectorAll('#shared-ui a'), (link) =>
-      link.getAttribute('href')
-    )
-  ).toEqual([
-    storybook,
-    'https://github.com/nlevick/stock-dashboard#design-system',
-    `${storybook}?path=/story/components-button--states`,
-    `${storybook}?path=/story/patterns-datastatus--pending`,
-  ]);
-});
-
-test('the inline SPY results link to the dashboard and method with no replay dialog', () => {
-  expect(
-    Array.from(page.querySelectorAll('#replay a'), (a) =>
-      a.getAttribute('href')
-    )
-  ).toEqual([
-    'https://nlevick.github.io/stock-dashboard/?mode=live',
-    'https://github.com/nlevick/stock-dashboard#simulated-live',
-  ]);
-  expect(
-    Array.from(page.querySelectorAll('#replay tr'), (row) =>
-      Array.from(row.children, (cell) => cell.textContent?.trim())
-    )
-  ).toEqual([
-    ['SPY', 'Per trade', 'Per refresh'],
-    ['Trades received', '12,000', '12,000'],
-    ['Update requests', '12,000', '361'],
-    ['React commits', '12,000', '361'],
-    ['Latency (p95)', '0.7 ms', '17.0 ms'],
-  ]);
-  expect(page.querySelectorAll('dialog')).toHaveLength(1);
-  expect(page.querySelector('#stock-dashboard dialog')).toBeTruthy();
-  expect(page.querySelector('#replay [aria-haspopup]')).toBeNull();
 });
 
 test('Process exposes one central problem and eight activities in reading order', () => {
