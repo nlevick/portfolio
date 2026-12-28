@@ -57,8 +57,10 @@ test('Work presents one inline workflow and comparison before the dashboard', ()
   )!;
   expect(workflow.controls && workflow.playsInline).toBe(true);
   expect(workflow.autoplay).toBe(false);
-  expect(workflow.getAttribute('poster')).toBe('/media/pathology-poster.webp');
-  expect(workflow.getAttribute('src')).toBe('/media/pathology-workflow.webm');
+  expect(workflow.getAttribute('poster')).toBe(
+    '/media/viewer-workflow-poster.webp'
+  );
+  expect(workflow.getAttribute('src')).toBe('/media/viewer-workflow.webm');
   expect(page.querySelectorAll('video')).toHaveLength(3);
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
   expect(

@@ -99,24 +99,22 @@ summary:active {
   }
 }
 #work img:not(:where(.waves *)),
-.opening video {
+.clip-player video {
   display: block;
   width: 100%;
   height: auto;
 }
-.opening video,
+.clip-player video,
 .opening img,
-.proof > img {
+.proof > figure > img {
   border-radius: var(--corner-card);
   box-shadow: 0 20px 48px -20px
     color-mix(in srgb, var(--shadow) 67%, transparent);
 }
-.opening video {
-  aspect-ratio: 16/9;
+.clip-player video {
   background: var(--bg-deep);
 }
-.clip-player,
-.comparison {
+#work figure {
   margin: 0;
 }
 .clip-player video:not([controls]) {
@@ -466,7 +464,7 @@ details .inputs {
 .result td {
   color: var(--text-primary);
 }
-.study small {
+.study :is(small, figcaption) {
   display: block;
   margin-top: var(--space-12);
   font: var(--type-summary);
