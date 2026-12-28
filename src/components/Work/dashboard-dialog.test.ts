@@ -53,6 +53,8 @@ test('without showModal the preview and description remain available', () => {
   });
   initDashboardDialog();
   expect(document.querySelector('button')!.disabled).toBe(true);
-  expect(document.querySelector('img')!.alt).toContain('SPY chart');
+  expect(
+    document.querySelector<HTMLImageElement>('.screen img')!.alt
+  ).toContain('SPY chart');
   expect(document.querySelector('p')!.textContent).toContain('React and D3');
 });

@@ -5,8 +5,8 @@
 
 .waves,
 #work::before,
-#market::before,
-#replay::before,
+#shared-ui::before,
+#stock-dashboard::before,
 #process::before,
 #about::before {
   position: absolute;
@@ -52,8 +52,8 @@
   content: '';
 }
 
-#market::before,
-#replay::before,
+#shared-ui::before,
+#stock-dashboard::before,
 #process::before {
   z-index: -2;
   inset-block: calc(var(--level-start) * var(--wave-unit)) 0;
@@ -63,8 +63,8 @@
 
 #work,
 .arrival > section,
-#market,
-#replay,
+#shared-ui,
+#stock-dashboard,
 #process,
 #about {
   position: relative;
@@ -128,17 +128,17 @@
   padding-top: var(--wave-room);
 }
 
-#market {
+#shared-ui {
   --level-start: 50;
 
   margin-top: calc(260 * var(--wave-unit));
 }
 
-#stock-dashboard {
+#shared-ui > .opening {
   padding-top: max(var(--space-96), 115 * var(--wave-unit));
 }
 
-#replay {
+#stock-dashboard {
   --level-start: -420;
   --level-fill: var(--bg-deep);
 
@@ -283,20 +283,23 @@
     --wave-room: calc(195 * var(--wave-unit));
   }
 
-  #market {
+  #shared-ui {
     --level-start: 165;
 
     margin-top: calc(10 * var(--wave-unit));
   }
 
-  #stock-dashboard {
+  #shared-ui > .opening {
     padding-top: calc(165 * var(--wave-unit));
   }
 
-  #replay {
+  #stock-dashboard {
     --level-start: 0;
 
     margin-top: 0;
+  }
+
+  #stock-dashboard > .opening {
     padding-top: calc(185 * var(--wave-unit));
   }
 

@@ -34,7 +34,7 @@ test('project and social links go to their published destinations', () => {
     'https://nlevick.github.io/osd-deckgl-prototype/',
     'https://github.com/nlevick/osd-deckgl-prototype',
   ]);
-  expect(destinations('#stock-dashboard a')).toEqual([
+  expect(destinations('#stock-dashboard .opening a')).toEqual([
     'https://nlevick.github.io/stock-dashboard/',
     'https://github.com/nlevick/stock-dashboard',
   ]);
@@ -45,13 +45,13 @@ test('project and social links go to their published destinations', () => {
   ]);
 });
 
-test('Work presents one inline workflow and comparison before the dashboard', () => {
+test('Work presents three projects and their stories, starting with one inline workflow and comparison', () => {
   expect(
-    Array.from(
-      page.querySelectorAll('#work article'),
-      (article) => article.id
-    ).slice(0, 4)
-  ).toEqual(['pathology-viewer', 'panning', 'deckgl', 'stock-dashboard']);
+    Array.from(page.querySelectorAll('#work h2'), (title) => title.textContent)
+  ).toEqual(['Digital Pathology Viewer', 'Shared UI', 'Stock Dashboard']);
+  expect(
+    Array.from(page.querySelectorAll('#work .study'), (story) => story.id)
+  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'replay']);
   const workflow = page.querySelector<HTMLVideoElement>(
     '#pathology-viewer video'
   )!;
@@ -61,7 +61,7 @@ test('Work presents one inline workflow and comparison before the dashboard', ()
     '/media/viewer-workflow-poster.webp'
   );
   expect(workflow.getAttribute('src')).toBe('/media/viewer-workflow.webm');
-  expect(page.querySelectorAll('video')).toHaveLength(3);
+  expect(page.querySelectorAll('video')).toHaveLength(5);
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
   expect(
     page.querySelector(
@@ -70,27 +70,17 @@ test('Work presents one inline workflow and comparison before the dashboard', ()
   ).toBeNull();
 });
 
-test('the dashboard shows reusable controls and links to the History story', () => {
-  const story = page.querySelectorAll('a[href*="/storybook/"]');
-  expect(story).toHaveLength(1);
-  expect(story[0].getAttribute('href')).toBe(
-    'https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--history'
-  );
+test('Shared UI links to its Storybook, its code, and the page for each story', () => {
+  const storybook = 'https://nlevick.github.io/stock-dashboard/storybook/';
   expect(
-    Array.from(
-      page.querySelectorAll('details > summary'),
-      (el) => el.textContent
-    )
-  ).toEqual(['Penpot design', 'Penpot design']);
-  expect(
-    Array.from(page.querySelectorAll('#controls img'), (img) =>
-      img.getAttribute('alt')
+    Array.from(page.querySelectorAll('#shared-ui a'), (link) =>
+      link.getAttribute('href')
     )
   ).toEqual([
-    'Collapsed Line icon',
-    '1W missing selection styles',
-    'Line icon at 18px',
-    '1W selected',
+    storybook,
+    'https://github.com/nlevick/stock-dashboard#design-system',
+    `${storybook}?path=/story/components-button--states`,
+    `${storybook}?path=/story/patterns-datastatus--pending`,
   ]);
 });
 

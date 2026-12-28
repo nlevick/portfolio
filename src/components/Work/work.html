@@ -258,7 +258,7 @@
       </article>
     </section>
   </div>
-  <section id="market" aria-label="Stock Dashboard">
+  <section id="shared-ui" aria-label="Shared UI">
     <div class="waves" aria-hidden="true">
       <img
         class="wave shared-ui-far"
@@ -289,7 +289,315 @@
       />
       <img class="phone-wave phone-shared-ui" src="/media/waves/phone-shared-ui.avif" alt="" loading="lazy" decoding="async" />
     </div>
-    <article class="opening" id="stock-dashboard">
+    <article class="opening">
+      <div class="intro">
+        <h2>Shared UI</h2>
+        <p class="words">
+          I built this small public design system for my stock dashboard. It sets the colors, text
+          sizes, and button states for the dark and light themes. Its Storybook explains when to use
+          each control.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/storybook/"
+            aria-label="Shared UI Storybook"
+            target="_blank"
+            rel="noopener"
+            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+          <a
+            href="https://github.com/nlevick/stock-dashboard#design-system"
+            aria-label="Shared UI source code"
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <img
+          loading="lazy"
+          src="/media/shared-ui-cover.avif"
+          srcset="/media/shared-ui-cover-small.avif 864w, /media/shared-ui-cover.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="Symbol list, chart controls, theme buttons, and price table, in a mix of dark and light"
+        />
+        <img
+          loading="lazy"
+          src="/media/shared-ui-inside.avif"
+          srcset="/media/shared-ui-inside-small.avif 864w, /media/shared-ui-inside.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="The dark dashboard at an angle, with its controls and prices raised above the chart"
+        />
+      </div>
+    </article>
+    <article class="study" id="button">
+      <h3>One shared button</h3>
+      <div class="narrative">
+        <p class="words">
+          The dashboard's buttons handled hover in three different ways. In the symbol list, the button
+          under the mouse looked almost the same as the selected one. The chart controls had their own
+          hover color, and the table headings had none.
+        </p>
+        <p class="words">
+          Now every button uses the same shared component and the same hover color. The selected button
+          has a stronger fill and edge. On touch screens, buttons are at least 44px wide and tall.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/components-button--states"
+            aria-label="Button states in Storybook"
+            target="_blank"
+            rel="noopener"
+            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <figure>
+          <img
+            loading="lazy"
+            src="/media/shared-ui-before-after.avif"
+            srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
+            sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+            width="1760"
+            height="880"
+            alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
+          />
+          <figcaption>Before and after, with SPY selected and the mouse over IBIT.</figcaption>
+        </figure>
+        <figure>
+          <img
+            loading="lazy"
+            src="/media/shared-ui-button-states.avif"
+            srcset="/media/shared-ui-button-states-small.avif 864w, /media/shared-ui-button-states.avif 1760w"
+            sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+            width="1760"
+            height="880"
+            alt="One History button cut into slices that show its focus, hover, and selected states in dark and light"
+          />
+          <figcaption>
+            One button in its focus, hover, and selected states, in dark and light.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="study" id="retry">
+      <h3>A steady Retry button</h3>
+      <div class="narrative">
+        <p class="words">
+          When prices failed to load, pressing Retry removed the button and shifted the text beside it.
+          Keyboard users also lost their focus.
+        </p>
+        <p class="words">
+          Now the text and button hold their place, and the button shows a spinner while prices load.
+          The spinner is built into the shared button, so any button can use it. If loading fails again,
+          focus stays on Retry. When the prices arrive, keyboard focus moves to the chart.
+        </p>
+        <div class="actions">
+          <a
+            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-datastatus--pending"
+            aria-label="Retry button in Storybook"
+            target="_blank"
+            rel="noopener"
+            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
+        </div>
+      </div>
+      <div class="proof">
+        <img
+          loading="lazy"
+          src="/media/shared-ui-retry.avif"
+          srcset="/media/shared-ui-retry-small.avif 864w, /media/shared-ui-retry.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
+          width="1760"
+          height="880"
+          alt="Before, the word &quot;Loading&quot; with no button. After, &quot;Loading&quot; above a Retry button with a spinner and a focus ring"
+        />
+        <div class="pair">
+          <div>
+            <span class="caption">Before</span>
+            <figure class="clip-player">
+              <video
+                controls=""
+                muted=""
+                playsinline=""
+                preload="none"
+                loading="lazy"
+                width="864"
+                height="524"
+                poster="/media/retry-before-dark-poster.webp"
+                src="/media/retry-before-dark.webm"
+                aria-label="Retry is pressed. The button disappears, &quot;Loading&quot; takes its place, and no control has focus when the prices arrive."
+              ></video>
+              <div class="clip-controls">
+                <button
+                  class="control icon-control clip-play"
+                  type="button"
+                  aria-label="Play"
+                  title="Play"
+                >
+                  <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons/play.svg#icon"></use>
+                  </svg>
+                  <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                    <use href="/icons/pause.svg#icon"></use>
+                  </svg>
+                  <svg
+                    data-icon="replay"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    hidden=""
+                  >
+                    <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                  </svg>
+                </button>
+                <input
+                  class="clip-seek"
+                  type="range"
+                  min="0"
+                  max="5"
+                  step="any"
+                  value="0"
+                  aria-label="Position in the video"
+                  aria-valuetext="0 of 5 seconds"
+                />
+                <button
+                  class="control icon-control clip-full-screen"
+                  type="button"
+                  aria-label="Full screen"
+                  title="Full screen"
+                >
+                  <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons/full-screen.svg#icon"></use>
+                  </svg>
+                  <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                    <use href="/icons/close.svg#icon"></use>
+                  </svg>
+                </button>
+              </div>
+              <div class="clip-status" role="status"></div>
+            </figure>
+          </div>
+          <div>
+            <span class="caption">After</span>
+            <figure class="clip-player">
+              <video
+                controls=""
+                muted=""
+                playsinline=""
+                preload="none"
+                loading="lazy"
+                width="864"
+                height="524"
+                poster="/media/retry-after-dark-poster.webp"
+                src="/media/retry-after-dark.webm"
+                aria-label="Retry is pressed. The button stays and keeps its focus ring while prices load, and then focus moves to the chart."
+              ></video>
+              <div class="clip-controls">
+                <button
+                  class="control icon-control clip-play"
+                  type="button"
+                  aria-label="Play"
+                  title="Play"
+                >
+                  <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons/play.svg#icon"></use>
+                  </svg>
+                  <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                    <use href="/icons/pause.svg#icon"></use>
+                  </svg>
+                  <svg
+                    data-icon="replay"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    hidden=""
+                  >
+                    <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                  </svg>
+                </button>
+                <input
+                  class="clip-seek"
+                  type="range"
+                  min="0"
+                  max="5"
+                  step="any"
+                  value="0"
+                  aria-label="Position in the video"
+                  aria-valuetext="0 of 5 seconds"
+                />
+                <button
+                  class="control icon-control clip-full-screen"
+                  type="button"
+                  aria-label="Full screen"
+                  title="Full screen"
+                >
+                  <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons/full-screen.svg#icon"></use>
+                  </svg>
+                  <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                    <use href="/icons/close.svg#icon"></use>
+                  </svg>
+                </button>
+              </div>
+              <div class="clip-status" role="status"></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section id="stock-dashboard" aria-label="Stock Dashboard">
+    <div class="waves" aria-hidden="true">
+      <img
+        class="wave dashboard-back"
+        src="/media/waves/dashboard-back.avif"
+        srcset="/media/waves/dashboard-back-small.avif 1080w, /media/waves/dashboard-back.avif 1620w, /media/waves/dashboard-back-large.avif 2160w"
+        sizes="74vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="wave dashboard-front"
+        src="/media/waves/dashboard-front.avif"
+        srcset="/media/waves/dashboard-front-small.avif 1080w, /media/waves/dashboard-front.avif 1620w, /media/waves/dashboard-front-large.avif 2160w"
+        sizes="74vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="wave glow dashboard-glow"
+        src="/media/waves/dashboard-glow.avif"
+        srcset="/media/waves/dashboard-glow-small.avif 1080w, /media/waves/dashboard-glow.avif 1620w, /media/waves/dashboard-glow-large.avif 2160w"
+        sizes="74vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <img class="wave glow flare dashboard-glow" src="/media/waves/dashboard-flare.avif" alt="" loading="lazy" decoding="async" />
+      <img class="phone-wave phone-dashboard" src="/media/waves/phone-dashboard.avif" alt="" loading="lazy" decoding="async" />
+    </div>
+    <article class="opening">
       <div class="intro">
         <h2>Stock Dashboard</h2>
         <p class="words">
@@ -343,227 +651,7 @@
         </div>
       </dialog>
     </article>
-    <article class="study" id="controls">
-      <h3>Reusable chart controls</h3>
-      <div class="narrative">
-        <p class="words">
-          I used one React component for the mode, interval, and chart style controls. When I tested
-          it outside the chart in Storybook, the Line icon disappeared and the selected 1W button
-          looked unselected.
-        </p>
-        <p class="words">
-          The controls depended on the chart’s CSS. I gave each icon its own dimensions and moved
-          selection styles into the shared component. The chart still decides which option is
-          selected.
-        </p>
-        <div class="actions">
-          <a
-            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--history"
-            target="_blank"
-            rel="noopener"
-            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
-        </div>
-      </div>
-      <div class="proof">
-        <div class="pair evidence">
-          <div>
-            <span class="caption">Before</span>
-            <div class="samples">
-              <div>
-                <img
-                  loading="lazy"
-                  src="/media/line-before.png"
-                  width="96"
-                  height="48"
-                  alt="Collapsed Line icon"
-                />
-              </div>
-              <div>
-                <img
-                  loading="lazy"
-                  src="/media/week-before.png"
-                  width="152"
-                  height="48"
-                  alt="1W missing selection styles"
-                />
-              </div>
-            </div>
-          </div>
-          <div>
-            <span class="caption">After</span>
-            <div class="samples">
-              <div>
-                <img
-                  loading="lazy"
-                  src="/media/line-after.png"
-                  width="208"
-                  height="72"
-                  alt="Line icon at 18px"
-                />
-              </div>
-              <div>
-                <img
-                  loading="lazy"
-                  src="/media/week-after.png"
-                  width="140"
-                  height="72"
-                  alt="1W selected"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-    <article class="study detail" id="design">
-      <h4>Selection across themes</h4>
-      <div class="narrative">
-        <p class="words">
-          I used an AI assistant connected to Penpot through MCP to recreate the React toolbar as
-          linked components. I checked the selected Candles button against the shared color token in
-          both themes.
-        </p>
-      </div>
-      <div class="proof">
-        <div class="pair tokens">
-          <div>
-            <span class="caption">Dark</span
-            ><img
-              loading="lazy"
-              src="/media/candles-dark.png"
-              width="216"
-              height="72"
-              alt="Candles selected in dark mode"
-            />
-          </div>
-          <div>
-            <span class="caption">Light</span
-            ><img
-              loading="lazy"
-              src="/media/candles-light.png"
-              width="216"
-              height="72"
-              alt="Candles selected in light mode"
-            />
-          </div>
-        </div>
-        <details>
-          <summary>Penpot design</summary>
-          <div class="trace">
-            <img
-              loading="lazy"
-              src="/media/penpot-token.png"
-              width="298"
-              height="86"
-              alt="The chart style selected surface token references the shared control selected surface"
-            /><img
-              loading="lazy"
-              src="/media/penpot-history.png"
-              width="208"
-              height="86"
-              alt="The linked History instance shows Candles selected"
-            />
-          </div>
-        </details>
-      </div>
-    </article>
-    <article class="study detail" id="layout">
-      <h4>Touch controls</h4>
-      <div class="narrative">
-        <p class="words">
-          At 384px wide, the controls fit in one row for a mouse. With 44 × 44px touch targets, the
-          row needed 396px. I moved the interval and chart style controls to a second row in Penpot,
-          then built that layout in React.
-        </p>
-        <p class="words">
-          Press <kbd>Tab</kbd> to move between chart styles without interrupting the replay.
-          Selecting a different style stops the replay.
-        </p>
-      </div>
-      <div class="proof">
-        <div class="pair inputs">
-          <div>
-            <span class="caption">Mouse, one row</span
-            ><img
-              loading="lazy"
-              src="/media/mouse-384.png"
-              width="768"
-              height="72"
-              alt="Mouse toolbar with three groups on one line"
-            />
-          </div>
-          <div>
-            <span class="caption">Touch, two rows</span
-            ><img
-              loading="lazy"
-              src="/media/touch-384.png"
-              width="768"
-              height="216"
-              alt="Touch toolbar with mode above interval and style"
-            />
-          </div>
-        </div>
-        <details>
-          <summary>Penpot design</summary>
-          <div class="pair inputs">
-            <div>
-              <span class="caption">Mouse at 384px</span
-              ><img
-                loading="lazy"
-                src="/media/penpot-mouse-384.png"
-                width="394"
-                height="46"
-                alt="History with Candles selected and Line focused"
-              />
-            </div>
-            <div>
-              <span class="caption">Touch at 384px</span
-              ><img
-                loading="lazy"
-                src="/media/penpot-touch-384.png"
-                width="394"
-                height="118"
-                alt="History with 44px touch targets"
-              />
-            </div>
-          </div>
-        </details>
-      </div>
-    </article>
     <article class="study" id="replay">
-      <div class="waves" aria-hidden="true">
-        <img
-          class="wave dashboard-back"
-          src="/media/waves/dashboard-back.avif"
-          srcset="/media/waves/dashboard-back-small.avif 1080w, /media/waves/dashboard-back.avif 1620w, /media/waves/dashboard-back-large.avif 2160w"
-          sizes="74vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="wave dashboard-front"
-          src="/media/waves/dashboard-front.avif"
-          srcset="/media/waves/dashboard-front-small.avif 1080w, /media/waves/dashboard-front.avif 1620w, /media/waves/dashboard-front-large.avif 2160w"
-          sizes="74vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="wave glow dashboard-glow"
-          src="/media/waves/dashboard-glow.avif"
-          srcset="/media/waves/dashboard-glow-small.avif 1080w, /media/waves/dashboard-glow.avif 1620w, /media/waves/dashboard-glow-large.avif 2160w"
-          sizes="74vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <img class="wave glow flare dashboard-glow" src="/media/waves/dashboard-flare.avif" alt="" loading="lazy" decoding="async" />
-        <img class="phone-wave phone-dashboard" src="/media/waves/phone-dashboard.avif" alt="" loading="lazy" decoding="async" />
-      </div>
       <h3>Trade replay performance</h3>
       <div class="narrative">
         <p class="words">
