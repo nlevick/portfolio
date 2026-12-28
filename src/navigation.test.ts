@@ -28,10 +28,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test.each([
-  ['the motion on', true],
-  ['reduced motion', false],
-])('a navigation button reaches its section, updates the address, and moves focus with %s', async (_, hasMotion) => {
+async function startPage(hasMotion: boolean) {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query.includes('no-preference') === hasMotion,
     addEventListener() {},
@@ -39,6 +36,13 @@ test.each([
   await import('./main');
   await vi.advanceTimersByTimeAsync(100);
   await vi.dynamicImportSettled();
+}
+
+test.each([
+  ['the motion on', true],
+  ['reduced motion', false],
+])('a navigation button reaches its section, updates the address, and moves focus with %s', async (_, hasMotion) => {
+  await startPage(hasMotion);
   expect(document.documentElement.hasAttribute('data-dive')).toBe(hasMotion);
 
   for (const place of ['opening', 'page']) {
@@ -62,4 +66,17 @@ test.each([
       expect(document.activeElement).toBe(section);
     }
   }
+});
+
+test('a second navigation button pressed during a dive adds no extra step for Back', async () => {
+  await startPage(true);
+  const steps = window.history.length;
+
+  document.querySelector<HTMLAnchorElement>('.site-nav a[href="#work"]')!.click();
+  await vi.advanceTimersByTimeAsync(400);
+  document.querySelector<HTMLAnchorElement>('.site-nav a[href="#process"]')!.click();
+  await vi.advanceTimersByTimeAsync(3000);
+
+  expect(window.location.hash).toBe('#process');
+  expect(window.history.length).toBe(steps + 1);
 });
