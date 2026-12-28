@@ -253,6 +253,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const chooseMotion = () => {
     root.toggleAttribute('data-dive', dive.matches);
+    passage?.landTrip();
     measureDive();
     passage = dive.matches ? createPassage(measureScroll()) : undefined;
     risen = passage || reducedMotion.matches ? undefined : measureRiseGoal();

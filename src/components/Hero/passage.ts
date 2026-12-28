@@ -41,6 +41,11 @@ export function createPassage(startScroll: number) {
     shown = undefined;
   };
 
+  const landTrip = () => {
+    if (trip && trip.landedAt === undefined) trip.land();
+    cancelTrip();
+  };
+
   const startTrip = (
     now: number,
     target: 'home' | 'first' | 'later',
@@ -136,6 +141,7 @@ export function createPassage(startScroll: number) {
 
   return {
     cancelTrip,
+    landTrip,
     startTrip,
     stepPassage,
     isSettled,
