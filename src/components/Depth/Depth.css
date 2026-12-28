@@ -183,37 +183,37 @@
   --width: 1563;
 }
 
-.market-far {
+.shared-ui-far {
   --x: -260;
   --y: -660;
   --width: 1166;
 }
 
-.market-back {
+.shared-ui-back {
   --x: -260;
   --y: -860;
   --width: 1620;
 }
 
-.market-front {
+.shared-ui-front {
   --x: -260;
   --y: -740;
   --width: 1620;
 }
 
-.replay-back {
+.dashboard-back {
   --x: -260;
   --y: -416;
   --width: 1620;
 }
 
-.replay-front {
+.dashboard-front {
   --x: -260;
   --y: -706;
   --width: 1620;
 }
 
-.replay-glow {
+.dashboard-glow {
   --x: -260;
   --y: -365;
   --width: 1620;
@@ -323,11 +323,11 @@
     --y: -68;
   }
 
-  .phone-market {
+  .phone-shared-ui {
     --y: -52;
   }
 
-  .phone-replay,
+  .phone-dashboard,
   .phone-about {
     --y: -120;
   }
