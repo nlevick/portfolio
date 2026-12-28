@@ -49,10 +49,23 @@
         background: var(--teal-950);
       }
 
-      body {
-        visibility: hidden;
+      @media (scripting: enabled) {
+        body {
+          visibility: hidden;
+        }
       }
     </style>
+    <script>
+      window.addEventListener(
+        'error',
+        ({ target }) => {
+          if (target instanceof HTMLLinkElement && target.rel === 'stylesheet') {
+            document.head.insertAdjacentHTML('beforeend', '<style>body { visibility: visible }</style>');
+          }
+        },
+        true
+      );
+    </script>
     <link rel="stylesheet" href="/src/styles/theme.css" />
   </head>
   <body>
