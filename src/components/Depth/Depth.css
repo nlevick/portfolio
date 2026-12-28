@@ -23,6 +23,7 @@
   position: absolute;
   top: calc(var(--y) * var(--wave-unit));
   left: calc(var(--x, 0) * var(--wave-unit));
+  /* Waves with a `srcset` state half their drawn width in `sizes`, because sharper pictures stutter without a graphics card. */
   width: calc(var(--width) * var(--wave-unit));
   max-width: none;
   height: auto;
