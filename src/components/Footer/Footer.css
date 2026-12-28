@@ -3,6 +3,7 @@
   z-index: 5;
   inset: calc(var(--hero-height) - var(--name-bottom) - 0.432 * var(--name-size)) var(--opening-gutter) auto auto;
   translate: 0 -50%;
+  pointer-events: none;
 }
 
 [data-place='page'] .site-footer {
@@ -18,7 +19,6 @@
   inset: calc(-1 * var(--footer-fade-overhang)) 0 0;
   background: color-mix(in srgb, var(--bg-deep) 60%, transparent);
   mask: linear-gradient(to top, var(--edge-fade));
-  pointer-events: none;
   content: '';
 }
 
@@ -60,6 +60,11 @@
   width: var(--control-size);
   padding: 0;
   border-radius: var(--corner-round);
+  pointer-events: auto;
+}
+
+[data-controls-hidden] .footer-links:not(:has(:focus-visible)) a {
+  pointer-events: none;
 }
 
 @media (hover: hover) {
