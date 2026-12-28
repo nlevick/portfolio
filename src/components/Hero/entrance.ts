@@ -61,4 +61,5 @@ export async function playEntrance(heroScript: Promise<void>) {
   for (const stage of laterStages) await playStage(stage);
   for (const type of SKIP_EVENTS)
     window.removeEventListener(type, skipEntrance);
+  document.documentElement.setAttribute('data-entered', '');
 }
