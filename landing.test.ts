@@ -17,7 +17,7 @@ test('the main landmark orders Home, Work, Process, and About and the header lin
 
 test('project and social links go to their published destinations', () => {
   const destinations = (selector: string) =>
-    Array.from(page.querySelectorAll<HTMLAnchorElement>(selector), (link) => link.href);
+    Array.from(page.querySelectorAll(selector), (link) => link.getAttribute('href'));
 
   expect(destinations('#pathology-viewer a')).toEqual([
     'https://github.com/nlevick/pathology-viewer-demo',
@@ -33,7 +33,7 @@ test('project and social links go to their published destinations', () => {
   expect(destinations('footer a')).toEqual([
     'https://github.com/nlevick',
     'https://linkedin.com/in/nathan-levick',
-    'https://codepen.io/nlevick',
+    'nathan-levick-resume.pdf',
   ]);
 });
 
@@ -104,7 +104,7 @@ test('About ends with the only copyright and the fixed links retain their names'
   expect(page.body.textContent?.match(/©/g)).toHaveLength(1);
   expect(page.querySelector('#about > :last-child')?.textContent?.trim()).toBe('© 2026');
   expect(Array.from(page.querySelectorAll('footer a'), link => link.getAttribute('aria-label')))
-    .toEqual(['GitHub', 'LinkedIn', 'CodePen']);
+    .toEqual(['GitHub', 'LinkedIn', 'Resume']);
 });
 
 test('the assembled page stays under 30 KB compressed', () => {
