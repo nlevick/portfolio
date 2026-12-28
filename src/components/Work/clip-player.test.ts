@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { assembleHtml } from '../../../scripts/assemble-html';
-import { initViewerVideo } from './viewer-video';
+import { initClipPlayers } from './clip-player';
 
 const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
@@ -14,11 +14,9 @@ afterEach(() => {
 });
 
 test('the site controls replace the browser controls, then play, pause, seek, and replay', () => {
-  const video = document.querySelector<HTMLVideoElement>(
-    '.viewer-player video'
-  )!;
-  const button = document.querySelector<HTMLButtonElement>('.viewer-play')!;
-  const seek = document.querySelector<HTMLInputElement>('.viewer-seek')!;
+  const video = document.querySelector<HTMLVideoElement>('.clip-player video')!;
+  const button = document.querySelector<HTMLButtonElement>('.clip-play')!;
+  const seek = document.querySelector<HTMLInputElement>('.clip-seek')!;
   let isPaused = true;
   let hasEnded = false;
   vi.spyOn(video, 'paused', 'get').mockImplementation(() => isPaused);
@@ -34,7 +32,7 @@ test('the site controls replace the browser controls, then play, pause, seek, an
   });
   expect(video.controls).toBe(true);
 
-  initViewerVideo();
+  initClipPlayers();
   expect(video.controls).toBe(false);
 
   button.click();

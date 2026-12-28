@@ -2,17 +2,15 @@ import { showButtonState } from './button-state';
 
 type PhoneVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-export function initViewerVideo() {
-  const player = document.querySelector<HTMLElement>('.viewer-player');
-  const video = player?.querySelector<PhoneVideo>('video');
-  const button = player?.querySelector<HTMLButtonElement>('.viewer-play');
-  const seek = player?.querySelector<HTMLInputElement>('.viewer-seek');
-  const fullScreen = player?.querySelector<HTMLButtonElement>(
-    '.viewer-full-screen'
-  );
-  const status = player?.querySelector<HTMLElement>('.viewer-status');
+function initClipPlayer(player: HTMLElement) {
+  const video = player.querySelector<PhoneVideo>('video');
+  const button = player.querySelector<HTMLButtonElement>('.clip-play');
+  const seek = player.querySelector<HTMLInputElement>('.clip-seek');
+  const fullScreen =
+    player.querySelector<HTMLButtonElement>('.clip-full-screen');
+  const status = player.querySelector<HTMLElement>('.clip-status');
 
-  if (!player || !video || !button || !seek || !fullScreen || !status) return;
+  if (!video || !button || !seek || !fullScreen || !status) return;
 
   let frame = 0;
 
@@ -96,4 +94,9 @@ export function initViewerVideo() {
 
   showFullScreen();
   video.controls = false;
+}
+
+export function initClipPlayers() {
+  for (const player of document.querySelectorAll<HTMLElement>('.clip-player'))
+    initClipPlayer(player);
 }

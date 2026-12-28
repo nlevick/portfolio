@@ -2,9 +2,9 @@ import { watchGlows } from './components/Depth/depth';
 import { initHeader } from './components/Header/header';
 import { playEntrance } from './components/Hero/entrance';
 import { initProcess } from './components/Process/process';
+import { initClipPlayers } from './components/Work/clip-player';
 import { initDashboardDialog } from './components/Work/dashboard-dialog';
 import { initPanning } from './components/Work/panning';
-import { initViewerVideo } from './components/Work/viewer-video';
 import { initNavigation } from './navigation';
 import { initWarm } from './warm';
 
@@ -17,7 +17,7 @@ if (header)
     (hash, scroll) => hero?.startPassage(hash, scroll) ?? false
   );
 initWarm();
-initViewerVideo();
+initClipPlayers();
 initPanning();
 initProcess();
 const heroScript = import('./components/Hero/hero').then(({ initHero }) => {
