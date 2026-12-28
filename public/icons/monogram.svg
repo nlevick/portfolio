@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39.3 40">
   <defs>
     <mask id="letters-gap" maskUnits="userSpaceOnUse" x="-60" y="-40" width="220" height="220">
-      <path fill="#fff" d="M-60 -40H160V180H-60Z"/>
-      <path stroke="#000" stroke-width="4.4" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+      <path fill="white" d="M-60 -40H160V180H-60Z"/>
+      <path stroke="black" stroke-width="4.4" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
     </mask>
     <mask id="near-gap" maskUnits="userSpaceOnUse" x="-60" y="-40" width="220" height="220">
-      <path fill="#fff" d="M-60 -40H160V180H-60Z"/>
-      <path stroke="#000" stroke-width="3.8" transform="translate(8.5 -5.6)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+      <path fill="white" d="M-60 -40H160V180H-60Z"/>
+      <path stroke="black" stroke-width="3.8" transform="translate(8.5 -5.6)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
     </mask>
     <mask id="far-gap" maskUnits="userSpaceOnUse" x="-60" y="-40" width="220" height="220">
-      <path fill="#fff" d="M-60 -40H160V180H-60Z"/>
-      <path stroke="#000" stroke-width="3.8" transform="translate(8.5 -5.6)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
-      <path stroke="#000" stroke-width="3.8" transform="translate(17 -11.2)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+      <path fill="white" d="M-60 -40H160V180H-60Z"/>
+      <path stroke="black" stroke-width="3.8" transform="translate(8.5 -5.6)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+      <path stroke="black" stroke-width="3.8" transform="translate(17 -11.2)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
     </mask>
   </defs>
   <g id="icon" fill-rule="evenodd" transform="matrix(0.2882 -0.0354 -0.0311 0.2964 7.335 2.891)">
     <g mask="url(#letters-gap)">
       <g style="transform: translate(calc(var(--mark-out, 0) * -8.5px), calc(var(--mark-out, 0) * 5.6px))">
-        <path mask="url(#far-gap)" transform="translate(-17 11.2)" style="opacity: calc(1 - var(--mark-out, 0)); fill: color-mix(in srgb, #d2552f calc(var(--mark-warmth, 0) * 100%), #2f8683)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
-        <path mask="url(#near-gap)" transform="translate(-8.5 5.6)" style="fill: color-mix(in srgb, color-mix(in srgb, #d2552f calc(var(--mark-out, 0) * 100%), #f48b73) calc(var(--mark-warmth, 0) * 100%), #5ccbc3)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
-        <path style="fill: color-mix(in srgb, color-mix(in srgb, #f48b73 calc(var(--mark-out, 0) * 100%), #ffd1b6) calc(var(--mark-warmth, 0) * 100%), #5ccbc3)" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+        <path mask="url(#far-gap)" transform="translate(-17 11.2)" style="opacity: calc(1 - var(--mark-out, 0)); fill: color-mix(in srgb, var(--coral-600) calc(var(--mark-warmth, 0) * 100%), var(--teal-700))" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+        <path mask="url(#near-gap)" transform="translate(-8.5 5.6)" style="fill: color-mix(in srgb, color-mix(in srgb, var(--coral-600) calc(var(--mark-out, 0) * 100%), var(--coral-400)) calc(var(--mark-warmth, 0) * 100%), var(--teal-400))" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
+        <path style="fill: color-mix(in srgb, color-mix(in srgb, var(--coral-400) calc(var(--mark-out, 0) * 100%), var(--coral-200)) calc(var(--mark-warmth, 0) * 100%), var(--teal-400))" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8Z"/>
       </g>
     </g>
-    <path style="fill: color-mix(in srgb, #f48b73 calc(var(--mark-warmth, 0) * 100%), #5ccbc3)" d="M94.8 77.3A4.3 4.3 0 1 0 95.1 76.1A4.3 4.3 0 0 0 94.8 77.3ZM94.8 102.9A4.3 4.3 0 1 0 95.1 101.7A4.3 4.3 0 0 0 94.8 102.9Z"/>
+    <path style="fill: color-mix(in srgb, var(--coral-400) calc(var(--mark-warmth, 0) * 100%), var(--teal-400))" d="M94.8 77.3A4.3 4.3 0 1 0 95.1 76.1A4.3 4.3 0 0 0 94.8 77.3ZM94.8 102.9A4.3 4.3 0 1 0 95.1 101.7A4.3 4.3 0 0 0 94.8 102.9Z"/>
     <path fill="currentColor" d="M58.5 64.5L18.1 7.7A7.5 7.5 0 0 0 4.5 12L4.5 100L19.5 100L19.5 35.5L59.9 92.3A7.5 7.5 0 0 0 73.5 88L73.5 0L58.5 0ZM84.8 90.8A19.1 19.1 0 1 0 113.2 90.8A19.1 19.1 0 1 0 84.8 90.8ZM104.6 81.2A6.5 6.5 0 1 1 105.3 79.5A6.5 6.5 0 0 1 104.6 81.2ZM104.6 106.8A6.5 6.5 0 1 1 105.3 105.1A6.5 6.5 0 0 1 104.6 106.8Z"/>
   </g>
 </svg>

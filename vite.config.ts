@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { assembleHtml } from './scripts/assemble-html.ts';
+import { fillPalette, readPublicSvgs } from './scripts/fill-palette.ts';
 
 export default defineConfig({
   base: '/portfolio/',
@@ -9,8 +10,22 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler(html, { filename }) {
-          return assembleHtml(filename, html);
+          return fillPalette(assembleHtml(filename, html));
         },
+      },
+      generateBundle() {
+        for (const [fileName, source] of readPublicSvgs()) {
+          this.emitFile({ type: 'asset', fileName, source });
+        }
+      },
+      configureServer(server) {
+        server.middlewares.use((request, response, next) => {
+          const path = request.url?.split('?')[0].replace(server.config.base, '');
+          const svg = readPublicSvgs().find(([fileName]) => fileName === path);
+          if (!svg) return next();
+          response.setHeader('Content-Type', 'image/svg+xml');
+          response.end(svg[1]);
+        });
       },
       hotUpdate({ file, server }) {
         if (

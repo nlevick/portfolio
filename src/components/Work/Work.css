@@ -342,7 +342,7 @@ summary:active {
   padding: var(--space-12);
 }
 #dashboard-dialog::backdrop {
-  background: #021121df;
+  background: color-mix(in srgb, var(--bg-primary) 87%, transparent);
 }
 #dashboard-dialog form {
   display: flex;
@@ -431,7 +431,7 @@ details .inputs {
   .trace {
     grid-template-columns: 1fr;
     width: min(100%, 325px);
-    background: #0e1623;
+    background: var(--control-surface);
   }
   #work .trace img + img {
     width: 69.8%;
@@ -454,7 +454,7 @@ details .inputs {
   text-align: left;
 }
 .result tr {
-  border-bottom: 1px solid #b9edff38;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .result td {
   color: var(--text-primary);

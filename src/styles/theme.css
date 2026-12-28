@@ -1,3 +1,4 @@
+@import './palette.css';
 @import './Control.css';
 @import '../components/Header/Header.css';
 @import '../components/Hero/Hero.css';
@@ -57,28 +58,6 @@
 }
 
 :root {
-  --gray-50: #f2f4f5;
-  --gray-100: #dae5e4;
-  --gray-300: #c5cbce;
-  --gray-400: #adbabc;
-  --gray-950: #010a0d;
-  --teal-100: #d3f3ee;
-  --teal-200: #a6ece2;
-  --teal-300: #86d3c9;
-  --teal-400: #5ccbc3;
-  --teal-500: #46b3ad;
-  --teal-600: #3a9c97;
-  --teal-700: #2f8683;
-  --teal-800: #004b4d;
-  --teal-850: #003538;
-  --teal-900: #051b20;
-  --teal-950: #011115;
-  --coral-200: #ffd1b6;
-  --coral-400: #f48b73;
-  --coral-600: #d2552f;
-}
-
-:root {
   --text-primary: var(--gray-50);
   --text-secondary: var(--gray-300);
   --text-name: var(--gray-100);
@@ -91,14 +70,12 @@
   --control-edge: var(--teal-500);
   --control-light: var(--teal-100);
   --bg-primary: var(--teal-950);
-  --bg-lit: var(--teal-800);
+  --bg-lit: var(--teal-850);
   --bg-deep: var(--gray-950);
   --shadow: var(--gray-950);
+  --sky-glow: var(--teal-800);
   --star: var(--teal-100);
   --star-halo: var(--teal-300);
-  --layer-edge: var(--teal-200);
-  --layer-light: var(--teal-300);
-  --layer-shade: var(--teal-700);
   --glow-core: var(--coral-200);
   --glow: var(--coral-400);
   --glow-falloff: var(--coral-600);
@@ -146,9 +123,16 @@
     inset 0 2px 8px color-mix(in srgb, var(--shadow) 80%, transparent);
   --focus-band: 0 0 0 7px var(--bg-deep);
 
-  --edge-fade: black, rgb(0 0 0 / 0.94) 15%, rgb(0 0 0 / 0.8) 30%, rgb(0 0 0 / 0.6) 45%,
-    rgb(0 0 0 / 0.38) 60%, rgb(0 0 0 / 0.19) 75%, rgb(0 0 0 / 0.06) 89%, transparent;
-  --card-edge: rgb(146 174 174 / 0.16);
+  --edge-fade:
+    black,
+    color-mix(in srgb, black 94%, transparent) 15%,
+    color-mix(in srgb, black 80%, transparent) 30%,
+    color-mix(in srgb, black 60%, transparent) 45%,
+    color-mix(in srgb, black 38%, transparent) 60%,
+    color-mix(in srgb, black 19%, transparent) 75%,
+    color-mix(in srgb, black 6%, transparent) 89%,
+    transparent;
+  --card-edge: color-mix(in srgb, var(--gray-400) 14%, transparent);
   --control-size: 2.75rem;
 
   --header-height: 4.25rem;

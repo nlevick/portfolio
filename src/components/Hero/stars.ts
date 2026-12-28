@@ -69,6 +69,7 @@ const EDGE = 24;
 const GLOW_CELL = 12;
 const GROUPS = 10;
 const GLOW_REST = 3;
+const GLOW_STRENGTH = 1.7;
 const SPRITE_SCALE = 3;
 
 // The object-position of .sky in Hero.css has to match, or the stars jump when they start.
@@ -291,7 +292,19 @@ function makeCanvas(width: number, height: number) {
   return canvas;
 }
 
-function makeSprite(radius: number): Sprite {
+function readColor(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function parseChannels(color: string) {
+  return [1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16));
+}
+
+function fadeColor(color: string, alpha: number) {
+  return `rgb(${parseChannels(color).join(' ')} / ${alpha})`;
+}
+
+function makeSprite(radius: number, starColor: string, haloColor: string): Sprite {
   const hasHalo = radius > 0.95;
   const half = hasHalo ? radius * 5.5 : radius + 1;
   const canvas = makeCanvas(2 * half * SPRITE_SCALE, 2 * half * SPRITE_SCALE);
@@ -299,15 +312,15 @@ function makeSprite(radius: number): Sprite {
   context.scale(SPRITE_SCALE, SPRITE_SCALE);
   if (hasHalo) {
     const halo = context.createRadialGradient(half, half, 0, half, half, half);
-    halo.addColorStop(0, 'rgb(134 211 201 / 0.34)');
-    halo.addColorStop(0.35, 'rgb(134 211 201 / 0.09)');
-    halo.addColorStop(1, 'rgb(134 211 201 / 0)');
+    halo.addColorStop(0, fadeColor(haloColor, 0.34));
+    halo.addColorStop(0.35, fadeColor(haloColor, 0.09));
+    halo.addColorStop(1, fadeColor(haloColor, 0));
     context.fillStyle = halo;
     context.fillRect(0, 0, 2 * half, 2 * half);
   }
   context.beginPath();
   context.arc(half, half, radius, 0, TAU);
-  context.fillStyle = '#d3f3ee';
+  context.fillStyle = starColor;
   context.fill();
   return { canvas, half };
 }
@@ -321,6 +334,8 @@ function makeGlow(scene: Scene, path: Point[]) {
   const image = context.createImageData(canvas.width, canvas.height);
   const base = new Float32Array(canvas.width * canvas.height);
   const sum = new Float32Array(base.length);
+  const sky = parseChannels(readColor('--bg-primary'));
+  const lit = parseChannels(readColor('--sky-glow'));
 
   for (let cell = 0; cell < base.length; cell++) {
     const x = cell % canvas.width * GLOW_CELL - heart[0];
@@ -359,9 +374,9 @@ function makeGlow(scene: Scene, path: Point[]) {
       }
     }
     for (let cell = 0; cell < sum.length; cell++) {
-      image.data[cell * 4] = 1;
-      image.data[cell * 4 + 1] = 17 + 96 * sum[cell];
-      image.data[cell * 4 + 2] = 21 + 98 * sum[cell];
+      for (let channel = 0; channel < 3; channel++) {
+        image.data[cell * 4 + channel] = mix(sky[channel], lit[channel], GLOW_STRENGTH * sum[cell]);
+      }
       image.data[cell * 4 + 3] = 255;
     }
     context.putImageData(image, 0, 0);
@@ -379,6 +394,12 @@ export function measureStage(name: SceneName, width: number, height: number) {
 
 export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
   const context = canvas.getContext('2d', { alpha: false })!;
+  const skyColor = readColor('--bg-primary');
+  const starColor = readColor('--star');
+  const haloColor = readColor('--star-halo');
+  const coralColor = readColor('--glow');
+  const falloffColor = readColor('--glow-falloff');
+  const coreColor = readColor('--glow-core');
   const scene = scenes[name];
   const { size: [sceneWidth, sceneHeight], heart, orbit, unit, reach } = scene;
   const path = traceSweep(scene);
@@ -390,7 +411,7 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
   const addSprites = (stars: Star[]) => {
     for (const star of stars) {
       const radius = Math.round(star.radius * 12) / 12;
-      if (!sprites.has(radius)) sprites.set(radius, makeSprite(radius));
+      if (!sprites.has(radius)) sprites.set(radius, makeSprite(radius, starColor, haloColor));
       star.sprite = sprites.get(radius);
     }
   };
@@ -510,19 +531,19 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     const radius = (26 + 48 * light) * unit * size;
 
     const halo = context.createRadialGradient(x, y, 0, x, y, radius);
-    halo.addColorStop(0, `rgb(226 98 60 / ${0.35 + 0.4 * light})`);
-    halo.addColorStop(0.3, `rgb(210 85 47 / ${0.055 + 0.1 * light})`);
-    halo.addColorStop(1, 'rgb(210 85 47 / 0)');
+    halo.addColorStop(0, fadeColor(falloffColor, 0.35 + 0.4 * light));
+    halo.addColorStop(0.3, fadeColor(falloffColor, 0.055 + 0.1 * light));
+    halo.addColorStop(1, fadeColor(falloffColor, 0));
     context.globalAlpha = seen;
     context.fillStyle = halo;
     context.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
     context.beginPath();
     context.arc(x, y, 4.75 * unit * size, 0, TAU);
-    context.fillStyle = '#f48b73';
+    context.fillStyle = coralColor;
     context.fill();
     context.beginPath();
     context.arc(x, y, 2.2 * size, 0, TAU);
-    context.fillStyle = `rgb(255 226 214 / ${0.5 + 0.5 * light})`;
+    context.fillStyle = fadeColor(coreColor, 0.5 + 0.5 * light);
     context.fill();
   };
 
@@ -567,7 +588,7 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
     if (hasJumped || !isDiving || turn % GLOW_REST === 0) glow.drawGlow(time);
     context.setTransform(scale * pixels, 0, 0, scale * pixels, left * pixels, top * pixels);
     context.globalAlpha = 1;
-    context.fillStyle = '#011115';
+    context.fillStyle = skyColor;
     context.fillRect(0, 0, sceneWidth, sceneHeight);
     context.globalAlpha = tallness ** -0.7;
     context.drawImage(
@@ -576,7 +597,7 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
       sceneWidth * growth, sceneHeight * tallness,
     );
 
-    context.fillStyle = '#d3f3ee';
+    context.fillStyle = starColor;
     for (const group of nearlyShowing.dust) {
       for (const star of group) {
         placeStar(star, frame);

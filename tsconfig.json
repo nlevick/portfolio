@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "landing.test.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "landing.test.ts", "colors.test.ts", "vite.config.ts", "vitest.config.ts"]
 }

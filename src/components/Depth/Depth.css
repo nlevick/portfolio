@@ -1,6 +1,6 @@
 :root {
   --wave-unit: calc(100vw / 1100);
-  --level-fill: linear-gradient(#003e40, #00383b);
+  --level-fill: var(--bg-lit);
 }
 
 .waves,
