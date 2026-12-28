@@ -146,6 +146,18 @@ const measureLift = (scene: Scene, x: number, time: number) => {
   return -WAVE_HEIGHT * scene.reach / 2 * (measureCrest(scene, x, time) + 0.28 * counter);
 };
 
+function tabulateClouds({ unit }: Scene, axis: 'x' | 'y', start: number, count: number) {
+  const sines = new Float64Array(count * cloudWaves.length);
+  const cosines = new Float64Array(sines.length);
+  for (let at = 0; at < sines.length; at++) {
+    const wave = cloudWaves[at % cloudWaves.length];
+    const angle = wave[axis] * (start + Math.floor(at / cloudWaves.length) * GRID) / unit / 210;
+    sines[at] = Math.sin(axis === 'x' ? angle + wave.phase : angle);
+    cosines[at] = Math.cos(axis === 'x' ? angle + wave.phase : angle);
+  }
+  return { sines, cosines };
+}
+
 function mapSky(scene: Scene, path: Point[]): Sky {
   const { size: [width], heart, cluster, fade } = scene;
   const columns = Math.ceil((width + 2 * EDGE) / GRID) + 1;
@@ -154,6 +166,11 @@ function mapSky(scene: Scene, path: Point[]): Sky {
   const sky: Sky = {
     columns, rows, base: makeGrid(), gain: makeGrid(), sweep: makeGrid(), heart: makeGrid(), calm: makeGrid(),
   };
+  const pathX = Float64Array.from(path, ([x]) => x);
+  const pathY = Float64Array.from(path, ([, y]) => y);
+  const across = tabulateClouds(scene, 'x', -EDGE, columns);
+  const down = tabulateClouds(scene, 'y', -PAD, rows);
+  const waveCount = cloudWaves.length;
 
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
@@ -163,20 +180,31 @@ function mapSky(scene: Scene, path: Point[]): Sky {
 
       let nearest = Infinity;
       let nearestIndex = 0;
-      for (let index = 0; index < path.length; index++) {
-        const distance = (path[index][0] - x) ** 2 + (path[index][1] - y) ** 2;
-        if (distance < nearest) {
-          nearest = distance;
-          nearestIndex = index;
+      const checkPath = (from: number, to: number, step: number) => {
+        for (let index = from; index < to; index += step) {
+          const distance = (pathX[index] - x) ** 2 + (pathY[index] - y) ** 2;
+          if (distance < nearest) {
+            nearest = distance;
+            nearestIndex = index;
+          }
         }
-      }
+      };
+      checkPath(0, path.length, 8);
+      checkPath(Math.max(0, nearestIndex - 7), Math.min(path.length, nearestIndex + 8), 1);
       const along = nearestIndex / 160;
-      const edge = y > path[nearestIndex][1] ? 0.72 : 1.35;
+      const edge = y > pathY[nearestIndex] ? 0.72 : 1.35;
       const dx = x - heart[0];
       const dy = y - heart[1];
       const heartX = (dx * tiltCosine + dy * tiltSine) / cluster[0];
       const heartY = (dy * tiltCosine - dx * tiltSine) / cluster[1];
-      const cloud = measureCloud(scene, x, y);
+      let cloudSum = 0;
+      for (let wave = 0; wave < waveCount; wave++) {
+        const a = column * waveCount + wave;
+        const b = row * waveCount + wave;
+        cloudSum += cloudWaves[wave].weight
+          * (across.sines[a] * down.cosines[b] + across.cosines[a] * down.sines[b]);
+      }
+      const cloud = clamp(0.5 + 0.62 * cloudSum / cloudTotal);
 
       sky.sweep[cell] = Math.exp(-nearest / (measureThickness(scene, along) * edge) ** 2);
       sky.heart[cell] = Math.exp(-(heartX ** 2) - heartY ** 2);

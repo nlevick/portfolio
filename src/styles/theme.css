@@ -171,6 +171,11 @@ body, h1, h2, h3, h4, p {
   margin: 0;
 }
 
+/* index.html hides the body until this stylesheet loads. */
+body {
+  visibility: visible;
+}
+
 main {
   position: relative;
   isolation: isolate;

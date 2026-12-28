@@ -54,6 +54,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   let lastFrame = 0;
   let frame = 0;
   let isPaused = false;
+  let canStart = false;
 
   const isCovered = () => hero.hasAttribute('data-covered');
 
@@ -77,8 +78,8 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   };
 
   const shouldRun = () =>
-    !!stars && (!!passage || risen !== undefined) && !document.hidden
-    && (isTraveling() || (!isCovered() && (!isPaused || speed > 0)));
+    (!!passage || risen !== undefined) && !document.hidden
+    && (isTraveling() || (!isCovered() && (stars ? !isPaused || speed > 0 : canStart)));
 
   const scheduleFrame = () => {
     if (!frame && shouldRun()) frame = requestAnimationFrame(advance);
@@ -139,11 +140,17 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     if (!shouldRun()) return;
 
     const canTravel = isTraveling();
+    if (!stars && !canTravel && scene) {
+      stars = createStars(canvas, scene);
+      showStars();
+      resumeStars();
+      return;
+    }
     if (canTravel || now - lastFrame >= FRAME_LENGTH) {
       const step = Math.min(0.1, (now - lastFrame) / 1000);
       const change = step * SPEED_CHANGE;
       lastFrame = now;
-      speed = isPaused ? Math.max(0, speed - change) : Math.min(1, speed + change);
+      speed = isPaused || !stars ? Math.max(0, speed - change) : Math.min(1, speed + change);
       time += step * speed;
 
       if (passage && canTravel) {
@@ -170,17 +177,22 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
       NAME_FOCUS[1] * height - identity.offsetTop}px`;
   };
 
+  const showStars = () => {
+    if (!stars) return;
+
+    stars.resizeStars(hero.clientWidth, hero.clientHeight);
+    stars.drawStars(time, readMotion());
+    canvas.setAttribute('data-ready', '');
+  };
+
   const fitStars = () => {
     if (reducedMotion.matches) return;
 
     const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ?? 'desktop') as SceneName;
-    if (!stars || scene !== nextScene) stars = createStars(canvas, nextScene);
+    if (scene !== nextScene) stars = undefined;
     scene = nextScene;
-
     placeOrigins();
-    stars.resizeStars(hero.clientWidth, hero.clientHeight);
-    stars.drawStars(time, readMotion());
-    canvas.setAttribute('data-ready', '');
+    showStars();
     resumeStars();
   };
 
@@ -240,7 +252,12 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   toggle.hidden = false;
   chooseMotion();
 
-  return (hash: string, scroll = 0) => {
+  const startStars = () => {
+    canStart = true;
+    resumeStars();
+  };
+
+  const startPassage = (hash: string, scroll = 0) => {
     if (!passage) return false;
 
     const { arrived } = passage.readView();
@@ -265,4 +282,6 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     resumeStars();
     return true;
   };
+
+  return { startPassage, startStars };
 }

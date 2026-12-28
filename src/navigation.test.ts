@@ -6,6 +6,8 @@ vi.mock('./components/Hero/stars', () => ({
   measureStage: () => ({ focus: [0, 0] }),
 }));
 
+vi.mock('./components/Hero/entrance', () => ({ playEntrance: async () => {} }));
+
 beforeEach(() => {
   vi.resetModules();
   document.documentElement.innerHTML = assembleHtml();

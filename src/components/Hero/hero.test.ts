@@ -38,7 +38,7 @@ test('the control stops and restarts the stars and updates its accessible name',
     return drawStars.mock.calls.length;
   };
 
-  initHero(() => {});
+  initHero(() => {})!.startStars();
   const toggle = document.querySelector<HTMLButtonElement>('.stars-toggle')!;
   expect(toggle.hidden).toBe(false);
   expect(countDraws(1000)).toBeGreaterThan(0);

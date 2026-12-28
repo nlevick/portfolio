@@ -1,5 +1,6 @@
 import { watchGlows } from './components/Depth/depth';
 import { initHeader } from './components/Header/header';
+import { playEntrance } from './components/Hero/entrance';
 import { initProcess } from './components/Process/process';
 import { initDashboardDialog } from './components/Work/dashboard-dialog';
 import { initPanning } from './components/Work/panning';
@@ -9,14 +10,14 @@ import { initWarm } from './warm';
 
 watchGlows();
 const header = initHeader();
-let startPassage: ReturnType<typeof import('./components/Hero/hero').initHero>;
-if (header) initNavigation(header.requestSection, (hash, scroll) => startPassage?.(hash, scroll) ?? false);
+let hero: ReturnType<typeof import('./components/Hero/hero').initHero>;
+if (header) initNavigation(header.requestSection, (hash, scroll) => hero?.startPassage(hash, scroll) ?? false);
 initWarm();
 initViewerVideo();
 initPanning();
 initProcess();
-requestAnimationFrame(() => setTimeout(async () => {
-  const { initHero } = await import('./components/Hero/hero');
-  if (header) startPassage = initHero(header.placeControls);
-}));
+const heroScript = import('./components/Hero/hero').then(({ initHero }) => {
+  if (header) hero = initHero(header.placeControls);
+});
+playEntrance(heroScript).then(() => heroScript).then(() => hero?.startStars());
 initDashboardDialog();
