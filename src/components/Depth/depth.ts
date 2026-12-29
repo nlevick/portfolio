@@ -7,6 +7,7 @@ const LIT = 0.6;
 const LINES = [
   '.opening .intro > *',
   '.opening > figure',
+  '.cards',
   '.study',
   '.content > *',
   '.copyright',

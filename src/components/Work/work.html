@@ -107,6 +107,34 @@
           <div class="clip-status" role="status"></div>
         </figure>
       </article>
+      <div class="cards">
+        <article class="card">
+          <img
+            loading="lazy"
+            src="/media/viewer-workspace.avif"
+            srcset="/media/viewer-workspace-small.avif 864w, /media/viewer-workspace.avif 1760w"
+            sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+            width="1760"
+            height="880"
+            alt="An area of tissue outlined and labeled &quot;possible tumor&quot;, with the slide list, measurements, and toolbar around it"
+          />
+          <h3><a href="#panning">Panning without the drag</a></h3>
+          <p>Pathologists described the strain of holding down the mouse button.</p>
+        </article>
+        <article class="card">
+          <img
+            loading="lazy"
+            src="/media/viewer-annotations.avif"
+            srcset="/media/viewer-annotations-small.avif 864w, /media/viewer-annotations.avif 1760w"
+            sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+            width="1760"
+            height="880"
+            alt="200,000 colored paths over a photograph, with one selected path in thick green"
+          />
+          <h3><a href="#deckgl">Drawing 200,000 annotations</a></h3>
+          <p>My GPU prototype showed a sister team how to avoid a rewrite.</p>
+        </article>
+      </div>
       <article class="study" id="panning">
         <h3>Panning without the drag</h3>
         <div class="narrative">
@@ -337,6 +365,34 @@
         />
       </div>
     </article>
+    <div class="cards">
+      <article class="card">
+        <img
+          loading="lazy"
+          src="/media/shared-ui-before-after.avif"
+          srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+          width="1760"
+          height="880"
+          alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
+        />
+        <h3><a href="#button">One shared button</a></h3>
+        <p>A single component keeps every dashboard button consistent.</p>
+      </article>
+      <article class="card">
+        <img
+          loading="lazy"
+          src="/media/shared-ui-retry.avif"
+          srcset="/media/shared-ui-retry-small.avif 864w, /media/shared-ui-retry.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+          width="1760"
+          height="880"
+          alt="Before, the word &quot;Loading&quot; with no button. After, &quot;Loading&quot; above a Retry button with a spinner and a focus ring"
+        />
+        <h3><a href="#retry">A steady Retry button</a></h3>
+        <p>The text and button hold their place while prices load.</p>
+      </article>
+    </div>
     <article class="study" id="button">
       <h3>One shared button</h3>
       <div class="narrative">
@@ -413,15 +469,6 @@
         </div>
       </div>
       <div class="proof">
-        <img
-          loading="lazy"
-          src="/media/shared-ui-retry.avif"
-          srcset="/media/shared-ui-retry-small.avif 864w, /media/shared-ui-retry.avif 1760w"
-          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-          width="1760"
-          height="880"
-          alt="Before, the word &quot;Loading&quot; with no button. After, &quot;Loading&quot; above a Retry button with a spinner and a focus ring"
-        />
         <div class="pair">
           <div>
             <span class="caption">Before</span>
@@ -635,6 +682,34 @@
         />
       </div>
     </article>
+    <div class="cards">
+      <article class="card">
+        <img
+          loading="lazy"
+          src="/media/dashboard-row-to-candle.avif"
+          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+          width="1760"
+          height="880"
+          alt="November 20 selected in the price table, with its candle highlighted on the chart"
+        />
+        <h3><a href="#table">Linking the table to the chart</a></h3>
+        <p>A selected day carries across dashboard views.</p>
+      </article>
+      <article class="card">
+        <img
+          loading="lazy"
+          src="/media/dashboard-trades.avif"
+          srcset="/media/dashboard-trades-small.avif 864w, /media/dashboard-trades.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+          width="1760"
+          height="880"
+          alt="Six one-second candles over a line that traces 12,000 simulated trades"
+        />
+        <h3><a href="#replay">Pacing live updates</a></h3>
+        <p>The ticker changes once a second and the chart redraws once per screen refresh.</p>
+      </article>
+    </div>
     <article class="study" id="table">
       <h3>Linking the table to the chart</h3>
       <div class="narrative">
@@ -663,15 +738,6 @@
         </div>
       </div>
       <div class="proof">
-        <img
-          loading="lazy"
-          src="/media/dashboard-row-to-candle.avif"
-          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
-          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-          width="1760"
-          height="880"
-          alt="November 20 selected in the price table, with its candle highlighted on the chart"
-        />
         <figure class="clip-player">
           <video
             controls=""
@@ -748,14 +814,14 @@
           live trades, so I built a simulated feed that sends 2,000 trades a second for 6s.
         </p>
         <p class="words">
-          The line behind the candles in the picture has a dot for every trade. It's too busy to read,
-          so each candle sums up one second of trades.
+          But when I ran it, the price ticker changed too fast to read because trades were arriving
+          faster than the screen could refresh. I changed the chart to update at most once per refresh,
+          and the ticker to update once a second.
         </p>
         <p class="words">
-          The trades also arrive much faster than a screen can refresh, so I changed the chart to update
-          at most once per refresh. In my tests, that cut chart updates from 2,000 a second to about 60.
-          The chart still counted every trade and drew the same candles. Each trade waits about one
-          refresh to appear, which is too short to notice.
+          That cut chart updates from 2,000 a second to about 60. The chart still counted every trade
+          and drew the same candles. Each trade waits about one refresh to appear, which is too short to
+          notice.
         </p>
         <p class="words">
           You can run both versions in the demo. The exact numbers depend on your device.
@@ -778,15 +844,6 @@
         </div>
       </div>
       <div class="proof">
-        <img
-          loading="lazy"
-          src="/media/dashboard-trades.avif"
-          srcset="/media/dashboard-trades-small.avif 864w, /media/dashboard-trades.avif 1760w"
-          sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-          width="1760"
-          height="880"
-          alt="Six one-second candles over a line that traces 12,000 simulated trades"
-        />
         <figure class="clip-player">
           <video
             controls=""

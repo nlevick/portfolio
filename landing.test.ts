@@ -35,13 +35,13 @@ test('project and social links go to their published destinations', () => {
     'https://github.com/nlevick/osd-deckgl-prototype',
   ]);
   const storybook = 'https://nlevick.github.io/stock-dashboard/storybook/';
-  expect(destinations('#shared-ui a')).toEqual([
+  expect(destinations('#shared-ui .actions a')).toEqual([
     storybook,
     'https://github.com/nlevick/stock-dashboard#design-system',
     `${storybook}?path=/story/components-button--states`,
     `${storybook}?path=/story/patterns-datastatus--pending`,
   ]);
-  expect(destinations('#stock-dashboard a')).toEqual([
+  expect(destinations('#stock-dashboard .actions a')).toEqual([
     'https://nlevick.github.io/stock-dashboard/',
     'https://github.com/nlevick/stock-dashboard',
     'https://nlevick.github.io/stock-dashboard/',
@@ -69,6 +69,19 @@ test('Work presents three projects and their stories, starting with one inline w
   expect(workflow.controls && workflow.playsInline).toBe(true);
   expect(workflow.autoplay).toBe(false);
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
+});
+
+test('without scripts, every card links to a story that has a title and text', () => {
+  const stories = Array.from(
+    page.querySelectorAll<HTMLAnchorElement>('.card a'),
+    (link) => page.getElementById(link.hash.slice(1))
+  );
+  expect(stories).not.toHaveLength(0);
+  for (const story of stories) {
+    expect(story?.matches('.study')).toBe(true);
+    expect(story?.querySelector('h3')?.textContent?.trim()).toBeTruthy();
+    expect(story?.querySelector('.words')?.textContent?.trim()).toBeTruthy();
+  }
 });
 
 test('Process exposes one central problem and eight activities in reading order', () => {
