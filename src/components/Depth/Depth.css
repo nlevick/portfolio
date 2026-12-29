@@ -110,7 +110,9 @@
   visibility: hidden;
 }
 
-.waves img[data-late],
+[data-late] .waves img,
+[data-late]::before,
+section:has(+ [data-late])::before,
 .waves .glow[data-unlit] {
   opacity: 0 !important;
 }
@@ -156,6 +158,10 @@
 
 #process::before {
   bottom: calc(-20 * var(--wave-unit));
+}
+
+#process[data-target]::before {
+  bottom: -100vh;
 }
 
 #about::before {

@@ -3,6 +3,7 @@ import { clamp, ease } from '../../easing';
 const SLIDE = 14.5;
 const TEXT_RISE = 14;
 const LATE_FADE = 320;
+const FADE_IN = [{ opacity: 0 }, {}];
 const LIT = 0.6;
 const LINES = [
   '.opening .intro > *',
@@ -23,20 +24,28 @@ export function createArrival(section: HTMLElement) {
   const glows = section.querySelectorAll<HTMLElement>('.waves .glow');
   const lines = [...section.querySelectorAll<HTMLElement>(LINES)];
 
-  const holdLateWave = async (wave: HTMLImageElement) => {
-    wave.setAttribute('data-late', '');
-    await wave.decode().catch(() => {});
-    wave.removeAttribute('data-late');
-    if (wave.style.opacity !== '0')
-      wave.animate({ opacity: [0, 1] }, LATE_FADE);
+  const holdLateWaves = async (lateWaves: HTMLImageElement[]) => {
+    section.setAttribute('data-late', '');
+    await Promise.all(lateWaves.map((wave) => wave.decode().catch(() => {})));
+    section.removeAttribute('data-late');
+    for (const wave of waves) wave.animate(FADE_IN, LATE_FADE);
+    for (const level of [section.previousElementSibling, section])
+      level?.animate(FADE_IN, {
+        delay: LATE_FADE,
+        duration: LATE_FADE,
+        fill: 'backwards',
+        pseudoElement: '::before',
+      });
   };
 
   return (amount: number) => {
     const isPlaced = amount === 1;
+    const lateWaves = waves.filter(
+      (wave) => !isPlaced && !wave.style.willChange && !wave.complete
+    );
+    if (lateWaves.length) void holdLateWaves(lateWaves);
 
     for (const wave of waves) {
-      if (!isPlaced && !wave.style.willChange && !wave.complete)
-        void holdLateWave(wave);
       const distance =
         Number(wave.dataset.from) * SLIDE * (1 - settle(0, 0.85, amount));
       wave.style.willChange = isPlaced ? '' : 'transform, opacity';
