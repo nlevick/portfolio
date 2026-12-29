@@ -37,6 +37,19 @@ beforeEach(() => {
     );
 });
 
+function turnMotionOn() {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query !== '(prefers-reduced-motion: reduce)',
+    addEventListener() {},
+  }));
+  Element.prototype.animate = () =>
+    ({
+      addEventListener() {},
+      updatePlaybackRate() {},
+      play() {},
+    }) as unknown as Animation;
+}
+
 afterEach(() => {
   listeners.abort();
   vi.restoreAllMocks();
@@ -133,4 +146,16 @@ test('a header link goes from the story to its section, and Back returns to the 
   window.history.back();
   await vi.waitFor(expectClosedAtCard);
   expect(window.scrollY).toBe(CARD_SCROLL);
+});
+
+test('a story opens from its card when its border never loads', async () => {
+  turnMotionOn();
+  await startPage('#work');
+
+  find('.card a[href="#panning"]').click();
+  await vi.waitFor(() =>
+    expect(document.activeElement).toBe(find('.story-layer h3'))
+  );
+  expect(find('.story-layer').hidden).toBe(false);
+  expect(find('.story-layer .study').id).toBe('panning');
 });

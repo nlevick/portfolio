@@ -42,8 +42,9 @@ function jumpInsideWork(target: HTMLElement, block: ScrollLogicalPosition) {
   target.scrollIntoView({ block, behavior: 'instant' });
 }
 
-function isOffScreen(element: HTMLElement) {
-  const { top, bottom } = element.getBoundingClientRect();
+function isOffScreen(cardLink: HTMLElement) {
+  const card = cardLink.closest('.card')!;
+  const { top, bottom } = card.getBoundingClientRect();
   return bottom < 0 || top > window.innerHeight;
 }
 
@@ -64,7 +65,7 @@ function saveScroll() {
 export function initNavigation(
   requestSection: (hash: string) => void,
   startPassage: (hash: string, scroll?: number) => boolean,
-  showStory: (story: HTMLElement | undefined) => void
+  showStory: (story: HTMLElement | undefined, card?: HTMLElement) => void
 ) {
   let moveEnds = 0;
   let isReturning = false;
@@ -77,9 +78,9 @@ export function initNavigation(
     isReturning = isReturn;
   };
 
-  const showAddress = () => {
+  const showAddress = (cardLink?: HTMLElement | null) => {
     const story = findStory(window.location.hash);
-    showStory(story);
+    showStory(story, cardLink?.closest<HTMLElement>('.card') ?? undefined);
     // Chrome moves focus to the address's target after popstate and before the next frame.
     requestAnimationFrame(() =>
       story?.querySelector('h3')?.focus({ preventScroll: true })
@@ -126,7 +127,7 @@ export function initNavigation(
       const storyPlace: SavedPlace = { scroll, isFromCard: true };
       window.history.replaceState(cardPlace, '');
       window.history.pushState(storyPlace, '', link.hash);
-      showAddress();
+      showAddress(link);
     });
   }
 
@@ -139,8 +140,8 @@ export function initNavigation(
       const isInStory = !!findStory(window.location.hash);
       const isMoving = performance.now() < moveEnds;
       const shouldReplace = isInStory || (isMoving && !isReturning);
-      if (isInStory) showStory(undefined);
-      else if (!isMoving) {
+      showStory(undefined);
+      if (!isInStory && !isMoving) {
         const place: SavedPlace = { scroll: window.scrollY };
         window.history.replaceState(place, '');
       }
@@ -169,14 +170,14 @@ export function initNavigation(
     ({ state }: { state: SavedPlace | null }) => {
       isClosing = false;
       if (!state) jumpToStoryCard();
-      const story = showAddress();
+      const card = state?.cardHash ? findCard(state.cardHash) : undefined;
+      const story = showAddress(card);
       const hasPassage = startPassage('', state?.scroll ?? window.scrollY);
       startMove(!!state);
       if (!state) saveScroll();
       else if (!hasPassage) restoreScroll(state);
       if (story) return;
 
-      const card = state?.cardHash ? findCard(state.cardHash) : undefined;
       if (!card) {
         focusSection(window.location.hash);
         return;

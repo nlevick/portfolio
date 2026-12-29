@@ -17,9 +17,9 @@ const navigation =
   initNavigation(
     header.requestSection,
     (hash, scroll) => hero?.startPassage(hash, scroll) ?? false,
-    (story) => {
+    (story, card) => {
       panning?.pausePanning();
-      stories?.showStory(story);
+      stories?.showStory(story, card);
       hero?.resumeStars();
     }
   );

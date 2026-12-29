@@ -1,4 +1,9 @@
+import { createEntrance } from './story-entrance';
+
 const FADE_TIME = 320;
+const CARD_MARGIN = '50% 0px';
+
+type Border = { waves: HTMLElement; isReady: boolean };
 
 export function initStories(closeStory: () => void) {
   const root = document.documentElement;
@@ -10,17 +15,66 @@ export function initStories(closeStory: () => void) {
   if (!page || !layer || !scroller || !closeButton) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wideScreen = window.matchMedia('(width > 46rem)');
+  const borders = new Map<HTMLElement, Border>();
   const placeholder = document.createComment('open story');
   let shownStory: HTMLElement | undefined;
+  let border: Border | undefined;
   let fade: Animation | undefined;
+  let entrance: ReturnType<typeof createEntrance>;
+  let openSize = '';
   let isEdgePressed = false;
 
+  const measureWindow = () => `${window.innerWidth} ${window.innerHeight}`;
+
+  const showBorder = () => {
+    if (!shownStory || !border?.isReady) return;
+    layer.setAttribute('data-bordered', '');
+    if (!entrance && fade?.playState !== 'running')
+      layer.setAttribute('data-lit', '');
+  };
+
+  const loadBorder = (story: HTMLElement) => {
+    const loaded = borders.get(story);
+    const template = story.querySelector<HTMLTemplateElement>('.story-border');
+    if (loaded || !template || !wideScreen.matches) return loaded;
+
+    const [waves] = document.importNode(template.content, true)
+      .children as HTMLCollectionOf<HTMLElement>;
+    const pictures = Array.from(waves.querySelectorAll('img'));
+    const loading: Border = { waves, isReady: false };
+    borders.set(story, loading);
+    Promise.all(pictures.map((picture) => picture.decode())).then(
+      () => {
+        loading.isReady = true;
+        showBorder();
+      },
+      () => borders.delete(story)
+    );
+    return loading;
+  };
+
+  const endEntrance = () => {
+    entrance?.removeEntrance();
+    entrance = undefined;
+  };
+
   const emptyLayer = () => {
+    endEntrance();
+    border?.waves.remove();
+    border = undefined;
+    layer.removeAttribute('data-bordered');
     const story = scroller.querySelector('.study');
     if (story) placeholder.replaceWith(story);
     layer.hidden = true;
     fade?.cancel();
     fade = undefined;
+  };
+
+  const settleLayer = () => {
+    endEntrance();
+    if (shownStory) showBorder();
+    else emptyLayer();
   };
 
   const fillLayer = (story: HTMLElement) => {
@@ -37,8 +91,30 @@ export function initStories(closeStory: () => void) {
     );
     story.replaceWith(placeholder);
     scroller.append(story);
+    border = loadBorder(story);
+    if (border) scroller.before(border.waves);
     layer.hidden = false;
     scroller.scrollTop = 0;
+    openSize = measureWindow();
+  };
+
+  const shouldEnter = () =>
+    root.hasAttribute('data-dive') &&
+    !!border?.isReady &&
+    !fade &&
+    openSize === measureWindow();
+
+  const startEntrance = (card: HTMLElement) => {
+    if (!border) return;
+    entrance = createEntrance({
+      layer,
+      scroller,
+      waves: border.waves,
+      closeButton,
+      card,
+      isOpening: !!shownStory,
+      land: settleLayer,
+    });
   };
 
   const createFade = () => {
@@ -46,15 +122,15 @@ export function initStories(closeStory: () => void) {
       { opacity: [0, 1] },
       { duration: FADE_TIME, fill: 'both' }
     );
-    animation.addEventListener('finish', () => {
-      if (!shownStory) emptyLayer();
-    });
+    animation.addEventListener('finish', settleLayer);
     return animation;
   };
 
   const fadeLayer = () => {
     if (reducedMotion.matches) {
-      if (!shownStory) emptyLayer();
+      fade?.cancel();
+      fade = undefined;
+      settleLayer();
       return;
     }
     fade ??= createFade();
@@ -63,7 +139,7 @@ export function initStories(closeStory: () => void) {
   };
 
   const lockPage = (isLocked: boolean) => {
-    if (isLocked && !root.hasAttribute('data-story'))
+    if (isLocked && layer.hidden)
       root.style.setProperty(
         '--scrollbar',
         `${Math.max(0, window.innerWidth - root.clientWidth)}px`
@@ -73,15 +149,40 @@ export function initStories(closeStory: () => void) {
     layer.toggleAttribute('inert', !isLocked);
   };
 
-  const showStory = (story: HTMLElement | undefined) => {
-    if (story === shownStory) return;
+  const showStory = (story: HTMLElement | undefined, card?: HTMLElement) => {
+    const isLeavingCard = !story && !card && !!entrance && !fade;
+    if (story === shownStory && !isLeavingCard) return;
 
     shownStory = story;
+    layer.removeAttribute('data-lit');
     for (const video of document.querySelectorAll('video')) video.pause();
     lockPage(!!story);
     if (story) fillLayer(story);
-    fadeLayer();
+    if (entrance && !fade && (story || card)) entrance.turnEntrance(!!story);
+    else if (card && shouldEnter()) startEntrance(card);
+    else {
+      entrance?.holdEntrance();
+      fadeLayer();
+    }
+    showBorder();
   };
+
+  const cardObserver = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const { hash } = target as HTMLAnchorElement;
+        const story = document.getElementById(hash.slice(1));
+        if (isIntersecting && story) loadBorder(story);
+      }
+    },
+    { rootMargin: CARD_MARGIN }
+  );
+  for (const link of page.querySelectorAll('.card a'))
+    cardObserver.observe(link);
+
+  window.addEventListener('resize', () => {
+    if (entrance && openSize !== measureWindow()) settleLayer();
+  });
 
   closeButton.addEventListener('click', closeStory);
   scroller.addEventListener('pointerdown', ({ target }) => {
