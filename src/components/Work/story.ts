@@ -5,10 +5,9 @@ export function initStories(closeStory: () => void) {
   const page = document.querySelector('main');
   const layer = document.querySelector<HTMLElement>('.story-layer');
   const scroller = layer?.querySelector<HTMLElement>('.story-scroll');
-  const project = layer?.querySelector<HTMLElement>('.story-project');
   const closeButton = layer?.querySelector<HTMLButtonElement>('.story-close');
 
-  if (!page || !layer || !scroller || !project || !closeButton) return;
+  if (!page || !layer || !scroller || !closeButton) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const placeholder = document.createComment('open story');
@@ -17,7 +16,7 @@ export function initStories(closeStory: () => void) {
   let isEdgePressed = false;
 
   const emptyLayer = () => {
-    const story = scroller.firstElementChild;
+    const story = scroller.querySelector('.study');
     if (story) placeholder.replaceWith(story);
     layer.hidden = true;
     fade?.cancel();
@@ -28,8 +27,10 @@ export function initStories(closeStory: () => void) {
     if (scroller.contains(story)) return;
 
     emptyLayer();
-    project.textContent =
+    const projectName =
       story.closest('section')?.querySelector('h2')?.textContent ?? '';
+    for (const project of layer.querySelectorAll('.story-project'))
+      project.textContent = projectName;
     layer.setAttribute(
       'aria-label',
       story.querySelector('h3')?.textContent ?? ''

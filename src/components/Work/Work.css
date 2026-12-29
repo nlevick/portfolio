@@ -1,5 +1,6 @@
 :root {
   --media-width: 55rem;
+  --text-width: 40rem;
 }
 #work {
   grid-area: work;
@@ -130,8 +131,6 @@
   }
 }
 .study {
-  --text-width: 40rem;
-
   max-width: var(--media-width);
   margin-inline: auto;
   padding-block: var(--space-96) var(--space-48);
@@ -494,7 +493,7 @@
 }
 .story-layer {
   --story-width: min(80vw, var(--media-width));
-  --story-top: 8rem;
+  --story-top: 6.25rem;
   --fade-start: 3.875rem;
   --fade-end: 6.5rem;
 
@@ -539,9 +538,14 @@
   pointer-events: auto;
 }
 .story-project {
-  max-width: calc(50% - 10rem);
   font: var(--type-label);
-  text-wrap: balance;
+}
+.story-scroll > .story-project {
+  width: min(var(--story-width), var(--text-width));
+  margin: 0 auto var(--space-4);
+}
+.story-bar > .story-project {
+  display: none;
 }
 .story-close {
   margin-inline-start: auto;
@@ -554,11 +558,6 @@
     margin-block: var(--space-32) var(--space-24);
   }
 }
-@media (max-width: 46rem) and (orientation: landscape) {
-  .story-project {
-    display: none;
-  }
-}
 @media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
   .story-layer {
     --story-top: 10.75rem;
@@ -568,8 +567,10 @@
   .story-bar {
     top: 6.5rem;
   }
-  .story-project {
+  .story-scroll > .story-project {
+    display: none;
+  }
+  .story-bar > .story-project {
     display: block;
-    max-width: none;
   }
 }
