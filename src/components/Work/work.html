@@ -29,7 +29,8 @@
           <h2>Digital Pathology Viewer</h2>
           <p class="words">
             Pathologists use this viewer to compare tissue slides, outline areas, and discuss what
-            they find. I built the original frontend and have led it for nine years.
+            they find. With no design team, I designed and built the original frontend and have led it
+            for nine years.
           </p>
           <p class="words">
             It is part of HALO&nbsp;AP, an FDA 510(k)-cleared platform used at 100+ sites worldwide.
@@ -40,7 +41,7 @@
                 <use href="/icons/arrow-up-right.svg#icon"></use></svg
             ></a>
             <a href="https://indicalab.com/clinical-products/halo-ap-dx/" target="_blank" rel="noopener"
-              >HALO&nbsp;AP&nbsp;Dx<svg aria-hidden="true" viewBox="0 0 24 24">
+              >HALO&nbsp;AP<svg aria-hidden="true" viewBox="0 0 24 24">
                 <use href="/icons/arrow-up-right.svg#icon"></use></svg
             ></a>
           </div>
@@ -133,10 +134,10 @@
             sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
             width="1760"
             height="880"
-            alt="200,000 colored paths over a photograph, with one selected path in thick green"
+            alt="200,000 colored annotations over a sample photo, with one selected annotation in thick green"
           />
           <h3><a href="#deckgl">Drawing 200,000 annotations</a></h3>
-          <p>My GPU prototype showed a sister team how to avoid a rewrite.</p>
+          <p>A sister team chose my GPU approach to avoid rewriting their viewer.</p>
         </article>
       </div>
       <article class="study" id="panning">
@@ -151,7 +152,7 @@
           aria-describedby="comparison-description"
         >
           <div id="comparison-description" class="comparison-description">
-            Two ways to pan the same slide. For click and drag, hold the left mouse button while
+            Two ways to pan the same slide. For hold and drag, hold the left mouse button while
             moving the mouse. For drag-free panning, tap Space to start, move the mouse with all
             buttons released, then tap Space again to restore the previous tool.
           </div>
@@ -240,6 +241,10 @@
           After launch, I matched the panning speed to the zoom level. Pathologists had different
           ideas about the best speed, so I added a setting with three choices.
         </p>
+        <p class="words">
+          Pathologists have embraced drag-free panning, and the strain hasn't come up again in many
+          releases since.
+        </p>
       </article>
       <article class="study" id="deckgl">
         <h3 tabindex="-1">Drawing 200,000 annotations</h3>
@@ -255,7 +260,7 @@
             sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
             width="1760"
             height="880"
-            alt="200,000 colored paths over a photograph, with one selected path in thick green"
+            alt="200,000 colored annotations over a sample photo, with one selected annotation in thick green"
           />
           <figcaption>200,000 synthetic annotations over a sample photo.</figcaption>
         </figure>
@@ -263,8 +268,10 @@
           I built a prototype that draws 200,000 synthetic annotations on the GPU with deck.gl.
         </p>
         <p class="words">
-          A sister team chose this approach because my prototype showed they could draw hundreds of
-          thousands of annotations and move to deck.gl gradually without rewriting their viewer.
+          A sister team was considering an overhaul of their viewer to support this many annotations.
+          But when it became too much change for their deadline with downstream consequences for the
+          other products, they chose my prototype's approach, using deck.gl for the annotations while
+          leaving the rest of the viewer alone.
         </p>
         <div class="actions">
           <a href="https://nlevick.github.io/osd-deckgl-prototype/" target="_blank" rel="noopener"
@@ -317,9 +324,9 @@
       <div class="intro">
         <h2>Shared UI</h2>
         <p class="words">
-          I built this small public design system for my stock dashboard. It sets the colors, text
-          sizes, and button states for the dark and light themes. Its Storybook explains when to use
-          each control.
+          I designed and built this small public design system for my stock dashboard. It sets the
+          colors, text sizes, and button states for the dark and light themes. Its Storybook explains
+          when to use each control.
         </p>
         <div class="actions">
           <a
@@ -364,7 +371,7 @@
           alt="Symbol list, chart controls, theme buttons, and price table, in a mix of dark and light"
         />
         <h3><a href="#button">A single button</a></h3>
-        <p>One component keeps every dashboard button consistent.</p>
+        <p>Hover looked almost like selected, so I gave each its own look.</p>
       </article>
       <article class="card">
         <img
@@ -377,7 +384,7 @@
           alt="Before, the word &quot;Loading&quot; with no button. After, &quot;Loading&quot; above a Retry button with a spinner and a focus ring"
         />
         <h3><a href="#retry">Steady retry button</a></h3>
-        <p>The text and button hold their place while prices load.</p>
+        <p>Retry stays in place and keeps keyboard focus while prices load.</p>
       </article>
     </div>
     <article class="study" id="button">
@@ -402,8 +409,9 @@
         <figcaption>Before and after, with SPY selected and the mouse over IBIT.</figcaption>
       </figure>
       <p class="words">
-        Now every button uses the same shared component and the same hover color. The selected button
-        has a stronger fill and edge. On touch screens, buttons are at least 44px wide and tall.
+        I moved every button to one shared component that sets its hover, pressed, selected, and
+        loading states. The selected button now has a stronger fill and edge to distinguish it from
+        hover. On touch screens, buttons are at least 44px wide and tall for room to tap.
       </p>
       <figure>
         <img
@@ -577,9 +585,9 @@
         </div>
       </div>
       <p class="words">
-        Now the text and button hold their place, and the button shows a spinner while prices load.
-        The spinner is built into the shared button, so any button can use it. If loading fails again,
-        focus stays on Retry. When the prices arrive, keyboard focus moves to the chart.
+        I kept the text and button in place and added a spinner while prices load. The spinner is
+        built into the shared button, so any button can use it. If loading fails again, focus stays on
+        Retry. When the prices arrive, keyboard focus moves to the chart.
       </p>
       <div class="actions">
         <a
@@ -629,9 +637,8 @@
       <div class="intro">
         <h2>Stock Dashboard</h2>
         <p class="words">
-          I started this project to try a stock price API and build a simple chart with React and D3. It
-          grew to include a replay that tests how often the chart needs to update, and a price table
-          linked to the chart.
+          I built a stock price chart with React and D3 to try a price API. Then I added a replay that
+          tests how often the chart needs to update, and linked a price table to the chart.
         </p>
         <div class="actions">
           <a
@@ -675,7 +682,7 @@
           alt="Six one-second candles over a line that traces 12,000 simulated trades"
         />
         <h3><a href="#replay">Paced live updates</a></h3>
-        <p>The ticker changes once a second and the chart redraws once per screen refresh.</p>
+        <p>The price changed too fast to read, so I slowed it to once a second.</p>
       </article>
       <article class="card">
         <img
@@ -688,7 +695,7 @@
           alt="November 20 selected in the price table, with its candle highlighted on the chart"
         />
         <h3><a href="#table">Linking the table to the chart</a></h3>
-        <p>A selected day carries across dashboard views.</p>
+        <p>Select a day in the table, and the chart marks it.</p>
       </article>
     </div>
     <article class="study" id="replay">
@@ -698,11 +705,11 @@
       </p>
       <p class="words">
         I wanted to see how its chart would handle live trades, so I built a simulated feed that sends
-        2,000 trades a second for 6s.
+        2,000 trades a second for six seconds.
       </p>
       <p class="words">
-        But when I ran it, the price ticker changed too fast to read because trades were arriving
-        faster than the screen could refresh.
+        But when I ran it, the price ticker changed too fast to read. Trades were also arriving faster
+        than the screen could refresh.
       </p>
       <figure class="clip-player">
         <video
@@ -715,7 +722,7 @@
           height="720"
           poster="/media/dashboard-replay-poster.webp"
           src="/media/dashboard-replay.webm"
-          aria-label="The same trades replay twice. The first run ends at 12,000 React commits, the second ends at 361, and all six candles match."
+          aria-label="The same trades replay twice. The first run updates the chart 12,000 times, the second 361 times, and all six candles match."
         ></video>
         <div class="clip-controls">
           <button
@@ -776,8 +783,8 @@
       </p>
       <p class="words">
         That cut chart updates from 2,000 a second to about 60. The chart still counted every trade
-        and drew the same candles. Each trade waits about one refresh to appear, which is too short to
-        notice.
+        and drew the same candles. Nearly every trade appears within about one refresh, which is too
+        short to notice.
       </p>
       <p class="words">
         You can run both versions in the replay. The exact numbers depend on your device.
@@ -896,7 +903,7 @@
         </div>
         <div class="clip-status" role="status"></div>
         <figcaption>
-          The two busiest days are also the two biggest one-day drops, with SPY sorted by volume.
+          Sorted by volume, SPY's two busiest days are also its two biggest one-day drops.
         </figcaption>
       </figure>
       <p class="words">
