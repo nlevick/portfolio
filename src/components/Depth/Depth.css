@@ -5,8 +5,8 @@
 
 .waves,
 #work::before,
-#market::before,
-#replay::before,
+#shared-ui::before,
+#stock-dashboard::before,
 #process::before,
 #about::before {
   position: absolute;
@@ -52,8 +52,8 @@
   content: '';
 }
 
-#market::before,
-#replay::before,
+#shared-ui::before,
+#stock-dashboard::before,
 #process::before {
   z-index: -2;
   inset-block: calc(var(--level-start) * var(--wave-unit)) 0;
@@ -63,8 +63,8 @@
 
 #work,
 .arrival > section,
-#market,
-#replay,
+#shared-ui,
+#stock-dashboard,
 #process,
 #about {
   position: relative;
@@ -110,7 +110,9 @@
   visibility: hidden;
 }
 
-.waves img[data-late],
+[data-late] .waves img,
+[data-late]::before,
+section:has(+ [data-late])::before,
 .waves .glow[data-unlit] {
   opacity: 0 !important;
 }
@@ -128,17 +130,17 @@
   padding-top: var(--wave-room);
 }
 
-#market {
+#shared-ui {
   --level-start: 50;
 
   margin-top: calc(260 * var(--wave-unit));
 }
 
-#stock-dashboard {
+#shared-ui > .opening {
   padding-top: max(var(--space-96), 115 * var(--wave-unit));
 }
 
-#replay {
+#stock-dashboard {
   --level-start: -420;
   --level-fill: var(--bg-deep);
 
@@ -156,6 +158,10 @@
 
 #process::before {
   bottom: calc(-20 * var(--wave-unit));
+}
+
+#process[data-target]::before {
+  bottom: -100vh;
 }
 
 #about::before {
@@ -183,37 +189,37 @@
   --width: 1563;
 }
 
-.market-far {
+.shared-ui-far {
   --x: -260;
   --y: -660;
   --width: 1166;
 }
 
-.market-back {
+.shared-ui-back {
   --x: -260;
   --y: -860;
   --width: 1620;
 }
 
-.market-front {
+.shared-ui-front {
   --x: -260;
   --y: -740;
   --width: 1620;
 }
 
-.replay-back {
+.dashboard-back {
   --x: -260;
   --y: -416;
   --width: 1620;
 }
 
-.replay-front {
+.dashboard-front {
   --x: -260;
   --y: -706;
   --width: 1620;
 }
 
-.replay-glow {
+.dashboard-glow {
   --x: -260;
   --y: -365;
   --width: 1620;
@@ -283,20 +289,23 @@
     --wave-room: calc(195 * var(--wave-unit));
   }
 
-  #market {
+  #shared-ui {
     --level-start: 165;
 
     margin-top: calc(10 * var(--wave-unit));
   }
 
-  #stock-dashboard {
+  #shared-ui > .opening {
     padding-top: calc(165 * var(--wave-unit));
   }
 
-  #replay {
+  #stock-dashboard {
     --level-start: 0;
 
     margin-top: 0;
+  }
+
+  #stock-dashboard > .opening {
     padding-top: calc(185 * var(--wave-unit));
   }
 
@@ -323,17 +332,23 @@
     --y: -68;
   }
 
-  .phone-market {
+  .phone-shared-ui {
     --y: -52;
   }
 
-  .phone-replay,
+  .phone-dashboard,
   .phone-about {
     --y: -120;
   }
 
   .phone-process {
     --y: -100;
+  }
+}
+
+@media (width > 1200px) {
+  #pathology-viewer {
+    padding-top: calc(var(--wave-room) - var(--space-48));
   }
 }
 
@@ -349,28 +364,6 @@
   #about {
     scroll-margin-top: min(0px, var(--space-48) - var(--wave-room));
   }
-}
-
-.about {
-  grid-area: about;
-  display: grid;
-  min-height: var(--section-min-height);
-  grid-template-rows: 1fr auto;
-  row-gap: var(--space-48);
-  padding-block: var(--space-48) var(--footer-fade-overhang);
-}
-.about .content {
-  width: min(86%, 62ch);
-  margin: 0 auto auto;
-  font: var(--type-body);
-}
-#about-title {
-  color: var(--text-primary);
-  font: var(--type-title);
-}
-.copyright {
-  text-align: center;
-  font: var(--type-summary);
 }
 
 @media (prefers-reduced-motion: no-preference) {

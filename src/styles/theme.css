@@ -4,6 +4,7 @@
 @import '../components/Hero/Hero.css';
 @import '../components/Work/Work.css';
 @import '../components/Process/Process.css';
+@import '../components/About/About.css';
 @import '../components/Depth/Depth.css';
 @import '../components/Footer/Footer.css';
 
@@ -81,12 +82,15 @@
   --glow-falloff: var(--coral-600);
 
   --font: Inter, 'Inter Fallback', system-ui, sans-serif;
-  --font-title: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
-  --type-result: 600 clamp(3.0625rem, 1.998rem + 4.366vw, 5rem)/1 var(--font);
-  --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05 var(--font-title);
+  --font-title:
+    'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
+  --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05
+    var(--font-title);
   --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
-  --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1 var(--font-title);
+  --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1
+    var(--font-title);
   --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
+  --type-project: 400 1.25rem/1.5 var(--font);
   --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
   --type-summary: 400 1rem/1.5 var(--font);
   --type-label: 500 1rem/1.4 var(--font);
@@ -100,8 +104,6 @@
   --space-48: 3rem;
   --space-64: 4rem;
   --space-96: 6rem;
-  --space-192: 12rem;
-  --space-384: 24rem;
 
   --corner-key: 0.25rem;
   --corner-control: 0.625rem;
@@ -111,27 +113,28 @@
   --motion-press: 60ms;
   --motion-hover: 180ms;
   --motion-slide: 320ms;
-  --motion-leave: 420ms;
-  --motion-arrive: 1400ms;
   --motion-glow: 900ms;
 
-  --shadow-rest: 0 1px 2px color-mix(in srgb, var(--shadow) 60%, transparent),
-    0 10px 22px -6px color-mix(in srgb, var(--shadow) 80%, transparent), inset 0 0 0 transparent;
-  --shadow-hover: 0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent),
-    0 16px 28px -7px color-mix(in srgb, var(--shadow) 85%, transparent), inset 0 0 0 transparent;
-  --shadow-pressed: 0 0 0 transparent, 0 0 0 transparent,
+  --shadow-rest:
+    0 1px 2px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 10px 22px -6px color-mix(in srgb, var(--shadow) 80%, transparent),
+    inset 0 0 0 transparent;
+  --shadow-hover:
+    0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent),
+    0 16px 28px -7px color-mix(in srgb, var(--shadow) 85%, transparent),
+    inset 0 0 0 transparent;
+  --shadow-pressed:
+    0 0 0 transparent, 0 0 0 transparent,
     inset 0 2px 8px color-mix(in srgb, var(--shadow) 80%, transparent);
   --focus-band: 0 0 0 7px var(--bg-deep);
 
   --edge-fade:
-    black,
-    color-mix(in srgb, black 94%, transparent) 15%,
+    black, color-mix(in srgb, black 94%, transparent) 15%,
     color-mix(in srgb, black 80%, transparent) 30%,
     color-mix(in srgb, black 60%, transparent) 45%,
     color-mix(in srgb, black 38%, transparent) 60%,
     color-mix(in srgb, black 19%, transparent) 75%,
-    color-mix(in srgb, black 6%, transparent) 89%,
-    transparent;
+    color-mix(in srgb, black 6%, transparent) 89%, transparent;
   --card-edge: color-mix(in srgb, var(--gray-400) 14%, transparent);
   --control-size: 2.75rem;
 
@@ -139,19 +142,28 @@
   --edge-gutter: clamp(0.875rem, 3vw, 3rem);
   --footer-height: calc(4.75rem + env(safe-area-inset-bottom));
   --footer-fade-overhang: 2.5rem;
-  --section-min-height: calc(100svh - var(--header-height) - var(--footer-height));
+  --section-min-height: calc(
+    100svh - var(--header-height) - var(--footer-height)
+  );
 
   color: var(--text-secondary);
   font-family: var(--font);
-  scroll-padding-block: var(--header-height) calc(var(--footer-height) + var(--footer-fade-overhang));
+  scroll-padding-block: var(--header-height)
+    calc(var(--footer-height) + var(--footer-fade-overhang));
   scroll-behavior: smooth;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body, h1, h2, h3, h4, p {
+body,
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 

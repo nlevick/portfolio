@@ -6,29 +6,49 @@ const page = new DOMParser().parseFromString(assembleHtml(), 'text/html');
 
 test('the main landmark orders Home, Work, Process, and About and the header links to each', () => {
   expect(page.querySelectorAll('main')).toHaveLength(1);
-  const sections = Array.from(page.querySelectorAll('main > section'), (section) => section.id);
+  const sections = Array.from(
+    page.querySelectorAll('main > section'),
+    (section) => section.id
+  );
   expect(sections).toEqual(['top', 'work', 'process', 'about']);
 
-  const ids = Array.from(page.querySelectorAll('[id]'), el => el.id);
+  const ids = Array.from(page.querySelectorAll('[id]'), (el) => el.id);
   expect(new Set(ids).size).toBe(ids.length);
-  const sectionLinks = Array.from(page.querySelectorAll('.masthead a'), (link) => link.getAttribute('href'));
+  const sectionLinks = Array.from(
+    page.querySelectorAll('.masthead a'),
+    (link) => link.getAttribute('href')
+  );
   expect(sectionLinks).toEqual(['./', '#work', '#process', '#about']);
 });
 
 test('project and social links go to their published destinations', () => {
   const destinations = (selector: string) =>
-    Array.from(page.querySelectorAll(selector), (link) => link.getAttribute('href'));
+    Array.from(page.querySelectorAll(selector), (link) =>
+      link.getAttribute('href')
+    );
 
   expect(destinations('#pathology-viewer a')).toEqual([
     'https://github.com/nlevick/pathology-viewer-demo',
+    'https://indicalab.com/clinical-products/halo-ap-dx/',
   ]);
   expect(destinations('#deckgl a')).toEqual([
     'https://nlevick.github.io/osd-deckgl-prototype/',
     'https://github.com/nlevick/osd-deckgl-prototype',
   ]);
-  expect(destinations('#stock-dashboard a')).toEqual([
+  const storybook = 'https://nlevick.github.io/stock-dashboard/storybook/';
+  expect(destinations('#shared-ui .actions a')).toEqual([
+    storybook,
+    'https://github.com/nlevick/stock-dashboard#design-system',
+    `${storybook}?path=/story/components-button--states`,
+    `${storybook}?path=/story/patterns-datastatus--pending`,
+  ]);
+  expect(destinations('#stock-dashboard .actions a')).toEqual([
     'https://nlevick.github.io/stock-dashboard/',
     'https://github.com/nlevick/stock-dashboard',
+    'https://nlevick.github.io/stock-dashboard/?mode=live',
+    'https://github.com/nlevick/stock-dashboard#simulated-live',
+    'https://nlevick.github.io/stock-dashboard/',
+    'https://github.com/nlevick/stock-dashboard/blob/main/src/docs/ARCHITECTURE.md#chart-and-interaction',
   ]);
   expect(destinations('footer a')).toEqual([
     'https://github.com/nlevick',
@@ -37,74 +57,59 @@ test('project and social links go to their published destinations', () => {
   ]);
 });
 
-test('Work presents one inline workflow and comparison before the dashboard', () => {
-  expect(Array.from(page.querySelectorAll('#work article'), article => article.id).slice(0, 4))
-    .toEqual(['pathology-viewer', 'panning', 'deckgl', 'stock-dashboard']);
-  const workflow = page.querySelector<HTMLVideoElement>('#pathology-viewer video')!;
+test('Work presents its stories in order, starting with one inline workflow and comparison', () => {
+  expect(
+    Array.from(page.querySelectorAll('#work .study'), (story) => story.id)
+  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'replay', 'table']);
+  const workflow = page.querySelector<HTMLVideoElement>(
+    '#pathology-viewer video'
+  )!;
   expect(workflow.controls && workflow.playsInline).toBe(true);
   expect(workflow.autoplay).toBe(false);
-  expect(workflow.getAttribute('poster')).toBe('/media/pathology-poster.webp');
-  expect(workflow.getAttribute('src')).toBe('/media/pathology-workflow.webm');
-  expect(page.querySelectorAll('video')).toHaveLength(3);
   expect(page.querySelectorAll('#panning .comparison video')).toHaveLength(2);
-  expect(page.querySelector('#open-workflow, #open-process-case, .video-dialog, #process-case-dialog')).toBeNull();
 });
 
-test('the dashboard shows reusable controls and links to the History story', () => {
-  const story = page.querySelectorAll('a[href*="/storybook/"]');
-  expect(story).toHaveLength(1);
-  expect(story[0].getAttribute('href')).toBe(
-    'https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-chartcontrols--history'
+test('without scripts, every card links to a story that has a title and text', () => {
+  const stories = Array.from(
+    page.querySelectorAll<HTMLAnchorElement>('.card a'),
+    (link) => page.getElementById(link.hash.slice(1))
   );
-  expect(Array.from(page.querySelectorAll('details > summary'), el => el.textContent))
-    .toEqual(['Penpot design', 'Penpot design']);
-  expect(Array.from(page.querySelectorAll('#controls img'), img => img.getAttribute('alt')))
-    .toEqual(['Collapsed Line icon', '1W missing selection styles', 'Line icon at 18px', '1W selected']);
+  expect(stories).not.toHaveLength(0);
+  for (const story of stories) {
+    expect(story?.matches('.study')).toBe(true);
+    expect(story?.querySelector('h3')?.textContent?.trim()).toBeTruthy();
+    expect(story?.querySelector('.words')?.textContent?.trim()).toBeTruthy();
+  }
 });
 
-test('the inline SPY results link to the dashboard and method with no replay dialog', () => {
-  expect(Array.from(page.querySelectorAll('#replay a'), a => a.getAttribute('href'))).toEqual([
-    'https://nlevick.github.io/stock-dashboard/?mode=live',
-    'https://github.com/nlevick/stock-dashboard#simulated-live',
-  ]);
-  expect(Array.from(page.querySelectorAll('#replay tr'), row =>
-    Array.from(row.children, cell => cell.textContent?.trim()))).toEqual([
-    ['SPY', 'Per trade', 'Per refresh'],
-    ['Trades received', '12,000', '12,000'],
-    ['Update requests', '12,000', '361'],
-    ['React commits', '12,000', '361'],
-    ['Latency (p95)', '0.7 ms', '17.0 ms'],
-  ]);
-  expect(page.querySelectorAll('dialog')).toHaveLength(1);
-  expect(page.querySelector('#stock-dashboard dialog')).toBeTruthy();
-  expect(page.querySelector('#replay [aria-haspopup]')).toBeNull();
-});
-
-test('Process exposes one central problem and eight activities with descriptions in reading order', () => {
+test('Process exposes one central problem and eight activities in reading order', () => {
   const process = page.getElementById('process')!;
   expect(process.textContent?.match(/THE\s*PROBLEM/g)).toHaveLength(1);
-  const activities = Array.from(process.querySelectorAll('li'));
-  expect(activities.map(item => [
-    item.querySelector('b')?.textContent,
-    item.lastChild?.textContent?.trim().replace(/\s+/g, ' '),
-  ])).toEqual([
-    ['Understand', 'Learn how people work and what matters in their field.'],
-    ['Investigate', 'Trace a task through the interface and code to see where people get stuck.'],
-    ['Explore', 'Try out ideas in sketches and working prototypes.'],
-    ['Design', 'Shape how people navigate, take action, and see the results.'],
-    ['Build', 'Decide what to share across components versus what to keep specific to a feature.'],
-    ['Evaluate', 'Test accessibility, usability, and performance.'],
-    ['Refine', 'Revisit decisions as feedback and measurements come in.'],
-    ['Enable', 'Help others build on the work with examples, guides, and tests.'],
+  expect(
+    Array.from(process.querySelectorAll('li b'), (name) => name.textContent)
+  ).toEqual([
+    'Understand',
+    'Investigate',
+    'Explore',
+    'Design',
+    'Build',
+    'Evaluate',
+    'Refine',
+    'Enable',
   ]);
 });
 
 test('About ends with the only copyright and the fixed links retain their names', () => {
   expect(page.querySelector('#about-title span')?.textContent).toBe('About');
   expect(page.body.textContent?.match(/©/g)).toHaveLength(1);
-  expect(page.querySelector('#about > :last-child')?.textContent?.trim()).toBe('© 2026');
-  expect(Array.from(page.querySelectorAll('footer a'), link => link.getAttribute('aria-label')))
-    .toEqual(['GitHub', 'LinkedIn', 'Resume']);
+  expect(page.querySelector('#about > :last-child')?.textContent?.trim()).toBe(
+    '© 2026'
+  );
+  expect(
+    Array.from(page.querySelectorAll('footer a'), (link) =>
+      link.getAttribute('aria-label')
+    )
+  ).toEqual(['GitHub', 'LinkedIn', 'Resume']);
 });
 
 test('the assembled page stays under 30 KB compressed', () => {

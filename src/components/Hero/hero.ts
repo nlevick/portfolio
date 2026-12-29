@@ -1,6 +1,12 @@
+import { clamp } from '../../easing';
 import { createArrival } from '../Depth/depth';
 import type { Place } from '../Header/header';
-import { clamp, createPassage, measureRise, type Passage, type PassageView } from './passage';
+import {
+  createPassage,
+  measureRise,
+  type Passage,
+  type PassageView,
+} from './passage';
 import { createStars, measureStage, type SceneName } from './stars';
 
 const FRAME_LENGTH = 30;
@@ -11,7 +17,8 @@ const RISE_ORIGIN = '62% 60%';
 const RISE_CATCH_UP_TIME = 40;
 const NAME_FOCUS = [0.564, 0.494];
 // --reach in Hero.css uses the same query, so the page keeps its height when the dive turns on.
-const DIVE = '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
+const DIVE =
+  '(width > 46rem) and (height >= 500px) and (prefers-reduced-motion: no-preference)';
 const AT_REST: PassageView = {
   travel: 0,
   nameSize: 1,
@@ -37,8 +44,19 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const identity = hero?.querySelector<HTMLElement>('.hero-identity');
   const toggle = hero?.querySelector<HTMLButtonElement>('.stars-toggle');
 
-  if (!page || !hero || !work || !arrival || !firstProject || !sky || !canvas || !layers
-      || !identity || !toggle) return;
+  if (
+    !page ||
+    !hero ||
+    !work ||
+    !arrival ||
+    !firstProject ||
+    !sky ||
+    !canvas ||
+    !layers ||
+    !identity ||
+    !toggle
+  )
+    return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dive = window.matchMedia(DIVE);
@@ -67,19 +85,31 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const measureRiseGoal = () => clamp(window.scrollY, 0, work.offsetTop);
 
   const isTraveling = () =>
-    passage ? !passage.isSettled(measureScroll()) : risen !== undefined && risen !== measureRiseGoal();
+    passage
+      ? !passage.isSettled(measureScroll())
+      : risen !== undefined && risen !== measureRiseGoal();
 
   const readMotion = () => {
     const travel = passage?.readView().travel ?? 0;
-    if (!risen) return { travel, lift: 0, part: 0 };
+    const isOnTrip = passage?.isOnTrip() ?? false;
+    if (!risen) return { travel, lift: 0, part: 0, isOnTrip };
 
     const overflow = Math.max(0, hero.clientHeight - window.innerHeight);
-    return { travel, lift: Math.max(0, risen - overflow), part: risen / work.offsetTop };
+    return {
+      travel,
+      lift: Math.max(0, risen - overflow),
+      part: risen / work.offsetTop,
+      isOnTrip,
+    };
   };
 
   const shouldRun = () =>
-    (!!passage || risen !== undefined) && !document.hidden
-    && (isTraveling() || (!isCovered() && (stars ? !isPaused || speed > 0 : canStart)));
+    (!!passage || risen !== undefined) &&
+    !document.hidden &&
+    (isTraveling() ||
+      (!isCovered() &&
+        !page.hasAttribute('inert') &&
+        (stars ? !isPaused || speed > 0 : canStart)));
 
   const scheduleFrame = () => {
     if (!frame && shouldRun()) frame = requestAnimationFrame(advance);
@@ -87,7 +117,9 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const showView = (view: PassageView) => {
     layers.forEach((layer, index) => {
-      layer.style.scale = view.travel ? String(Math.exp(view.travel * LAYER_SPEEDS[index])) : '';
+      layer.style.scale = view.travel
+        ? String(Math.exp(view.travel * LAYER_SPEEDS[index]))
+        : '';
     });
     identity.style.scale = view.travel ? String(view.nameSize) : '';
     identity.style.opacity = String(view.nameOpacity);
@@ -126,7 +158,10 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const followScroll = (step: number) => {
     const goal = measureRiseGoal();
     const gap = goal - (risen ?? goal);
-    risen = Math.abs(gap) < 0.5 ? goal : goal - gap * Math.exp((-step * 1000) / RISE_CATCH_UP_TIME);
+    risen =
+      Math.abs(gap) < 0.5
+        ? goal
+        : goal - gap * Math.exp((-step * 1000) / RISE_CATCH_UP_TIME);
     showRise();
   };
 
@@ -150,14 +185,18 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
       const step = Math.min(0.1, (now - lastFrame) / 1000);
       const change = step * SPEED_CHANGE;
       lastFrame = now;
-      speed = isPaused || !stars ? Math.max(0, speed - change) : Math.min(1, speed + change);
+      speed =
+        isPaused || !stars
+          ? Math.max(0, speed - change)
+          : Math.min(1, speed + change);
       time += step * speed;
 
       if (passage && canTravel) {
         passage.stepPassage(now, step, measureScroll());
         showPassage(passage);
       } else if (canTravel) followScroll(step);
-      if (!isCovered()) stars?.drawStars(time, readMotion());
+      if (!isCovered() && !passage?.isArriving())
+        stars?.drawStars(time, readMotion());
     }
     scheduleFrame();
   };
@@ -172,9 +211,11 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
     const { clientWidth: width, clientHeight: height } = hero;
     const [x, y] = measureStage(scene, width, height).focus;
-    for (const layer of layers) layer.style.transformOrigin = passage ? `${x}px ${y}px` : RISE_ORIGIN;
+    for (const layer of layers)
+      layer.style.transformOrigin = passage ? `${x}px ${y}px` : RISE_ORIGIN;
     identity.style.transformOrigin = `${NAME_FOCUS[0] * width - identity.offsetLeft}px ${
-      NAME_FOCUS[1] * height - identity.offsetTop}px`;
+      NAME_FOCUS[1] * height - identity.offsetTop
+    }px`;
   };
 
   const showStars = () => {
@@ -188,7 +229,8 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   const fitStars = () => {
     if (reducedMotion.matches) return;
 
-    const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ?? 'desktop') as SceneName;
+    const nextScene = (/stars-(phone|wide)/.exec(sky.currentSrc)?.[1] ??
+      'desktop') as SceneName;
     if (scene !== nextScene) stars = undefined;
     scene = nextScene;
     placeOrigins();
@@ -206,13 +248,17 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const checkCover = () => {
     if (!passage) {
-      hero.toggleAttribute('data-covered', work.getBoundingClientRect().top < -0.3 * hero.clientHeight);
+      hero.toggleAttribute(
+        'data-covered',
+        work.getBoundingClientRect().top < -0.3 * hero.clientHeight
+      );
     }
     resumeStars();
   };
 
   const chooseMotion = () => {
     root.toggleAttribute('data-dive', dive.matches);
+    passage?.landTrip();
     measureDive();
     passage = dive.matches ? createPassage(measureScroll()) : undefined;
     risen = passage || reducedMotion.matches ? undefined : measureRiseGoal();
@@ -234,7 +280,12 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
   });
 
   work.addEventListener('focusin', ({ target }) => {
-    if (target !== work && work.hasAttribute('data-away') && firstProject.contains(target as Node)) {
+    if (
+      target !== work &&
+      work.hasAttribute('data-away') &&
+      measureScroll() < 1 &&
+      firstProject.contains(target as Node)
+    ) {
       work.scrollIntoView();
     }
   });
@@ -268,7 +319,9 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
       endTrip(passage);
       resumeStars();
       if (arrived < 0.5 || to >= 0.5) return false;
-      passage.startTrip(now, 'home', to, () => window.scrollTo({ top: scroll, behavior: 'instant' }));
+      passage.startTrip(now, 'home', to, () =>
+        window.scrollTo({ top: scroll, behavior: 'instant' })
+      );
     } else {
       const section = document.querySelector<HTMLElement>(hash);
       if (!section || arrived >= 0.5) return false;
@@ -283,5 +336,5 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     return true;
   };
 
-  return { startPassage, startStars };
+  return { startPassage, startStars, resumeStars };
 }

@@ -20,7 +20,9 @@ export default defineConfig({
       },
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
-          const path = request.url?.split('?')[0].replace(server.config.base, '');
+          const path = request.url
+            ?.split('?')[0]
+            .replace(server.config.base, '');
           const svg = readPublicSvgs().find(([fileName]) => fileName === path);
           if (!svg) return next();
           response.setHeader('Content-Type', 'image/svg+xml');

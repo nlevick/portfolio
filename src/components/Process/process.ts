@@ -2,14 +2,17 @@ export function initProcess() {
   const wide = document.querySelector<SVGSVGElement>('.hub .wide');
   if (!wide) return;
 
-  const connectors = Array.from(wide.querySelectorAll('.connector'), group => {
-    const path = group.querySelector('path')!;
-    const dots = group.querySelectorAll('circle');
-    const side = Number(dots[0].getAttribute('cx')) > 250 ? 1 : -1;
-    const row = Number(dots[0].getAttribute('cy')) / 440;
-    const end = path.getAttribute('d')!.split(' ').slice(-4).join(' ');
-    return { path, dots, side, row, end };
-  });
+  const connectors = Array.from(
+    wide.querySelectorAll('.connector'),
+    (group) => {
+      const path = group.querySelector('path')!;
+      const dots = group.querySelectorAll('circle');
+      const side = Number(dots[0].getAttribute('cx')) > 250 ? 1 : -1;
+      const row = Number(dots[0].getAttribute('cy')) / 440;
+      const end = path.getAttribute('d')!.split(' ').slice(-4).join(' ');
+      return { path, dots, side, row, end };
+    }
+  );
 
   new ResizeObserver(([{ contentRect }]) => {
     const { width, height } = contentRect;

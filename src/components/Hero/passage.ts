@@ -1,3 +1,4 @@
+import { clamp, ease } from '../../easing';
 import type { Place } from '../Header/header';
 
 const DARK = 0.55;
@@ -23,13 +24,6 @@ type Trip = {
   land: () => void;
 };
 
-export const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
-
-export const ease = (from: number, to: number, value: number) => {
-  const part = clamp((value - from) / (to - from));
-  return part * part * (3 - 2 * part);
-};
-
 export const measureRise = (part: number) => ({
   nameOpacity: 1 - ease(0.25, 1, part / RISE_NAME_GONE),
   opened: part ** 1.15,
@@ -47,8 +41,25 @@ export function createPassage(startScroll: number) {
     shown = undefined;
   };
 
-  const startTrip = (now: number, target: 'home' | 'first' | 'later', to: number, land: () => void) => {
-    trip = { isHome: target === 'home', isFirst: target === 'first', from: part, to, began: now, land };
+  const landTrip = () => {
+    if (trip && trip.landedAt === undefined) trip.land();
+    cancelTrip();
+  };
+
+  const startTrip = (
+    now: number,
+    target: 'home' | 'first' | 'later',
+    to: number,
+    land: () => void
+  ) => {
+    trip = {
+      isHome: target === 'home',
+      isFirst: target === 'first',
+      from: part,
+      to,
+      began: now,
+      land,
+    };
   };
 
   const stepHome = (trip: Trip, now: number) => {
@@ -83,7 +94,7 @@ export function createPassage(startScroll: number) {
     else {
       part = 1;
       landed = progress;
-      shown = ease(0.1, 0.8, landed);
+      shown = ease(0.15, 0.5, landed);
     }
     if (progress === 1) cancelTrip();
   };
@@ -91,7 +102,10 @@ export function createPassage(startScroll: number) {
   const followScroll = (step: number, scroll: number) => {
     const goal = clamp(scroll);
     const gap = goal - part;
-    part = Math.abs(gap) > SETTLED ? goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME) : goal;
+    part =
+      Math.abs(gap) > SETTLED
+        ? goal - gap * Math.exp((-step * 1000) / CATCH_UP_TIME)
+        : goal;
   };
 
   const stepPassage = (now: number, step: number, scroll: number) => {
@@ -100,11 +114,17 @@ export function createPassage(startScroll: number) {
     else followScroll(step, scroll);
   };
 
+  const isOnTrip = () => !!trip;
+
+  const isArriving = () => landed < 1;
+
   const isSettled = (scroll: number) => !trip && part === clamp(scroll);
 
   const choosePlace = (): Place | undefined => {
     if (part < 0.02 && (!trip || trip.isHome)) return 'opening';
-    return !trip?.isHome && part > (1 + DARK) / 2 && landed > 0.5 ? 'page' : undefined;
+    return !trip?.isHome && part > (1 + DARK) / 2 && landed > 0.5
+      ? 'page'
+      : undefined;
   };
 
   const readView = () => {
@@ -123,7 +143,17 @@ export function createPassage(startScroll: number) {
     };
   };
 
-  return { cancelTrip, startTrip, stepPassage, isSettled, choosePlace, readView };
+  return {
+    cancelTrip,
+    landTrip,
+    startTrip,
+    stepPassage,
+    isOnTrip,
+    isArriving,
+    isSettled,
+    choosePlace,
+    readView,
+  };
 }
 
 export type Passage = ReturnType<typeof createPassage>;

@@ -24,14 +24,27 @@ const syncTolerance = 0.11;
 
 export function initPanning() {
   const comparison = document.querySelector<HTMLElement>('.comparison');
-  const controls = comparison?.querySelector<HTMLElement>('.comparison-controls');
+  const controls = comparison?.querySelector<HTMLElement>(
+    '.comparison-controls'
+  );
   const button = controls?.querySelector<HTMLButtonElement>('.comparison-play');
   const progress = controls?.querySelector('progress');
   const status = comparison?.querySelector<HTMLElement>('.comparison-status');
-  const videos = Array.from(comparison?.querySelectorAll<HTMLVideoElement>('video[data-source]') ?? []);
+  const videos = Array.from(
+    comparison?.querySelectorAll<HTMLVideoElement>('video[data-source]') ?? []
+  );
   const [drag, dragFree] = videos;
 
-  if (!comparison || !controls || !button || !progress || !status || !drag || !dragFree) return;
+  if (
+    !comparison ||
+    !controls ||
+    !button ||
+    !progress ||
+    !status ||
+    !drag ||
+    !dragFree
+  )
+    return;
 
   let state: PlaybackState = 'idle';
   let playbackRequest = 0;
@@ -45,12 +58,18 @@ export function initPanning() {
 
   const updateProgress = (time: number, dragTime = time) => {
     progress.value = time;
-    const holding = dragHoldIntervals.some(([start, end]) => dragTime >= start && dragTime < end);
+    const holding = dragHoldIntervals.some(
+      ([start, end]) => dragTime >= start && dragTime < end
+    );
     comparison.toggleAttribute('data-drag-held', holding);
-    const tapping = (time >= spaceOn && time < spaceOn + keycapHighlightDuration)
-      || (time >= spaceOff && time < spaceOff + keycapHighlightDuration);
+    const tapping =
+      (time >= spaceOn && time < spaceOn + keycapHighlightDuration) ||
+      (time >= spaceOff && time < spaceOff + keycapHighlightDuration);
     comparison.toggleAttribute('data-space-tap', tapping);
-    comparison.toggleAttribute('data-drag-free-active', time >= spaceOn && time < spaceOff);
+    comparison.toggleAttribute(
+      'data-drag-free-active',
+      time >= spaceOn && time < spaceOff
+    );
   };
 
   const stop = (next: PlaybackState) => {
@@ -70,8 +89,12 @@ export function initPanning() {
 
     const time = Math.min(drag.currentTime, dragFree.currentTime);
     const leading = drag.currentTime > dragFree.currentTime ? drag : dragFree;
-    if (!leading.ended && !leading.seeking && leading.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
-        && leading.currentTime - time > syncTolerance) {
+    if (
+      !leading.ended &&
+      !leading.seeking &&
+      leading.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA &&
+      leading.currentTime - time > syncTolerance
+    ) {
       leading.currentTime = time;
     }
     updateProgress(time, drag.currentTime);
@@ -85,18 +108,26 @@ export function initPanning() {
       video.load();
     }
     updateProgress(0);
-    status.textContent = 'The comparison could not play. Try pressing play again.';
+    status.textContent =
+      'The comparison could not play. Try pressing play again.';
   };
 
   const playWhenReady = async () => {
-    if (state !== 'buffering' || videos.some((video) =>
-      !video.ended && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
-    )) return;
+    if (
+      state !== 'buffering' ||
+      videos.some(
+        (video) =>
+          !video.ended && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+      )
+    )
+      return;
 
     const request = ++playbackRequest;
     setState('playing');
     try {
-      await Promise.all(videos.map((video) => video.ended ? undefined : video.play()));
+      await Promise.all(
+        videos.map((video) => (video.ended ? undefined : video.play()))
+      );
       if (request === playbackRequest) advance();
     } catch {
       if (request === playbackRequest) playbackFailed();
@@ -108,8 +139,10 @@ export function initPanning() {
     video.addEventListener('error', playbackFailed);
   }
 
+  const isRunning = () => state === 'buffering' || state === 'playing';
+
   button.addEventListener('click', () => {
-    if (state === 'buffering' || state === 'playing') {
+    if (isRunning()) {
       stop('paused');
       return;
     }
@@ -131,4 +164,10 @@ export function initPanning() {
   });
 
   controls.hidden = false;
+
+  const pausePanning = () => {
+    if (isRunning()) stop('paused');
+  };
+
+  return { pausePanning };
 }
