@@ -45,10 +45,10 @@ test('project and social links go to their published destinations', () => {
   expect(destinations('#stock-dashboard .actions a')).toEqual([
     'https://nlevick.github.io/stock-dashboard/',
     'https://github.com/nlevick/stock-dashboard',
-    'https://nlevick.github.io/stock-dashboard/',
-    'https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx',
     'https://nlevick.github.io/stock-dashboard/?mode=live',
     'https://github.com/nlevick/stock-dashboard#simulated-live',
+    'https://nlevick.github.io/stock-dashboard/',
+    'https://github.com/nlevick/stock-dashboard/blob/main/src/docs/ARCHITECTURE.md#chart-and-interaction',
   ]);
   expect(destinations('footer a')).toEqual([
     'https://github.com/nlevick',
@@ -63,7 +63,7 @@ test('Work presents three projects and their stories, starting with one inline w
   ).toEqual(['Digital Pathology Viewer', 'Shared UI', 'Stock Dashboard']);
   expect(
     Array.from(page.querySelectorAll('#work .study'), (story) => story.id)
-  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'table', 'replay']);
+  ).toEqual(['panning', 'deckgl', 'button', 'retry', 'replay', 'table']);
   const workflow = page.querySelector<HTMLVideoElement>(
     '#pathology-viewer video'
   )!;

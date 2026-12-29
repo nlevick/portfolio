@@ -630,8 +630,8 @@
         <h2>Stock Dashboard</h2>
         <p class="words">
           I started this project to try a stock price API and build a simple chart with React and D3. It
-          grew to include a price table linked to the chart, and a replay that tests how often the chart
-          needs to update.
+          grew to include a replay that tests how often the chart needs to update, and a price table
+          linked to the chart.
         </p>
         <div class="actions">
           <a
@@ -667,19 +667,6 @@
       <article class="card">
         <img
           loading="lazy"
-          src="/media/dashboard-row-to-candle.avif"
-          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
-          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
-          width="1760"
-          height="880"
-          alt="November 20 selected in the price table, with its candle highlighted on the chart"
-        />
-        <h3><a href="#table">Linking the table to the chart</a></h3>
-        <p>A selected day carries across dashboard views.</p>
-      </article>
-      <article class="card">
-        <img
-          loading="lazy"
           src="/media/dashboard-trades.avif"
           srcset="/media/dashboard-trades-small.avif 864w, /media/dashboard-trades.avif 1760w"
           sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
@@ -690,101 +677,20 @@
         <h3><a href="#replay">Paced live updates</a></h3>
         <p>The ticker changes once a second and the chart redraws once per screen refresh.</p>
       </article>
-    </div>
-    <article class="study" id="table">
-      <h3 tabindex="-1">Linking the table to the chart</h3>
-      <p class="words lede">
-        The chart shows how prices moved, and the table gives the exact numbers, so I linked them.
-      </p>
-      <p class="words">
-        Select a day in the table, and the chart marks it. The day stays selected when you sort the
-        table. This works with a mouse, touch, or keyboard.
-      </p>
-      <figure class="clip-player">
-        <video
-          controls=""
-          muted=""
-          playsinline=""
-          preload="none"
+      <article class="card">
+        <img
           loading="lazy"
-          width="1920"
-          height="1080"
-          poster="/media/dashboard-table-poster.webp"
-          src="/media/dashboard-table.webm"
-          aria-label="December 18 is selected in the table, and the chart marks it. The table is sorted by volume, and the day stays selected."
-        ></video>
-        <div class="clip-controls">
-          <button
-            class="control icon-control clip-play"
-            type="button"
-            aria-label="Play"
-            title="Play"
-          >
-            <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/play.svg#icon"></use>
-            </svg>
-            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-              <use href="/icons/pause.svg#icon"></use>
-            </svg>
-            <svg
-              data-icon="replay"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.8"
-              hidden=""
-            >
-              <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-            </svg>
-          </button>
-          <input
-            class="clip-seek"
-            type="range"
-            min="0"
-            max="11"
-            step="any"
-            value="0"
-            aria-label="Position in the video"
-            aria-valuetext="0 of 11 seconds"
-          />
-          <button
-            class="control icon-control clip-full-screen"
-            type="button"
-            aria-label="Full screen"
-            title="Full screen"
-          >
-            <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/full-screen.svg#icon"></use>
-            </svg>
-            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-              <use href="/icons/close.svg#icon"></use>
-            </svg>
-          </button>
-        </div>
-        <div class="clip-status" role="status"></div>
-      </figure>
-      <div class="actions">
-        <a
-          href="https://nlevick.github.io/stock-dashboard/"
-          aria-label="Price table demo"
-          target="_blank"
-          rel="noopener"
-          >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use></svg
-        ></a>
-        <a
-          href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
-          aria-label="Price table source code"
-          target="_blank"
-          rel="noopener"
-          >Code<svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use></svg
-        ></a>
-      </div>
-    </article>
+          src="/media/dashboard-row-to-candle.avif"
+          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
+          sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
+          width="1760"
+          height="880"
+          alt="November 20 selected in the price table, with its candle highlighted on the chart"
+        />
+        <h3><a href="#table">Linking the table to the chart</a></h3>
+        <p>A selected day carries across dashboard views.</p>
+      </article>
+    </div>
     <article class="study" id="replay">
       <h3 tabindex="-1">Paced live updates</h3>
       <p class="words lede">
@@ -874,7 +780,7 @@
         notice.
       </p>
       <p class="words">
-        You can run both versions in the demo. The exact numbers depend on your device.
+        You can run both versions in the replay. The exact numbers depend on your device.
       </p>
       <table class="result" aria-label="Replay results by how often the chart updates">
         <thead>
@@ -910,6 +816,109 @@
           target="_blank"
           rel="noopener"
           >Method<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+      </div>
+    </article>
+    <article class="study" id="table">
+      <h3 tabindex="-1">Linking the table to the chart</h3>
+      <p class="words lede">
+        The price table could sort for the busiest trading days, but finding one on the chart meant
+        searching by eye.
+      </p>
+      <p class="words">
+        I linked the table to the chart, so selecting a row marks that day and shows its prices above
+        the candles.
+      </p>
+      <figure class="clip-player">
+        <video
+          controls=""
+          muted=""
+          playsinline=""
+          preload="none"
+          loading="lazy"
+          width="1760"
+          height="1254"
+          poster="/media/dashboard-table-poster.webp"
+          src="/media/dashboard-table.webm"
+          aria-label="The table is sorted by volume. November 20 and then November 5 are selected, and the chart marks each one. Hovering shows the prices for November 4, and then the chart returns to November 5."
+        ></video>
+        <div class="clip-controls">
+          <button
+            class="control icon-control clip-play"
+            type="button"
+            aria-label="Play"
+            title="Play"
+          >
+            <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon"></use>
+            </svg>
+            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/pause.svg#icon"></use>
+            </svg>
+            <svg
+              data-icon="replay"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              hidden=""
+            >
+              <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+            </svg>
+          </button>
+          <input
+            class="clip-seek"
+            type="range"
+            min="0"
+            max="14"
+            step="any"
+            value="0"
+            aria-label="Position in the video"
+            aria-valuetext="0 of 14 seconds"
+          />
+          <button
+            class="control icon-control clip-full-screen"
+            type="button"
+            aria-label="Full screen"
+            title="Full screen"
+          >
+            <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/full-screen.svg#icon"></use>
+            </svg>
+            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/close.svg#icon"></use>
+            </svg>
+          </button>
+        </div>
+        <div class="clip-status" role="status"></div>
+        <figcaption>
+          The two busiest days are also the two biggest one-day drops, with SPY sorted by volume.
+        </figcaption>
+      </figure>
+      <p class="words">
+        Hovering over the chart shows the prices for any other day. When the mouse leaves, the chart
+        returns to the selected day.
+      </p>
+      <p class="words">Selecting a day works with a mouse, touch, or keyboard.</p>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/"
+          aria-label="Linked table and chart demo"
+          target="_blank"
+          rel="noopener"
+          >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+        <a
+          href="https://github.com/nlevick/stock-dashboard/blob/main/src/docs/ARCHITECTURE.md#chart-and-interaction"
+          aria-label="Architecture of the table and chart link"
+          target="_blank"
+          rel="noopener"
+          >Architecture<svg aria-hidden="true" viewBox="0 0 24 24">
             <use href="/icons/arrow-up-right.svg#icon"></use></svg
         ></a>
       </div>
