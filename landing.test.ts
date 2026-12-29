@@ -29,6 +29,7 @@ test('project and social links go to their published destinations', () => {
 
   expect(destinations('#pathology-viewer a')).toEqual([
     'https://github.com/nlevick/pathology-viewer-demo',
+    'https://indicalab.com/clinical-products/halo-ap-dx/',
   ]);
   expect(destinations('#deckgl a')).toEqual([
     'https://nlevick.github.io/osd-deckgl-prototype/',
