@@ -10,15 +10,29 @@ import { initWarm } from './warm';
 watchGlows();
 const header = initHeader();
 let hero: ReturnType<typeof import('./components/Hero/hero').initHero>;
-if (header)
+let stories: ReturnType<typeof import('./components/Work/story').initStories>;
+const panning = initPanning();
+const navigation =
+  header &&
   initNavigation(
     header.requestSection,
-    (hash, scroll) => hero?.startPassage(hash, scroll) ?? false
+    (hash, scroll) => hero?.startPassage(hash, scroll) ?? false,
+    (story) => {
+      panning?.pausePanning();
+      stories?.showStory(story);
+      hero?.resumeStars();
+    }
   );
 initWarm();
 initClipPlayers();
-initPanning();
 initProcess();
+if (navigation)
+  import('./components/Work/story')
+    .then(({ initStories }) => {
+      stories = initStories(navigation.closeStory);
+      navigation.showAddress();
+    })
+    .catch(navigation.showFullStories);
 const heroScript = import('./components/Hero/hero').then(({ initHero }) => {
   if (header) hero = initHero(header.placeControls);
 });

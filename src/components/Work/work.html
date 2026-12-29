@@ -136,152 +136,144 @@
         </article>
       </div>
       <article class="study" id="panning">
-        <h3>Panning without the drag</h3>
-        <div class="narrative">
-          <p class="words">
-            Some pathologists review hundreds of slides a day. In interviews, they described the
-            strain of holding down the mouse button to move across each one.
-          </p>
-          <p class="words">
-            I designed and built a way to pan with no button held. Tap <kbd>Space</kbd>, and the slide
-            follows the mouse. Tap <kbd>Space</kbd> again to go back to the tool you were using.
-          </p>
-          <p class="words">
-            After launch, I matched the panning speed to the zoom level. Pathologists had different
-            ideas about the best speed, so I added a setting with three choices.
-          </p>
-        </div>
-        <div class="proof">
-          <figure
-            class="comparison"
-            aria-label="Panning comparison"
-            aria-describedby="comparison-description"
-          >
-            <div id="comparison-description" class="comparison-description">
-              Two ways to pan the same slide. For click and drag, hold the left mouse button while
-              moving the mouse. For drag-free panning, tap Space to start, move the mouse with all
-              buttons released, then tap Space again to restore the previous tool.
-            </div>
-            <div class="comparison-inner">
-              <div class="comparison-tracks">
-                <div class="comparison-track">
-                  <div id="click-drag-label" class="comparison-track-name">
-                    <span class="comparison-mouse" aria-hidden="true"></span>Hold and drag
-                  </div>
-
-                  <video
-                    class="comparison-video"
-                    aria-labelledby="click-drag-label"
-                    data-source="%BASE_URL%media/process-click-and-drag.webm"
-                    loading="lazy"
-                    poster="/media/process-click-and-drag.webp"
-                    width="832"
-                    height="514"
-                    preload="none"
-                    playsinline=""
-                    muted=""
-                  ></video>
+        <h3 tabindex="-1">Panning without the drag</h3>
+        <p class="words lede">
+          Some pathologists review hundreds of slides a day. In interviews, they described the
+          strain of holding down the mouse button to move across each one.
+        </p>
+        <figure
+          class="comparison"
+          aria-label="Panning comparison"
+          aria-describedby="comparison-description"
+        >
+          <div id="comparison-description" class="comparison-description">
+            Two ways to pan the same slide. For click and drag, hold the left mouse button while
+            moving the mouse. For drag-free panning, tap Space to start, move the mouse with all
+            buttons released, then tap Space again to restore the previous tool.
+          </div>
+          <div class="comparison-inner">
+            <div class="comparison-tracks">
+              <div class="comparison-track">
+                <div id="click-drag-label" class="comparison-track-name">
+                  <span class="comparison-mouse" aria-hidden="true"></span>Hold and drag
                 </div>
-                <div class="comparison-track">
-                  <div id="drag-free-label" class="comparison-track-name">
-                    <span class="comparison-mouse" aria-hidden="true"></span>Tap
-                    <kbd class="comparison-keycap">Space</kbd> and move
-                  </div>
 
-                  <video
-                    class="comparison-video"
-                    aria-labelledby="drag-free-label"
-                    data-source="%BASE_URL%media/process-drag-free-panning.webm"
-                    loading="lazy"
-                    poster="/media/process-drag-free-panning.webp"
-                    width="832"
-                    height="514"
-                    preload="none"
-                    playsinline=""
-                    muted=""
-                  ></video>
-                </div>
+                <video
+                  class="comparison-video"
+                  aria-labelledby="click-drag-label"
+                  data-source="%BASE_URL%media/process-click-and-drag.webm"
+                  loading="lazy"
+                  poster="/media/process-click-and-drag.webp"
+                  width="832"
+                  height="514"
+                  preload="none"
+                  playsinline=""
+                  muted=""
+                ></video>
               </div>
-              <div class="comparison-controls" hidden="">
-                <button
-                  class="control icon-control comparison-play"
-                  type="button"
-                  aria-label="Play both videos"
-                  title="Play both videos"
+              <div class="comparison-track">
+                <div id="drag-free-label" class="comparison-track-name">
+                  <span class="comparison-mouse" aria-hidden="true"></span>Tap
+                  <kbd class="comparison-keycap">Space</kbd> and move
+                </div>
+
+                <video
+                  class="comparison-video"
+                  aria-labelledby="drag-free-label"
+                  data-source="%BASE_URL%media/process-drag-free-panning.webm"
+                  loading="lazy"
+                  poster="/media/process-drag-free-panning.webp"
+                  width="832"
+                  height="514"
+                  preload="none"
+                  playsinline=""
+                  muted=""
+                ></video>
+              </div>
+            </div>
+            <div class="comparison-controls" hidden="">
+              <button
+                class="control icon-control comparison-play"
+                type="button"
+                aria-label="Play both videos"
+                title="Play both videos"
+              >
+                <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/play.svg#icon"></use>
+                </svg>
+                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/pause.svg#icon"></use>
+                </svg>
+                <svg
+                  data-icon="replay"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  hidden=""
                 >
-                  <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="/icons/play.svg#icon"></use>
-                  </svg>
-                  <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                    <use href="/icons/pause.svg#icon"></use>
-                  </svg>
-                  <svg
-                    data-icon="replay"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    hidden=""
-                  >
-                    <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-                  </svg>
-                </button>
-                <progress
-                  class="comparison-progress"
-                  aria-label="Comparison playback progress"
-                  value="0"
-                  max="6.6"
-                ></progress>
-              </div>
-              <div class="comparison-status" role="status"></div>
+                  <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                </svg>
+              </button>
+              <progress
+                class="comparison-progress"
+                aria-label="Comparison playback progress"
+                value="0"
+                max="6.6"
+              ></progress>
             </div>
-          </figure>
-        </div>
+            <div class="comparison-status" role="status"></div>
+          </div>
+        </figure>
+        <p class="words">
+          I designed and built a way to pan with no button held. Tap <kbd>Space</kbd>, and the slide
+          follows the mouse. Tap <kbd>Space</kbd> again to go back to the tool you were using.
+        </p>
+        <p class="words">
+          After launch, I matched the panning speed to the zoom level. Pathologists had different
+          ideas about the best speed, so I added a setting with three choices.
+        </p>
       </article>
       <article class="study" id="deckgl">
-        <h3>Drawing 200,000 annotations</h3>
-        <div class="narrative">
-          <p class="words">
-            The SVG overlay I built for the viewer couldn't support more than 10,000 annotations,
-            because the browser has to track and draw every shape separately.
-          </p>
-          <p class="words">
-            I built a prototype that draws 200,000 synthetic annotations on the GPU with deck.gl.
-          </p>
-          <p class="words">
-            A sister team chose this approach because my prototype showed they could draw hundreds of
-            thousands of annotations and move to deck.gl gradually without rewriting their viewer.
-          </p>
-          <div class="actions">
-            <a href="https://nlevick.github.io/osd-deckgl-prototype/" target="_blank" rel="noopener"
-              >Prototype<svg aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
-            ><a
-              href="https://github.com/nlevick/osd-deckgl-prototype"
-              aria-label="GPU prototype source code"
-              target="_blank"
-              rel="noopener"
-              >Code<svg aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/arrow-up-right.svg#icon"></use></svg
-            ></a>
-          </div>
-        </div>
-        <div class="proof">
-          <figure>
-            <img
-              loading="lazy"
-              src="/media/viewer-annotations.avif"
-              srcset="/media/viewer-annotations-small.avif 864w, /media/viewer-annotations.avif 1760w"
-              sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-              width="1760"
-              height="880"
-              alt="200,000 colored paths over a photograph, with one selected path in thick green"
-            />
-            <figcaption>200,000 synthetic annotations over a sample photo.</figcaption>
-          </figure>
+        <h3 tabindex="-1">Drawing 200,000 annotations</h3>
+        <figure>
+          <img
+            loading="lazy"
+            src="/media/viewer-annotations.avif"
+            srcset="/media/viewer-annotations-small.avif 864w, /media/viewer-annotations.avif 1760w"
+            sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
+            width="1760"
+            height="880"
+            alt="200,000 colored paths over a photograph, with one selected path in thick green"
+          />
+          <figcaption>200,000 synthetic annotations over a sample photo.</figcaption>
+        </figure>
+        <p class="words">
+          The SVG overlay I built for the viewer couldn't support more than 10,000 annotations,
+          because the browser has to track and draw every shape separately.
+        </p>
+        <p class="words">
+          I built a prototype that draws 200,000 synthetic annotations on the GPU with deck.gl.
+        </p>
+        <p class="words">
+          A sister team chose this approach because my prototype showed they could draw hundreds of
+          thousands of annotations and move to deck.gl gradually without rewriting their viewer.
+        </p>
+        <div class="actions">
+          <a href="https://nlevick.github.io/osd-deckgl-prototype/" target="_blank" rel="noopener"
+            >Prototype<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
+          ><a
+            href="https://github.com/nlevick/osd-deckgl-prototype"
+            aria-label="GPU prototype source code"
+            target="_blank"
+            rel="noopener"
+            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/arrow-up-right.svg#icon"></use></svg
+          ></a>
         </div>
       </article>
     </section>
@@ -394,221 +386,213 @@
       </article>
     </div>
     <article class="study" id="button">
-      <h3>One shared button</h3>
-      <div class="narrative">
-        <p class="words">
-          The dashboard's buttons handled hover in three different ways. In the symbol list, the button
-          under the mouse looked almost the same as the selected one. The chart controls had their own
-          hover color, and the table headings had none.
-        </p>
-        <p class="words">
-          Now every button uses the same shared component and the same hover color. The selected button
-          has a stronger fill and edge. On touch screens, buttons are at least 44px wide and tall.
-        </p>
-        <div class="actions">
-          <a
-            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/components-button--states"
-            aria-label="Button states in Storybook"
-            target="_blank"
-            rel="noopener"
-            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
-        </div>
-      </div>
-      <div class="proof">
-        <figure>
-          <img
-            loading="lazy"
-            src="/media/shared-ui-before-after.avif"
-            srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
-            sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-            width="1760"
-            height="880"
-            alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
-          />
-          <figcaption>Before and after, with SPY selected and the mouse over IBIT.</figcaption>
-        </figure>
-        <figure>
-          <img
-            loading="lazy"
-            src="/media/shared-ui-button-states.avif"
-            srcset="/media/shared-ui-button-states-small.avif 864w, /media/shared-ui-button-states.avif 1760w"
-            sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
-            width="1760"
-            height="880"
-            alt="One History button cut into slices that show its focus, hover, and selected states in dark and light"
-          />
-          <figcaption>
-            One button in its focus, hover, and selected states, in dark and light.
-          </figcaption>
-        </figure>
+      <h3 tabindex="-1">One shared button</h3>
+      <p class="words">
+        The dashboard's buttons handled hover in three different ways. In the symbol list, the button
+        under the mouse looked almost the same as the selected one. The chart controls had their own
+        hover color, and the table headings had none.
+      </p>
+      <figure>
+        <img
+          loading="lazy"
+          src="/media/shared-ui-before-after.avif"
+          srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
+          sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
+          width="1760"
+          height="880"
+          alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
+        />
+        <figcaption>Before and after, with SPY selected and the mouse over IBIT.</figcaption>
+      </figure>
+      <p class="words">
+        Now every button uses the same shared component and the same hover color. The selected button
+        has a stronger fill and edge. On touch screens, buttons are at least 44px wide and tall.
+      </p>
+      <figure>
+        <img
+          loading="lazy"
+          src="/media/shared-ui-button-states.avif"
+          srcset="/media/shared-ui-button-states-small.avif 864w, /media/shared-ui-button-states.avif 1760w"
+          sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
+          width="1760"
+          height="880"
+          alt="One History button cut into slices that show its focus, hover, and selected states in dark and light"
+        />
+        <figcaption>
+          One button in its focus, hover, and selected states, in dark and light.
+        </figcaption>
+      </figure>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/components-button--states"
+          aria-label="Button states in Storybook"
+          target="_blank"
+          rel="noopener"
+          >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
       </div>
     </article>
     <article class="study" id="retry">
-      <h3>A steady Retry button</h3>
-      <div class="narrative">
-        <p class="words">
-          When prices failed to load, pressing Retry removed the button and shifted the text beside it.
-          Keyboard users also lost their focus.
-        </p>
-        <p class="words">
-          Now the text and button hold their place, and the button shows a spinner while prices load.
-          The spinner is built into the shared button, so any button can use it. If loading fails again,
-          focus stays on Retry. When the prices arrive, keyboard focus moves to the chart.
-        </p>
-        <div class="actions">
-          <a
-            href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-datastatus--pending"
-            aria-label="Retry button in Storybook"
-            target="_blank"
-            rel="noopener"
-            >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
+      <h3 tabindex="-1">A steady Retry button</h3>
+      <div class="pair">
+        <div>
+          <span class="caption">Before</span>
+          <figure class="clip-player">
+            <video
+              controls=""
+              muted=""
+              playsinline=""
+              preload="none"
+              loading="lazy"
+              width="864"
+              height="524"
+              poster="/media/retry-before-dark-poster.webp"
+              src="/media/retry-before-dark.webm"
+              aria-label="Retry is pressed. The button disappears, &quot;Loading&quot; takes its place, and no control has focus when the prices arrive."
+            ></video>
+            <div class="clip-controls">
+              <button
+                class="control icon-control clip-play"
+                type="button"
+                aria-label="Play"
+                title="Play"
+              >
+                <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/play.svg#icon"></use>
+                </svg>
+                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/pause.svg#icon"></use>
+                </svg>
+                <svg
+                  data-icon="replay"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  hidden=""
+                >
+                  <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                </svg>
+              </button>
+              <input
+                class="clip-seek"
+                type="range"
+                min="0"
+                max="5"
+                step="any"
+                value="0"
+                aria-label="Position in the video"
+                aria-valuetext="0 of 5 seconds"
+              />
+              <button
+                class="control icon-control clip-full-screen"
+                type="button"
+                aria-label="Full screen"
+                title="Full screen"
+              >
+                <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/full-screen.svg#icon"></use>
+                </svg>
+                <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/close.svg#icon"></use>
+                </svg>
+              </button>
+            </div>
+            <div class="clip-status" role="status"></div>
+          </figure>
+        </div>
+        <div>
+          <span class="caption">After</span>
+          <figure class="clip-player">
+            <video
+              controls=""
+              muted=""
+              playsinline=""
+              preload="none"
+              loading="lazy"
+              width="864"
+              height="524"
+              poster="/media/retry-after-dark-poster.webp"
+              src="/media/retry-after-dark.webm"
+              aria-label="Retry is pressed. The button stays and keeps its focus ring while prices load, and then focus moves to the chart."
+            ></video>
+            <div class="clip-controls">
+              <button
+                class="control icon-control clip-play"
+                type="button"
+                aria-label="Play"
+                title="Play"
+              >
+                <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/play.svg#icon"></use>
+                </svg>
+                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/pause.svg#icon"></use>
+                </svg>
+                <svg
+                  data-icon="replay"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  hidden=""
+                >
+                  <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+                </svg>
+              </button>
+              <input
+                class="clip-seek"
+                type="range"
+                min="0"
+                max="5"
+                step="any"
+                value="0"
+                aria-label="Position in the video"
+                aria-valuetext="0 of 5 seconds"
+              />
+              <button
+                class="control icon-control clip-full-screen"
+                type="button"
+                aria-label="Full screen"
+                title="Full screen"
+              >
+                <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="/icons/full-screen.svg#icon"></use>
+                </svg>
+                <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                  <use href="/icons/close.svg#icon"></use>
+                </svg>
+              </button>
+            </div>
+            <div class="clip-status" role="status"></div>
+          </figure>
         </div>
       </div>
-      <div class="proof">
-        <div class="pair">
-          <div>
-            <span class="caption">Before</span>
-            <figure class="clip-player">
-              <video
-                controls=""
-                muted=""
-                playsinline=""
-                preload="none"
-                loading="lazy"
-                width="864"
-                height="524"
-                poster="/media/retry-before-dark-poster.webp"
-                src="/media/retry-before-dark.webm"
-                aria-label="Retry is pressed. The button disappears, &quot;Loading&quot; takes its place, and no control has focus when the prices arrive."
-              ></video>
-              <div class="clip-controls">
-                <button
-                  class="control icon-control clip-play"
-                  type="button"
-                  aria-label="Play"
-                  title="Play"
-                >
-                  <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="/icons/play.svg#icon"></use>
-                  </svg>
-                  <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                    <use href="/icons/pause.svg#icon"></use>
-                  </svg>
-                  <svg
-                    data-icon="replay"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    hidden=""
-                  >
-                    <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-                  </svg>
-                </button>
-                <input
-                  class="clip-seek"
-                  type="range"
-                  min="0"
-                  max="5"
-                  step="any"
-                  value="0"
-                  aria-label="Position in the video"
-                  aria-valuetext="0 of 5 seconds"
-                />
-                <button
-                  class="control icon-control clip-full-screen"
-                  type="button"
-                  aria-label="Full screen"
-                  title="Full screen"
-                >
-                  <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="/icons/full-screen.svg#icon"></use>
-                  </svg>
-                  <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                    <use href="/icons/close.svg#icon"></use>
-                  </svg>
-                </button>
-              </div>
-              <div class="clip-status" role="status"></div>
-            </figure>
-          </div>
-          <div>
-            <span class="caption">After</span>
-            <figure class="clip-player">
-              <video
-                controls=""
-                muted=""
-                playsinline=""
-                preload="none"
-                loading="lazy"
-                width="864"
-                height="524"
-                poster="/media/retry-after-dark-poster.webp"
-                src="/media/retry-after-dark.webm"
-                aria-label="Retry is pressed. The button stays and keeps its focus ring while prices load, and then focus moves to the chart."
-              ></video>
-              <div class="clip-controls">
-                <button
-                  class="control icon-control clip-play"
-                  type="button"
-                  aria-label="Play"
-                  title="Play"
-                >
-                  <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="/icons/play.svg#icon"></use>
-                  </svg>
-                  <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                    <use href="/icons/pause.svg#icon"></use>
-                  </svg>
-                  <svg
-                    data-icon="replay"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    hidden=""
-                  >
-                    <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-                  </svg>
-                </button>
-                <input
-                  class="clip-seek"
-                  type="range"
-                  min="0"
-                  max="5"
-                  step="any"
-                  value="0"
-                  aria-label="Position in the video"
-                  aria-valuetext="0 of 5 seconds"
-                />
-                <button
-                  class="control icon-control clip-full-screen"
-                  type="button"
-                  aria-label="Full screen"
-                  title="Full screen"
-                >
-                  <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="/icons/full-screen.svg#icon"></use>
-                  </svg>
-                  <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                    <use href="/icons/close.svg#icon"></use>
-                  </svg>
-                </button>
-              </div>
-              <div class="clip-status" role="status"></div>
-            </figure>
-          </div>
-        </div>
+      <p class="words">
+        When prices failed to load, pressing Retry removed the button and shifted the text beside it.
+        Keyboard users also lost their focus.
+      </p>
+      <p class="words">
+        Now the text and button hold their place, and the button shows a spinner while prices load.
+        The spinner is built into the shared button, so any button can use it. If loading fails again,
+        focus stays on Retry. When the prices arrive, keyboard focus moves to the chart.
+      </p>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/storybook/?path=/story/patterns-datastatus--pending"
+          aria-label="Retry button in Storybook"
+          target="_blank"
+          rel="noopener"
+          >Storybook<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
       </div>
     </article>
   </section>
@@ -711,226 +695,218 @@
       </article>
     </div>
     <article class="study" id="table">
-      <h3>Linking the table to the chart</h3>
-      <div class="narrative">
-        <p class="words">
-          The chart shows how prices moved, and the table gives the exact numbers, so I linked them.
-          Select a day in the table, and the chart marks it. The day stays selected when you sort the
-          table. This works with a mouse, touch, or keyboard.
-        </p>
-        <div class="actions">
-          <a
-            href="https://nlevick.github.io/stock-dashboard/"
-            aria-label="Price table demo"
-            target="_blank"
-            rel="noopener"
-            >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
-          <a
-            href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
-            aria-label="Price table source code"
-            target="_blank"
-            rel="noopener"
-            >Code<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
+      <h3 tabindex="-1">Linking the table to the chart</h3>
+      <p class="words">
+        The chart shows how prices moved, and the table gives the exact numbers, so I linked them.
+        Select a day in the table, and the chart marks it. The day stays selected when you sort the
+        table. This works with a mouse, touch, or keyboard.
+      </p>
+      <figure class="clip-player">
+        <video
+          controls=""
+          muted=""
+          playsinline=""
+          preload="none"
+          loading="lazy"
+          width="1920"
+          height="1080"
+          poster="/media/dashboard-table-poster.webp"
+          src="/media/dashboard-table.webm"
+          aria-label="December 18 is selected in the table, and the chart marks it. The table is sorted by volume, and the day stays selected."
+        ></video>
+        <div class="clip-controls">
+          <button
+            class="control icon-control clip-play"
+            type="button"
+            aria-label="Play"
+            title="Play"
+          >
+            <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon"></use>
+            </svg>
+            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/pause.svg#icon"></use>
+            </svg>
+            <svg
+              data-icon="replay"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              hidden=""
+            >
+              <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+            </svg>
+          </button>
+          <input
+            class="clip-seek"
+            type="range"
+            min="0"
+            max="11"
+            step="any"
+            value="0"
+            aria-label="Position in the video"
+            aria-valuetext="0 of 11 seconds"
+          />
+          <button
+            class="control icon-control clip-full-screen"
+            type="button"
+            aria-label="Full screen"
+            title="Full screen"
+          >
+            <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/full-screen.svg#icon"></use>
+            </svg>
+            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/close.svg#icon"></use>
+            </svg>
+          </button>
         </div>
-      </div>
-      <div class="proof">
-        <figure class="clip-player">
-          <video
-            controls=""
-            muted=""
-            playsinline=""
-            preload="none"
-            loading="lazy"
-            width="1920"
-            height="1080"
-            poster="/media/dashboard-table-poster.webp"
-            src="/media/dashboard-table.webm"
-            aria-label="December 18 is selected in the table, and the chart marks it. The table is sorted by volume, and the day stays selected."
-          ></video>
-          <div class="clip-controls">
-            <button
-              class="control icon-control clip-play"
-              type="button"
-              aria-label="Play"
-              title="Play"
-            >
-              <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/play.svg#icon"></use>
-              </svg>
-              <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                <use href="/icons/pause.svg#icon"></use>
-              </svg>
-              <svg
-                data-icon="replay"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                hidden=""
-              >
-                <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-              </svg>
-            </button>
-            <input
-              class="clip-seek"
-              type="range"
-              min="0"
-              max="11"
-              step="any"
-              value="0"
-              aria-label="Position in the video"
-              aria-valuetext="0 of 11 seconds"
-            />
-            <button
-              class="control icon-control clip-full-screen"
-              type="button"
-              aria-label="Full screen"
-              title="Full screen"
-            >
-              <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/full-screen.svg#icon"></use>
-              </svg>
-              <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                <use href="/icons/close.svg#icon"></use>
-              </svg>
-            </button>
-          </div>
-          <div class="clip-status" role="status"></div>
-        </figure>
+        <div class="clip-status" role="status"></div>
+      </figure>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/"
+          aria-label="Price table demo"
+          target="_blank"
+          rel="noopener"
+          >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+        <a
+          href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
+          aria-label="Price table source code"
+          target="_blank"
+          rel="noopener"
+          >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
       </div>
     </article>
     <article class="study" id="replay">
-      <h3>Pacing live updates</h3>
-      <div class="narrative">
-        <p class="words">
-          The dashboard only showed daily and weekly prices. I wanted to see how its chart would handle
-          live trades, so I built a simulated feed that sends 2,000 trades a second for 6s.
-        </p>
-        <p class="words">
-          But when I ran it, the price ticker changed too fast to read because trades were arriving
-          faster than the screen could refresh. I changed the chart to update at most once per refresh,
-          and the ticker to update once a second.
-        </p>
-        <p class="words">
-          That cut chart updates from 2,000 a second to about 60. The chart still counted every trade
-          and drew the same candles. Each trade waits about one refresh to appear, which is too short to
-          notice.
-        </p>
-        <p class="words">
-          You can run both versions in the demo. The exact numbers depend on your device.
-        </p>
-        <div class="actions">
-          <a
-            href="https://nlevick.github.io/stock-dashboard/?mode=live"
-            target="_blank"
-            rel="noopener"
-            >Replay<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
-          <a
-            href="https://github.com/nlevick/stock-dashboard#simulated-live"
-            target="_blank"
-            rel="noopener"
-            >Method<svg aria-hidden="true" viewBox="0 0 24 24">
-              <use href="/icons/arrow-up-right.svg#icon"></use></svg
-          ></a>
+      <h3 tabindex="-1">Pacing live updates</h3>
+      <figure class="clip-player">
+        <video
+          controls=""
+          muted=""
+          playsinline=""
+          preload="none"
+          loading="lazy"
+          width="1280"
+          height="720"
+          poster="/media/dashboard-replay-poster.webp"
+          src="/media/dashboard-replay.webm"
+          aria-label="The same trades replay twice. The first run ends at 12,000 React commits, the second ends at 361, and all six candles match."
+        ></video>
+        <div class="clip-controls">
+          <button
+            class="control icon-control clip-play"
+            type="button"
+            aria-label="Play"
+            title="Play"
+          >
+            <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/play.svg#icon"></use>
+            </svg>
+            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/pause.svg#icon"></use>
+            </svg>
+            <svg
+              data-icon="replay"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              hidden=""
+            >
+              <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
+            </svg>
+          </button>
+          <input
+            class="clip-seek"
+            type="range"
+            min="0"
+            max="19"
+            step="any"
+            value="0"
+            aria-label="Position in the video"
+            aria-valuetext="0 of 19 seconds"
+          />
+          <button
+            class="control icon-control clip-full-screen"
+            type="button"
+            aria-label="Full screen"
+            title="Full screen"
+          >
+            <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="/icons/full-screen.svg#icon"></use>
+            </svg>
+            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <use href="/icons/close.svg#icon"></use>
+            </svg>
+          </button>
         </div>
-      </div>
-      <div class="proof">
-        <figure class="clip-player">
-          <video
-            controls=""
-            muted=""
-            playsinline=""
-            preload="none"
-            loading="lazy"
-            width="1280"
-            height="720"
-            poster="/media/dashboard-replay-poster.webp"
-            src="/media/dashboard-replay.webm"
-            aria-label="The same trades replay twice. The first run ends at 12,000 React commits, the second ends at 361, and all six candles match."
-          ></video>
-          <div class="clip-controls">
-            <button
-              class="control icon-control clip-play"
-              type="button"
-              aria-label="Play"
-              title="Play"
-            >
-              <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/play.svg#icon"></use>
-              </svg>
-              <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                <use href="/icons/pause.svg#icon"></use>
-              </svg>
-              <svg
-                data-icon="replay"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                hidden=""
-              >
-                <path d="M4.6 10a7.5 7.5 0 1 1 .4 5.2M4.6 5.5V10h4.5"></path>
-              </svg>
-            </button>
-            <input
-              class="clip-seek"
-              type="range"
-              min="0"
-              max="19"
-              step="any"
-              value="0"
-              aria-label="Position in the video"
-              aria-valuetext="0 of 19 seconds"
-            />
-            <button
-              class="control icon-control clip-full-screen"
-              type="button"
-              aria-label="Full screen"
-              title="Full screen"
-            >
-              <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="/icons/full-screen.svg#icon"></use>
-              </svg>
-              <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
-                <use href="/icons/close.svg#icon"></use>
-              </svg>
-            </button>
-          </div>
-          <div class="clip-status" role="status"></div>
-        </figure>
-        <table class="result" aria-label="Replay results by how often the chart updates">
-          <thead>
-            <tr>
-              <th scope="col">Result</th>
-              <th scope="col">Update every trade</th>
-              <th scope="col">Update every refresh</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Chart updates (React commits)</th>
-              <td>12,000</td>
-              <td>361</td>
-            </tr>
-            <tr>
-              <th scope="row">Time for 95% of trades to reach the chart</th>
-              <td>under 1 ms</td>
-              <td>about 17 ms</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="clip-status" role="status"></div>
+      </figure>
+      <p class="words">
+        The dashboard only showed daily and weekly prices. I wanted to see how its chart would handle
+        live trades, so I built a simulated feed that sends 2,000 trades a second for 6s.
+      </p>
+      <p class="words">
+        But when I ran it, the price ticker changed too fast to read because trades were arriving
+        faster than the screen could refresh. I changed the chart to update at most once per refresh,
+        and the ticker to update once a second.
+      </p>
+      <p class="words">
+        That cut chart updates from 2,000 a second to about 60. The chart still counted every trade
+        and drew the same candles. Each trade waits about one refresh to appear, which is too short to
+        notice.
+      </p>
+      <p class="words">
+        You can run both versions in the demo. The exact numbers depend on your device.
+      </p>
+      <table class="result" aria-label="Replay results by how often the chart updates">
+        <thead>
+          <tr>
+            <th scope="col">Result</th>
+            <th scope="col">Update every trade</th>
+            <th scope="col">Update every refresh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Chart updates (React commits)</th>
+            <td>12,000</td>
+            <td>361</td>
+          </tr>
+          <tr>
+            <th scope="row">Time for 95% of trades to reach the chart</th>
+            <td>under 1 ms</td>
+            <td>about 17 ms</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/?mode=live"
+          target="_blank"
+          rel="noopener"
+          >Replay<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+        <a
+          href="https://github.com/nlevick/stock-dashboard#simulated-live"
+          target="_blank"
+          rel="noopener"
+          >Method<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
       </div>
     </article>
   </section>

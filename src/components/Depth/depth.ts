@@ -8,7 +8,6 @@ const LINES = [
   '.opening .intro > *',
   '.opening > figure',
   '.cards',
-  '.study',
   '.content > *',
   '.copyright',
   ':scope > :is(h2, p, .map)',

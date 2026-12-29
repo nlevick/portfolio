@@ -25,6 +25,10 @@
   content: '';
 }
 
+[data-story] .site-footer::before {
+  opacity: 0;
+}
+
 .footer-links {
   display: flex;
   height: 100%;

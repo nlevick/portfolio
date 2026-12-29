@@ -139,8 +139,10 @@ export function initPanning() {
     video.addEventListener('error', playbackFailed);
   }
 
+  const isRunning = () => state === 'buffering' || state === 'playing';
+
   button.addEventListener('click', () => {
-    if (state === 'buffering' || state === 'playing') {
+    if (isRunning()) {
       stop('paused');
       return;
     }
@@ -162,4 +164,10 @@ export function initPanning() {
   });
 
   controls.hidden = false;
+
+  const pausePanning = () => {
+    if (isRunning()) stop('paused');
+  };
+
+  return { pausePanning };
 }

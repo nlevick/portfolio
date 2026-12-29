@@ -105,7 +105,9 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     (!!passage || risen !== undefined) &&
     !document.hidden &&
     (isTraveling() ||
-      (!isCovered() && (stars ? !isPaused || speed > 0 : canStart)));
+      (!isCovered() &&
+        !page.hasAttribute('inert') &&
+        (stars ? !isPaused || speed > 0 : canStart)));
 
   const scheduleFrame = () => {
     if (!frame && shouldRun()) frame = requestAnimationFrame(advance);
@@ -278,6 +280,7 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     if (
       target !== work &&
       work.hasAttribute('data-away') &&
+      measureScroll() < 1 &&
       firstProject.contains(target as Node)
     ) {
       work.scrollIntoView();
@@ -330,5 +333,5 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
     return true;
   };
 
-  return { startPassage, startStars };
+  return { startPassage, startStars, resumeStars };
 }

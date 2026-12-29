@@ -97,7 +97,7 @@
   --base: 16;
 }
 
-[data-place='page']:not([data-controls-hidden]) .masthead::before,
+[data-place='page']:not([data-controls-hidden], [data-story]) .masthead::before,
 [data-place='page']:not([data-controls-hidden]) .compact-name {
   opacity: 1;
   visibility: visible;
@@ -105,6 +105,13 @@
 
 [data-place='page']:not([data-controls-hidden]) .compact-name {
   pointer-events: auto;
+}
+
+@media (width > 46rem) {
+  [data-story] .masthead .compact-name {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 [data-controls-hidden]

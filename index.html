@@ -61,6 +61,8 @@
         ({ target }) => {
           if (target instanceof HTMLLinkElement && target.rel === 'stylesheet') {
             document.head.insertAdjacentHTML('beforeend', '<style>body { visibility: visible }</style>');
+          } else if (target instanceof HTMLScriptElement) {
+            document.documentElement.setAttribute('data-full-stories', '');
           }
         },
         true
@@ -76,6 +78,7 @@
       <!-- include: src/components/Process/process.html -->
       <!-- include: src/components/About/about.html -->
     </main>
+    <!-- include: src/components/Work/story.html -->
     <!-- include: src/components/Footer/footer.html -->
     <script type="module" src="/src/main.ts"></script>
   </body>

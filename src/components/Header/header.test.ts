@@ -79,7 +79,11 @@ test('the header tracks scrolling and immediately selects a requested section', 
   };
 
   vi.stubGlobal('scrollY', 732);
-  initNavigation(initHeader()!.requestSection, () => false);
+  initNavigation(
+    initHeader()!.requestSection,
+    () => false,
+    () => {}
+  );
   expect(workLink.getAttribute('aria-current')).toBe('location');
   expect(home.hasAttribute('inert')).toBe(false);
 
