@@ -35,7 +35,12 @@ type Star = {
   driftPhase: number;
   sprite?: Sprite;
 };
-type Motion = { travel: number; lift: number; part: number };
+type Motion = {
+  travel: number;
+  lift: number;
+  part: number;
+  isOnTrip: boolean;
+};
 type Frame = {
   time: number;
   travel: number;
@@ -78,6 +83,8 @@ const GROUPS = 10;
 const GLOW_REST = 3;
 const GLOW_STRENGTH = 1.7;
 const SPRITE_SCALE = 3;
+const REST_PIXELS = 2;
+const TRIP_PIXELS = 1;
 
 // The object-position of .sky in Hero.css has to match, or the stars jump when they start.
 const FOCUS_X = 0.69;
@@ -795,12 +802,21 @@ export function createStars(canvas: HTMLCanvasElement, name: SceneName) {
   const resizeStars = (nextWidth: number, nextHeight: number) => {
     width = nextWidth;
     height = nextHeight;
-    pixels = Math.min(window.devicePixelRatio, 2);
-    canvas.width = Math.round(width * pixels);
-    canvas.height = Math.round(height * pixels);
   };
 
-  const drawStars = (time: number, { travel, lift, part }: Motion) => {
+  const fitCanvas = (mostPixels: number) => {
+    pixels = Math.min(window.devicePixelRatio, mostPixels);
+    const canvasWidth = Math.round(width * pixels);
+    const canvasHeight = Math.round(height * pixels);
+    if (canvas.width !== canvasWidth) canvas.width = canvasWidth;
+    if (canvas.height !== canvasHeight) canvas.height = canvasHeight;
+  };
+
+  const drawStars = (
+    time: number,
+    { travel, lift, part, isOnTrip }: Motion
+  ) => {
+    fitCanvas(isOnTrip ? TRIP_PIXELS : REST_PIXELS);
     const { scale, left, top } = measureStage(name, width, height);
     const frame: Frame = {
       time,

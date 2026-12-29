@@ -94,7 +94,7 @@ export function createPassage(startScroll: number) {
     else {
       part = 1;
       landed = progress;
-      shown = ease(0.1, 0.8, landed);
+      shown = ease(0.15, 0.5, landed);
     }
     if (progress === 1) cancelTrip();
   };
@@ -113,6 +113,10 @@ export function createPassage(startScroll: number) {
     else if (trip) stepOut(trip, now);
     else followScroll(step, scroll);
   };
+
+  const isOnTrip = () => !!trip;
+
+  const isArriving = () => landed < 1;
 
   const isSettled = (scroll: number) => !trip && part === clamp(scroll);
 
@@ -144,6 +148,8 @@ export function createPassage(startScroll: number) {
     landTrip,
     startTrip,
     stepPassage,
+    isOnTrip,
+    isArriving,
     isSettled,
     choosePlace,
     readView,

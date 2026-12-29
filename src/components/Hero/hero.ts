@@ -91,13 +91,15 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
 
   const readMotion = () => {
     const travel = passage?.readView().travel ?? 0;
-    if (!risen) return { travel, lift: 0, part: 0 };
+    const isOnTrip = passage?.isOnTrip() ?? false;
+    if (!risen) return { travel, lift: 0, part: 0, isOnTrip };
 
     const overflow = Math.max(0, hero.clientHeight - window.innerHeight);
     return {
       travel,
       lift: Math.max(0, risen - overflow),
       part: risen / work.offsetTop,
+      isOnTrip,
     };
   };
 
@@ -193,7 +195,8 @@ export function initHero(placeControls: (place: Place | undefined) => void) {
         passage.stepPassage(now, step, measureScroll());
         showPassage(passage);
       } else if (canTravel) followScroll(step);
-      if (!isCovered()) stars?.drawStars(time, readMotion());
+      if (!isCovered() && !passage?.isArriving())
+        stars?.drawStars(time, readMotion());
     }
     scheduleFrame();
   };
