@@ -84,7 +84,6 @@
   --font: Inter, 'Inter Fallback', system-ui, sans-serif;
   --font-title:
     'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
-  --type-result: 600 clamp(3.0625rem, 1.998rem + 4.366vw, 5rem)/1 var(--font);
   --type-title: 600 clamp(2.5rem, 1.676rem + 3.38vw, 4rem)/1.05
     var(--font-title);
   --type-story: 600 clamp(2rem, 1.451rem + 2.254vw, 3rem)/1.05 var(--font-title);
@@ -105,8 +104,6 @@
   --space-48: 3rem;
   --space-64: 4rem;
   --space-96: 6rem;
-  --space-192: 12rem;
-  --space-384: 24rem;
 
   --corner-key: 0.25rem;
   --corner-control: 0.625rem;
@@ -116,8 +113,6 @@
   --motion-press: 60ms;
   --motion-hover: 180ms;
   --motion-slide: 320ms;
-  --motion-leave: 420ms;
-  --motion-arrive: 1400ms;
   --motion-glow: 900ms;
 
   --shadow-rest:
