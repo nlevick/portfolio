@@ -243,6 +243,10 @@
       </article>
       <article class="study" id="deckgl">
         <h3 tabindex="-1">Drawing 200,000 annotations</h3>
+        <p class="words lede">
+          The SVG overlay I built for the viewer couldn't support more than 10,000 annotations,
+          because the browser has to track and draw every shape separately.
+        </p>
         <figure>
           <img
             loading="lazy"
@@ -255,10 +259,6 @@
           />
           <figcaption>200,000 synthetic annotations over a sample photo.</figcaption>
         </figure>
-        <p class="words">
-          The SVG overlay I built for the viewer couldn't support more than 10,000 annotations,
-          because the browser has to track and draw every shape separately.
-        </p>
         <p class="words">
           I built a prototype that draws 200,000 synthetic annotations on the GPU with deck.gl.
         </p>
@@ -391,17 +391,19 @@
     </div>
     <article class="study" id="button">
       <h3 tabindex="-1">One shared button</h3>
-      <p class="words">
-        The dashboard's buttons handled hover in three different ways. In the symbol list, the button
-        under the mouse looked almost the same as the selected one. The chart controls had their own
-        hover color, and the table headings had none.
+      <p class="words lede">
+        The dashboard's buttons handled hover in three different ways.
       </p>
-      <figure>
+      <p class="words">
+        In the symbol list, the button under the mouse looked almost the same as the selected one. The
+        chart controls had their own hover color, and the table headings had none.
+      </p>
+      <figure class="narrow">
         <img
           loading="lazy"
           src="/media/shared-ui-before-after.avif"
           srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
-          sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
+          sizes="(max-width: 46rem) 92vw, min(80vw, 640px)"
           width="1760"
           height="880"
           alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
@@ -439,6 +441,10 @@
     </article>
     <article class="study" id="retry">
       <h3 tabindex="-1">A steady Retry button</h3>
+      <p class="words lede">
+        When prices failed to load, pressing Retry removed the button and shifted the text beside it.
+        Keyboard users also lost their focus.
+      </p>
       <div class="pair">
         <div>
           <span class="caption">Before</span>
@@ -580,10 +586,6 @@
         </div>
       </div>
       <p class="words">
-        When prices failed to load, pressing Retry removed the button and shifted the text beside it.
-        Keyboard users also lost their focus.
-      </p>
-      <p class="words">
         Now the text and button hold their place, and the button shows a spinner while prices load.
         The spinner is built into the shared button, so any button can use it. If loading fails again,
         focus stays on Retry. When the prices arrive, keyboard focus moves to the chart.
@@ -700,11 +702,27 @@
     </div>
     <article class="study" id="table">
       <h3 tabindex="-1">Linking the table to the chart</h3>
-      <p class="words">
+      <p class="words lede">
         The chart shows how prices moved, and the table gives the exact numbers, so I linked them.
-        Select a day in the table, and the chart marks it. The day stays selected when you sort the
-        table. This works with a mouse, touch, or keyboard.
       </p>
+      <div class="actions">
+        <a
+          href="https://nlevick.github.io/stock-dashboard/"
+          aria-label="Price table demo"
+          target="_blank"
+          rel="noopener"
+          >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+        <a
+          href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
+          aria-label="Price table source code"
+          target="_blank"
+          rel="noopener"
+          >Code<svg aria-hidden="true" viewBox="0 0 24 24">
+            <use href="/icons/arrow-up-right.svg#icon"></use></svg
+        ></a>
+      </div>
       <figure class="clip-player">
         <video
           controls=""
@@ -771,27 +789,24 @@
         </div>
         <div class="clip-status" role="status"></div>
       </figure>
-      <div class="actions">
-        <a
-          href="https://nlevick.github.io/stock-dashboard/"
-          aria-label="Price table demo"
-          target="_blank"
-          rel="noopener"
-          >Demo<svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use></svg
-        ></a>
-        <a
-          href="https://github.com/nlevick/stock-dashboard/blob/main/src/components/StockTable/StockTable.tsx"
-          aria-label="Price table source code"
-          target="_blank"
-          rel="noopener"
-          >Code<svg aria-hidden="true" viewBox="0 0 24 24">
-            <use href="/icons/arrow-up-right.svg#icon"></use></svg
-        ></a>
-      </div>
+      <p class="words">
+        Select a day in the table, and the chart marks it. The day stays selected when you sort the
+        table. This works with a mouse, touch, or keyboard.
+      </p>
     </article>
     <article class="study" id="replay">
       <h3 tabindex="-1">Pacing live updates</h3>
+      <p class="words lede">
+        The dashboard only showed daily and weekly prices.
+      </p>
+      <p class="words">
+        I wanted to see how its chart would handle live trades, so I built a simulated feed that sends
+        2,000 trades a second for 6s.
+      </p>
+      <p class="words">
+        But when I ran it, the price ticker changed too fast to read because trades were arriving
+        faster than the screen could refresh.
+      </p>
       <figure class="clip-player">
         <video
           controls=""
@@ -859,13 +874,8 @@
         <div class="clip-status" role="status"></div>
       </figure>
       <p class="words">
-        The dashboard only showed daily and weekly prices. I wanted to see how its chart would handle
-        live trades, so I built a simulated feed that sends 2,000 trades a second for 6s.
-      </p>
-      <p class="words">
-        But when I ran it, the price ticker changed too fast to read because trades were arriving
-        faster than the screen could refresh. I changed the chart to update at most once per refresh,
-        and the ticker to update once a second.
+        I changed the chart to update at most once per refresh, and the ticker to update once a
+        second.
       </p>
       <p class="words">
         That cut chart updates from 2,000 a second to about 60. The chart still counted every trade

@@ -155,6 +155,9 @@
   max-width: none;
   margin-block: var(--space-48) var(--space-32);
 }
+.study > .narrow {
+  max-width: var(--text-width);
+}
 .words {
   font: var(--type-body);
   text-wrap: pretty;
