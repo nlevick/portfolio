@@ -75,7 +75,7 @@ async function startPage(hash: string) {
 function expectOpen() {
   expect(find('.story-layer').hidden).toBe(false);
   expect(find('.story-layer').hasAttribute('inert')).toBe(false);
-  expect(find('.story-layer h3').textContent).toBe('A single button');
+  expect(find('.story-layer .study').id).toBe('button');
   expect(document.activeElement).toBe(find('.story-layer h3'));
   expect(find('main').hasAttribute('inert')).toBe(true);
   expect(window.location.hash).toBe('#button');

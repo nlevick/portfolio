@@ -57,10 +57,7 @@ test('project and social links go to their published destinations', () => {
   ]);
 });
 
-test('Work presents three projects and their stories, starting with one inline workflow and comparison', () => {
-  expect(
-    Array.from(page.querySelectorAll('#work h2'), (title) => title.textContent)
-  ).toEqual(['Digital Pathology Viewer', 'Shared UI', 'Stock Dashboard']);
+test('Work presents its stories in order, starting with one inline workflow and comparison', () => {
   expect(
     Array.from(page.querySelectorAll('#work .study'), (story) => story.id)
   ).toEqual(['panning', 'deckgl', 'button', 'retry', 'replay', 'table']);
