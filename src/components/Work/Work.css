@@ -461,25 +461,34 @@
 .result {
   border-collapse: collapse;
   width: 100%;
+  margin-block: var(--space-24);
   font: var(--type-label);
-  font-variant-numeric: tabular-nums;
 }
 .result :is(th, td) {
   padding: var(--space-8) 0 var(--space-8) var(--space-16);
   font-weight: inherit;
   text-align: right;
-  vertical-align: bottom;
+  vertical-align: baseline;
+  white-space: nowrap;
 }
-.result th:first-child {
+.result :is(th, td):first-child {
   padding-left: 0;
   text-align: left;
+  white-space: normal;
 }
-.result tr {
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+.result thead :is(th, td) {
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--text-subtitle);
 }
-.result td {
+.result tbody td {
   color: var(--text-primary);
-  white-space: nowrap;
+  font: var(--type-lede);
+  font-variant-numeric: tabular-nums;
+}
+.result small {
+  display: block;
+  color: var(--text-subtitle);
+  font: var(--type-summary);
 }
 .study figcaption {
   margin-top: var(--space-12);

@@ -888,21 +888,21 @@
       <table class="result" aria-label="Replay results by how often the chart updates">
         <thead>
           <tr>
-            <th scope="col">Result</th>
-            <th scope="col">Update every trade</th>
-            <th scope="col">Update every refresh</th>
+            <td></td>
+            <th scope="col">Every trade</th>
+            <th scope="col">Every refresh</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Chart updates (React commits)</th>
+            <th scope="row">Chart updates <small>React commits</small></th>
             <td>12,000</td>
             <td>361</td>
           </tr>
           <tr>
-            <th scope="row">Time for 95% of trades to reach the chart</th>
-            <td>under 1 ms</td>
-            <td>about 17 ms</td>
+            <th scope="row">Chart delay <small>95% of trades</small></th>
+            <td>0.8 ms</td>
+            <td>16.8 ms</td>
           </tr>
         </tbody>
       </table>
