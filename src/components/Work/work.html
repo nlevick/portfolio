@@ -50,7 +50,7 @@
           <p class="words">
             Pathologists use this viewer to compare tissue slides, outline
             areas, and discuss what they find. With no design team, I designed
-            and built the original frontend and have led it for nine years.
+            and built the original frontend and have led it since 2018.
           </p>
           <p class="words">
             It is part of HALO&nbsp;AP, an FDA 510(k)-cleared platform used at
@@ -362,11 +362,8 @@
           GPU with deck.gl.
         </p>
         <p class="words">
-          A sister team was considering an overhaul of their viewer to support
-          this many annotations. But when it became too much change for their
-          deadline with downstream consequences for the other products, they
-          chose my prototype's approach, using deck.gl for the annotations while
-          leaving the rest of the viewer alone.
+          A sister team tested the prototype and chose this approach over
+          replacing their whole viewer.
         </p>
         <div class="actions">
           <a
@@ -466,10 +463,10 @@
       <div class="intro">
         <h2>Shared UI</h2>
         <p class="words">
-          I designed and built this small public design system for my stock
-          dashboard. It sets the colors, text sizes, and button states for the
-          dark and light themes. Its Storybook explains when to use each
-          control.
+          I designed and built this small public design system for my
+          <a href="#stock-dashboard">stock dashboard</a>. It sets the colors,
+          text sizes, and button states for the dark and light themes. Its
+          Storybook explains when to use each control.
         </p>
         <div class="actions">
           <a
@@ -569,8 +566,9 @@
       <p class="words">
         I moved every button to one shared component that sets its hover,
         pressed, selected, and loading states. The selected button now has a
-        stronger fill and edge to distinguish it from hover. On touch screens,
-        buttons are at least 44px wide and tall for room to tap.
+        stronger fill and edge to distinguish it from hover. Buttons on touch
+        screens are at least 44px wide and tall for room to tap. I split the
+        chart controls into two rows on phones to fit the larger buttons.
       </p>
       <figure>
         <img
