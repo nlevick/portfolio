@@ -340,6 +340,12 @@
   }
 }
 
+@media (width > 1200px) {
+  #pathology-viewer {
+    padding-top: calc(var(--wave-room) - var(--space-48));
+  }
+}
+
 @media (width > 46rem) and (height >= 500px) {
   #process {
     scroll-margin-top: min(0px, 10svh - var(--wave-room));

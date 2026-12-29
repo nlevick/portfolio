@@ -91,6 +91,7 @@
   --type-card: 600 clamp(1.625rem, 1.419rem + 0.845vw, 2rem)/1.1
     var(--font-title);
   --type-lede: 400 clamp(1.1875rem, 1.016rem + 0.704vw, 1.5rem)/1.4 var(--font);
+  --type-project: 400 1.25rem/1.5 var(--font);
   --type-body: 400 clamp(1rem, 0.931rem + 0.282vw, 1.125rem)/1.55 var(--font);
   --type-summary: 400 1rem/1.5 var(--font);
   --type-label: 500 1rem/1.4 var(--font);
