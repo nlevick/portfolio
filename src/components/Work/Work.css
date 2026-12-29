@@ -648,6 +648,29 @@
   }
   .story-layer {
     --story-width: calc(100vw - var(--scrollbar) - 2 * var(--space-16));
+    --edge-height: 8.75rem;
+  }
+  .story-layer::before {
+    background-repeat: no-repeat;
+    background-size: 100% var(--edge-height);
+  }
+  .story-layer:has(#panning)::before {
+    background-image: url('/media/waves/story1-phone.avif');
+  }
+  .story-layer:has(#deckgl)::before {
+    background-image: url('/media/waves/story2-phone.avif');
+  }
+  .story-layer:has(#button)::before {
+    background-image: url('/media/waves/story3-phone.avif');
+  }
+  .story-layer:has(#retry)::before {
+    background-image: url('/media/waves/story4-phone.avif');
+  }
+  .story-layer:has(#table)::before {
+    background-image: url('/media/waves/story5-phone.avif');
+  }
+  .story-layer:has(#replay)::before {
+    background-image: url('/media/waves/story6-phone.avif');
   }
   .study > :is(figure, .pair) {
     margin-block: var(--space-32) var(--space-24);
@@ -655,6 +678,7 @@
 }
 @media (max-width: 30rem), (max-width: 46rem) and (orientation: portrait) {
   .story-layer {
+    --edge-height: 12.5rem;
     --story-top: 10.75rem;
     --fade-start: 9.25rem;
     --fade-end: 10.625rem;

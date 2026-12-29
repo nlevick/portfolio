@@ -54,6 +54,11 @@ export function initStories(closeStory: () => void) {
     return loading;
   };
 
+  const addBorder = (story: HTMLElement) => {
+    border = loadBorder(story);
+    if (border) scroller.before(border.waves);
+  };
+
   const endEntrance = () => {
     entrance?.removeEntrance();
     entrance = undefined;
@@ -91,8 +96,7 @@ export function initStories(closeStory: () => void) {
     );
     story.replaceWith(placeholder);
     scroller.append(story);
-    border = loadBorder(story);
-    if (border) scroller.before(border.waves);
+    addBorder(story);
     layer.hidden = false;
     scroller.scrollTop = 0;
     openSize = measureWindow();
@@ -182,6 +186,11 @@ export function initStories(closeStory: () => void) {
 
   window.addEventListener('resize', () => {
     if (entrance && openSize !== measureWindow()) settleLayer();
+  });
+  wideScreen.addEventListener('change', () => {
+    if (!shownStory || border) return;
+    addBorder(shownStory);
+    showBorder();
   });
 
   closeButton.addEventListener('click', closeStory);
