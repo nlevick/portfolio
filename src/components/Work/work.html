@@ -6,7 +6,11 @@
           class="wave viewer-front"
           data-from="-1"
           src="/media/waves/viewer-front.avif"
-          srcset="/media/waves/viewer-front-small.avif 1080w, /media/waves/viewer-front.avif 1620w, /media/waves/viewer-front-large.avif 2160w"
+          srcset="
+            /media/waves/viewer-front-small.avif 1080w,
+            /media/waves/viewer-front.avif       1620w,
+            /media/waves/viewer-front-large.avif 2160w
+          "
           sizes="74vw"
           alt=""
           loading="lazy"
@@ -15,32 +19,55 @@
         <img
           class="wave glow viewer-glow"
           src="/media/waves/viewer-glow.avif"
-          srcset="/media/waves/viewer-glow-small.avif 1042w, /media/waves/viewer-glow.avif 1563w, /media/waves/viewer-glow-large.avif 2084w"
+          srcset="
+            /media/waves/viewer-glow-small.avif 1042w,
+            /media/waves/viewer-glow.avif       1563w,
+            /media/waves/viewer-glow-large.avif 2084w
+          "
           sizes="71vw"
           alt=""
           loading="lazy"
           decoding="async"
         />
-        <img class="wave glow flare viewer-glow" src="/media/waves/viewer-flare.avif" alt="" loading="lazy" decoding="async" />
-        <img class="phone-wave phone-viewer" src="/media/waves/phone-viewer.avif" alt="" loading="lazy" decoding="async" />
+        <img
+          class="wave glow flare viewer-glow"
+          src="/media/waves/viewer-flare.avif"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="phone-wave phone-viewer"
+          src="/media/waves/phone-viewer.avif"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <article class="opening" id="pathology-viewer">
         <div class="intro">
           <h2>Digital Pathology Viewer</h2>
           <p class="words">
-            Pathologists use this viewer to compare tissue slides, outline areas, and discuss what
-            they find. With no design team, I designed and built the original frontend and have led it
-            for nine years.
+            Pathologists use this viewer to compare tissue slides, outline
+            areas, and discuss what they find. With no design team, I designed
+            and built the original frontend and have led it for nine years.
           </p>
           <p class="words">
-            It is part of HALO&nbsp;AP, an FDA 510(k)-cleared platform used at 100+ sites worldwide.
+            It is part of HALO&nbsp;AP, an FDA 510(k)-cleared platform used at
+            100+ sites worldwide.
           </p>
           <div class="actions">
-            <a href="https://github.com/nlevick/pathology-viewer-demo" target="_blank" rel="noopener"
+            <a
+              href="https://github.com/nlevick/pathology-viewer-demo"
+              target="_blank"
+              rel="noopener"
               >Workflow<svg aria-hidden="true" viewBox="0 0 24 24">
                 <use href="/icons/arrow-up-right.svg#icon"></use></svg
             ></a>
-            <a href="https://indicalab.com/clinical-products/halo-ap-dx/" target="_blank" rel="noopener"
+            <a
+              href="https://indicalab.com/clinical-products/halo-ap-dx/"
+              target="_blank"
+              rel="noopener"
               >HALO&nbsp;AP<svg aria-hidden="true" viewBox="0 0 24 24">
                 <use href="/icons/arrow-up-right.svg#icon"></use></svg
             ></a>
@@ -56,7 +83,7 @@
             height="604"
             poster="/media/viewer-workflow-poster.webp"
             src="/media/viewer-workflow.webm"
-            aria-label="Six slides open side by side. On one slide, an area of tissue is outlined, adjusted, and labeled &quot;possible tumor&quot;."
+            aria-label='Six slides open side by side. On one slide, an area of tissue is outlined, adjusted, and labeled "possible tumor".'
           ></video>
           <div class="clip-controls">
             <button
@@ -68,7 +95,12 @@
               <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
                 <use href="/icons/play.svg#icon"></use>
               </svg>
-              <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <svg
+                data-icon="pause"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                hidden=""
+              >
                 <use href="/icons/pause.svg#icon"></use>
               </svg>
               <svg
@@ -101,10 +133,19 @@
               aria-label="Full screen"
               title="Full screen"
             >
-              <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+              <svg
+                data-icon="full-screen"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+              >
                 <use href="/icons/full-screen.svg#icon"></use>
               </svg>
-              <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+              <svg
+                data-icon="close"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                hidden=""
+              >
                 <use href="/icons/close.svg#icon"></use>
               </svg>
             </button>
@@ -117,34 +158,45 @@
           <img
             loading="lazy"
             src="/media/viewer-workspace.avif"
-            srcset="/media/viewer-workspace-small.avif 864w, /media/viewer-workspace.avif 1760w"
+            srcset="
+              /media/viewer-workspace-small.avif  864w,
+              /media/viewer-workspace.avif       1760w
+            "
             sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
             width="1760"
             height="880"
-            alt="An area of tissue outlined and labeled &quot;possible tumor&quot;, with the slide list, measurements, and toolbar around it"
+            alt='An area of tissue outlined and labeled "possible tumor", with the slide list, measurements, and toolbar around it'
           />
           <h3><a href="#panning">Drag-free panning</a></h3>
-          <p>Pathologists described the strain of holding down the mouse button.</p>
+          <p>
+            Pathologists described the strain of holding down the mouse button.
+          </p>
         </article>
         <article class="card">
           <img
             loading="lazy"
             src="/media/viewer-annotations.avif"
-            srcset="/media/viewer-annotations-small.avif 864w, /media/viewer-annotations.avif 1760w"
+            srcset="
+              /media/viewer-annotations-small.avif  864w,
+              /media/viewer-annotations.avif       1760w
+            "
             sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
             width="1760"
             height="880"
             alt="200,000 colored annotations over a sample photo, with one selected annotation in thick green"
           />
           <h3><a href="#deckgl">Drawing 200,000 annotations</a></h3>
-          <p>A sister team chose my GPU approach to avoid rewriting their viewer.</p>
+          <p>
+            A sister team chose my GPU approach to avoid rewriting their viewer.
+          </p>
         </article>
       </div>
       <article class="study" id="panning">
         <h3 tabindex="-1">Drag-free panning</h3>
         <p class="words lede">
-          Some pathologists review hundreds of slides a day. In interviews, they described the
-          strain of holding down the mouse button to move across each one.
+          Some pathologists review hundreds of slides a day. In interviews, they
+          described the strain of holding down the mouse button to move across
+          each one.
         </p>
         <figure
           class="comparison"
@@ -152,15 +204,17 @@
           aria-describedby="comparison-description"
         >
           <div id="comparison-description" class="comparison-description">
-            Two ways to pan the same slide. For hold and drag, hold the left mouse button while
-            moving the mouse. For drag-free panning, tap Space to start, move the mouse with all
-            buttons released, then tap Space again to restore the previous tool.
+            Two ways to pan the same slide. For hold and drag, hold the left
+            mouse button while moving the mouse. For drag-free panning, tap
+            Space to start, move the mouse with all buttons released, then tap
+            Space again to restore the previous tool.
           </div>
           <div class="comparison-inner">
             <div class="comparison-tracks">
               <div class="comparison-track">
                 <div id="click-drag-label" class="comparison-track-name">
-                  <span class="comparison-mouse" aria-hidden="true"></span>Hold and drag
+                  <span class="comparison-mouse" aria-hidden="true"></span>Hold
+                  and drag
                 </div>
 
                 <video
@@ -206,7 +260,12 @@
                 <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="/icons/play.svg#icon"></use>
                 </svg>
-                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <svg
+                  data-icon="pause"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  hidden=""
+                >
                   <use href="/icons/pause.svg#icon"></use>
                 </svg>
                 <svg
@@ -234,47 +293,60 @@
           </div>
         </figure>
         <p class="words">
-          I designed and built a way to pan with no button held. Tap <kbd>Space</kbd>, and the slide
-          follows the mouse. Tap <kbd>Space</kbd> again to go back to the tool you were using.
+          I designed and built a way to pan with no button held. Tap
+          <kbd>Space</kbd>, and the slide follows the mouse. Tap
+          <kbd>Space</kbd> again to go back to the tool you were using.
         </p>
         <p class="words">
-          After launch, I matched the panning speed to the zoom level. Pathologists had different
-          ideas about the best speed, so I added a setting with three choices.
+          After launch, I matched the panning speed to the zoom level.
+          Pathologists had different ideas about the best speed, so I added a
+          setting with three choices.
         </p>
         <p class="words">
-          Pathologists have embraced drag-free panning, and the strain hasn't come up again in many
-          releases since.
+          Pathologists have embraced drag-free panning, and the strain hasn't
+          come up again in many releases since.
         </p>
       </article>
       <article class="study" id="deckgl">
         <h3 tabindex="-1">Drawing 200,000 annotations</h3>
         <p class="words lede">
-          The SVG overlay I built for the viewer couldn't support more than 10,000 annotations,
-          because the browser has to track and draw every shape separately.
+          The SVG overlay I built for the viewer couldn't support more than
+          10,000 annotations, because the browser has to track and draw every
+          shape separately.
         </p>
         <figure>
           <img
             loading="lazy"
             src="/media/viewer-annotations.avif"
-            srcset="/media/viewer-annotations-small.avif 864w, /media/viewer-annotations.avif 1760w"
+            srcset="
+              /media/viewer-annotations-small.avif  864w,
+              /media/viewer-annotations.avif       1760w
+            "
             sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
             width="1760"
             height="880"
             alt="200,000 colored annotations over a sample photo, with one selected annotation in thick green"
           />
-          <figcaption>200,000 synthetic annotations over a sample photo.</figcaption>
+          <figcaption>
+            200,000 synthetic annotations over a sample photo.
+          </figcaption>
         </figure>
         <p class="words">
-          I built a prototype that draws 200,000 synthetic annotations on the GPU with deck.gl.
+          I built a prototype that draws 200,000 synthetic annotations on the
+          GPU with deck.gl.
         </p>
         <p class="words">
-          A sister team was considering an overhaul of their viewer to support this many annotations.
-          But when it became too much change for their deadline with downstream consequences for the
-          other products, they chose my prototype's approach, using deck.gl for the annotations while
+          A sister team was considering an overhaul of their viewer to support
+          this many annotations. But when it became too much change for their
+          deadline with downstream consequences for the other products, they
+          chose my prototype's approach, using deck.gl for the annotations while
           leaving the rest of the viewer alone.
         </p>
         <div class="actions">
-          <a href="https://nlevick.github.io/osd-deckgl-prototype/" target="_blank" rel="noopener"
+          <a
+            href="https://nlevick.github.io/osd-deckgl-prototype/"
+            target="_blank"
+            rel="noopener"
             >Prototype<svg aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/arrow-up-right.svg#icon"></use></svg></a
           ><a
@@ -294,7 +366,11 @@
       <img
         class="wave shared-ui-far"
         src="/media/waves/shared-ui-far.avif"
-        srcset="/media/waves/shared-ui-far-small.avif 777w, /media/waves/shared-ui-far.avif 1166w, /media/waves/shared-ui-far-large.avif 1555w"
+        srcset="
+          /media/waves/shared-ui-far-small.avif  777w,
+          /media/waves/shared-ui-far.avif       1166w,
+          /media/waves/shared-ui-far-large.avif 1555w
+        "
         sizes="53vw"
         alt=""
         loading="lazy"
@@ -303,7 +379,11 @@
       <img
         class="wave shared-ui-back"
         src="/media/waves/shared-ui-back.avif"
-        srcset="/media/waves/shared-ui-back-small.avif 1080w, /media/waves/shared-ui-back.avif 1620w, /media/waves/shared-ui-back-large.avif 2160w"
+        srcset="
+          /media/waves/shared-ui-back-small.avif 1080w,
+          /media/waves/shared-ui-back.avif       1620w,
+          /media/waves/shared-ui-back-large.avif 2160w
+        "
         sizes="74vw"
         alt=""
         loading="lazy"
@@ -312,21 +392,32 @@
       <img
         class="wave shared-ui-front"
         src="/media/waves/shared-ui-front.avif"
-        srcset="/media/waves/shared-ui-front-small.avif 1080w, /media/waves/shared-ui-front.avif 1620w, /media/waves/shared-ui-front-large.avif 2160w"
+        srcset="
+          /media/waves/shared-ui-front-small.avif 1080w,
+          /media/waves/shared-ui-front.avif       1620w,
+          /media/waves/shared-ui-front-large.avif 2160w
+        "
         sizes="74vw"
         alt=""
         loading="lazy"
         decoding="async"
       />
-      <img class="phone-wave phone-shared-ui" src="/media/waves/phone-shared-ui.avif" alt="" loading="lazy" decoding="async" />
+      <img
+        class="phone-wave phone-shared-ui"
+        src="/media/waves/phone-shared-ui.avif"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <article class="opening">
       <div class="intro">
         <h2>Shared UI</h2>
         <p class="words">
-          I designed and built this small public design system for my stock dashboard. It sets the
-          colors, text sizes, and button states for the dark and light themes. Its Storybook explains
-          when to use each control.
+          I designed and built this small public design system for my stock
+          dashboard. It sets the colors, text sizes, and button states for the
+          dark and light themes. Its Storybook explains when to use each
+          control.
         </p>
         <div class="actions">
           <a
@@ -351,7 +442,10 @@
         <img
           loading="lazy"
           src="/media/shared-ui-inside.avif"
-          srcset="/media/shared-ui-inside-small.avif 864w, /media/shared-ui-inside.avif 1760w"
+          srcset="
+            /media/shared-ui-inside-small.avif  864w,
+            /media/shared-ui-inside.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
           width="1760"
           height="880"
@@ -364,24 +458,30 @@
         <img
           loading="lazy"
           src="/media/shared-ui-cover.avif"
-          srcset="/media/shared-ui-cover-small.avif 864w, /media/shared-ui-cover.avif 1760w"
+          srcset="
+            /media/shared-ui-cover-small.avif  864w,
+            /media/shared-ui-cover.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
           width="1760"
           height="880"
           alt="Symbol list, chart controls, theme buttons, and price table, in a mix of dark and light"
         />
         <h3><a href="#button">A single button</a></h3>
-        <p>Hover looked almost like selected, so I gave each its own look.</p>
+        <p>One component provides the styling for every button.</p>
       </article>
       <article class="card">
         <img
           loading="lazy"
           src="/media/shared-ui-retry.avif"
-          srcset="/media/shared-ui-retry-small.avif 864w, /media/shared-ui-retry.avif 1760w"
+          srcset="
+            /media/shared-ui-retry-small.avif  864w,
+            /media/shared-ui-retry.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
           width="1760"
           height="880"
-          alt="Before, the word &quot;Loading&quot; with no button. After, &quot;Loading&quot; above a Retry button with a spinner and a focus ring"
+          alt='Before, the word "Loading" with no button. After, "Loading" above a Retry button with a spinner and a focus ring'
         />
         <h3><a href="#retry">Steady retry button</a></h3>
         <p>Retry stays in place and keeps keyboard focus while prices load.</p>
@@ -393,38 +493,49 @@
         The dashboard's buttons handled hover in three different ways.
       </p>
       <p class="words">
-        In the symbol list, the button under the mouse looked almost the same as the selected one. The
-        chart controls had their own hover color, and the table headings had none.
+        In the symbol list, the button under the mouse looked almost the same as
+        the selected one. The chart controls had their own hover color, and the
+        table headings had none.
       </p>
       <figure class="narrow">
         <img
           loading="lazy"
           src="/media/shared-ui-before-after.avif"
-          srcset="/media/shared-ui-before-after-small.avif 864w, /media/shared-ui-before-after.avif 1760w"
+          srcset="
+            /media/shared-ui-before-after-small.avif  864w,
+            /media/shared-ui-before-after.avif       1760w
+          "
           sizes="(max-width: 46rem) 92vw, min(80vw, 640px)"
           width="1760"
           height="880"
           alt="Two symbol lists with SPY selected and IBIT hovered. The two buttons look nearly alike in the old list and clearly different in the new one"
         />
-        <figcaption>Before and after, with SPY selected and the mouse over IBIT.</figcaption>
+        <figcaption>
+          Before and after, with SPY selected and the mouse over IBIT.
+        </figcaption>
       </figure>
       <p class="words">
-        I moved every button to one shared component that sets its hover, pressed, selected, and
-        loading states. The selected button now has a stronger fill and edge to distinguish it from
-        hover. On touch screens, buttons are at least 44px wide and tall for room to tap.
+        I moved every button to one shared component that sets its hover,
+        pressed, selected, and loading states. The selected button now has a
+        stronger fill and edge to distinguish it from hover. On touch screens,
+        buttons are at least 44px wide and tall for room to tap.
       </p>
       <figure>
         <img
           loading="lazy"
           src="/media/shared-ui-button-states.avif"
-          srcset="/media/shared-ui-button-states-small.avif 864w, /media/shared-ui-button-states.avif 1760w"
+          srcset="
+            /media/shared-ui-button-states-small.avif  864w,
+            /media/shared-ui-button-states.avif       1760w
+          "
           sizes="(max-width: 46rem) 92vw, min(80vw, 880px)"
           width="1760"
           height="880"
           alt="One History button cut into slices that show its focus, hover, and selected states in dark and light"
         />
         <figcaption>
-          One button in its focus, hover, and selected states, in dark and light.
+          One button in its focus, hover, and selected states, in dark and
+          light.
         </figcaption>
       </figure>
       <div class="actions">
@@ -441,8 +552,8 @@
     <article class="study" id="retry">
       <h3 tabindex="-1">Steady retry button</h3>
       <p class="words lede">
-        When prices failed to load, pressing Retry removed the button and shifted the text beside it.
-        Keyboard users also lost their focus.
+        When prices failed to load, pressing Retry removed the button and
+        shifted the text beside it. Keyboard users also lost their focus.
       </p>
       <div class="pair">
         <div>
@@ -458,7 +569,7 @@
               height="524"
               poster="/media/retry-before-dark-poster.webp"
               src="/media/retry-before-dark.webm"
-              aria-label="Retry is pressed. The button disappears, &quot;Loading&quot; takes its place, and no control has focus when the prices arrive."
+              aria-label='Retry is pressed. The button disappears, "Loading" takes its place, and no control has focus when the prices arrive.'
             ></video>
             <div class="clip-controls">
               <button
@@ -470,7 +581,12 @@
                 <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="/icons/play.svg#icon"></use>
                 </svg>
-                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <svg
+                  data-icon="pause"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  hidden=""
+                >
                   <use href="/icons/pause.svg#icon"></use>
                 </svg>
                 <svg
@@ -503,10 +619,19 @@
                 aria-label="Full screen"
                 title="Full screen"
               >
-                <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                <svg
+                  data-icon="full-screen"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
                   <use href="/icons/full-screen.svg#icon"></use>
                 </svg>
-                <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <svg
+                  data-icon="close"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  hidden=""
+                >
                   <use href="/icons/close.svg#icon"></use>
                 </svg>
               </button>
@@ -539,7 +664,12 @@
                 <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="/icons/play.svg#icon"></use>
                 </svg>
-                <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <svg
+                  data-icon="pause"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  hidden=""
+                >
                   <use href="/icons/pause.svg#icon"></use>
                 </svg>
                 <svg
@@ -572,10 +702,19 @@
                 aria-label="Full screen"
                 title="Full screen"
               >
-                <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
+                <svg
+                  data-icon="full-screen"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
                   <use href="/icons/full-screen.svg#icon"></use>
                 </svg>
-                <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+                <svg
+                  data-icon="close"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  hidden=""
+                >
                   <use href="/icons/close.svg#icon"></use>
                 </svg>
               </button>
@@ -585,9 +724,10 @@
         </div>
       </div>
       <p class="words">
-        I kept the text and button in place and added a spinner while prices load. The spinner is
-        built into the shared button, so any button can use it. If loading fails again, focus stays on
-        Retry. When the prices arrive, keyboard focus moves to the chart.
+        I kept the text and button in place and added a spinner while prices
+        load. The spinner is built into the shared button, so any button can use
+        it. If loading fails again, focus stays on Retry. When the prices
+        arrive, keyboard focus moves to the chart.
       </p>
       <div class="actions">
         <a
@@ -606,7 +746,11 @@
       <img
         class="wave dashboard-back"
         src="/media/waves/dashboard-back.avif"
-        srcset="/media/waves/dashboard-back-small.avif 1080w, /media/waves/dashboard-back.avif 1620w, /media/waves/dashboard-back-large.avif 2160w"
+        srcset="
+          /media/waves/dashboard-back-small.avif 1080w,
+          /media/waves/dashboard-back.avif       1620w,
+          /media/waves/dashboard-back-large.avif 2160w
+        "
         sizes="74vw"
         alt=""
         loading="lazy"
@@ -615,7 +759,11 @@
       <img
         class="wave dashboard-front"
         src="/media/waves/dashboard-front.avif"
-        srcset="/media/waves/dashboard-front-small.avif 1080w, /media/waves/dashboard-front.avif 1620w, /media/waves/dashboard-front-large.avif 2160w"
+        srcset="
+          /media/waves/dashboard-front-small.avif 1080w,
+          /media/waves/dashboard-front.avif       1620w,
+          /media/waves/dashboard-front-large.avif 2160w
+        "
         sizes="74vw"
         alt=""
         loading="lazy"
@@ -624,21 +772,38 @@
       <img
         class="wave glow dashboard-glow"
         src="/media/waves/dashboard-glow.avif"
-        srcset="/media/waves/dashboard-glow-small.avif 1080w, /media/waves/dashboard-glow.avif 1620w, /media/waves/dashboard-glow-large.avif 2160w"
+        srcset="
+          /media/waves/dashboard-glow-small.avif 1080w,
+          /media/waves/dashboard-glow.avif       1620w,
+          /media/waves/dashboard-glow-large.avif 2160w
+        "
         sizes="74vw"
         alt=""
         loading="lazy"
         decoding="async"
       />
-      <img class="wave glow flare dashboard-glow" src="/media/waves/dashboard-flare.avif" alt="" loading="lazy" decoding="async" />
-      <img class="phone-wave phone-dashboard" src="/media/waves/phone-dashboard.avif" alt="" loading="lazy" decoding="async" />
+      <img
+        class="wave glow flare dashboard-glow"
+        src="/media/waves/dashboard-flare.avif"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="phone-wave phone-dashboard"
+        src="/media/waves/phone-dashboard.avif"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <article class="opening">
       <div class="intro">
         <h2>Stock Dashboard</h2>
         <p class="words">
-          I built a stock price chart with React and D3 to try a price API. Then I added a replay that
-          tests how often the chart needs to update, and linked a price table to the chart.
+          I built a stock price chart with React and D3 to try a price API. Then
+          I added a replay that tests how often the chart needs to update, and
+          linked a price table to the chart.
         </p>
         <div class="actions">
           <a
@@ -662,7 +827,10 @@
         <img
           loading="lazy"
           src="/media/dashboard-cover.avif"
-          srcset="/media/dashboard-cover-small.avif 864w, /media/dashboard-cover.avif 1760w"
+          srcset="
+            /media/dashboard-cover-small.avif  864w,
+            /media/dashboard-cover.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(47vw, 640px)"
           width="1760"
           height="880"
@@ -675,27 +843,33 @@
         <img
           loading="lazy"
           src="/media/dashboard-trades.avif"
-          srcset="/media/dashboard-trades-small.avif 864w, /media/dashboard-trades.avif 1760w"
+          srcset="
+            /media/dashboard-trades-small.avif  864w,
+            /media/dashboard-trades.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
           width="1760"
           height="880"
           alt="Six one-second candles over a line that traces 12,000 simulated trades"
         />
         <h3><a href="#replay">Paced live updates</a></h3>
-        <p>The price changed too fast to read, so I slowed it to once a second.</p>
+        <p>Slowing down the price ticker makes it readable.</p>
       </article>
       <article class="card">
         <img
           loading="lazy"
           src="/media/dashboard-row-to-candle.avif"
-          srcset="/media/dashboard-row-to-candle-small.avif 864w, /media/dashboard-row-to-candle.avif 1760w"
+          srcset="
+            /media/dashboard-row-to-candle-small.avif  864w,
+            /media/dashboard-row-to-candle.avif       1760w
+          "
           sizes="(max-width: 760px) 88vw, min(43vw, 588px)"
           width="1760"
           height="880"
-          alt="November 20 selected in the price table, with its candle highlighted on the chart"
+          alt="November 20 selected in the price table, with its candle highlighted in the chart"
         />
         <h3><a href="#table">Linking the table to the chart</a></h3>
-        <p>Select a day in the table, and the chart marks it.</p>
+        <p>Selecting a row highlights that day's candlestick in the chart.</p>
       </article>
     </div>
     <article class="study" id="replay">
@@ -704,12 +878,12 @@
         The dashboard only showed daily and weekly prices.
       </p>
       <p class="words">
-        I wanted to see how its chart would handle live trades, so I built a simulated feed that sends
-        2,000 trades a second for six seconds.
+        I wanted to see how its chart would handle live trades, so I built a
+        simulated feed that sends 2,000 trades a second for six seconds.
       </p>
       <p class="words">
-        But when I ran it, the price ticker changed too fast to read. Trades were also arriving faster
-        than the screen could refresh.
+        But when I ran it, the price ticker changed too fast to read. Trades
+        were also arriving faster than the screen could refresh.
       </p>
       <figure class="clip-player">
         <video
@@ -734,7 +908,12 @@
             <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/play.svg#icon"></use>
             </svg>
-            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+            <svg
+              data-icon="pause"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              hidden=""
+            >
               <use href="/icons/pause.svg#icon"></use>
             </svg>
             <svg
@@ -770,7 +949,12 @@
             <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/full-screen.svg#icon"></use>
             </svg>
-            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+            <svg
+              data-icon="close"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              hidden=""
+            >
               <use href="/icons/close.svg#icon"></use>
             </svg>
           </button>
@@ -778,18 +962,22 @@
         <div class="clip-status" role="status"></div>
       </figure>
       <p class="words">
-        I changed the chart to update at most once per refresh, and the ticker to update once a
-        second.
+        I changed the chart to update at most once per refresh, and the ticker
+        to update once a second.
       </p>
       <p class="words">
-        That cut chart updates from 2,000 a second to about 60. The chart still counted every trade
-        and drew the same candles. Nearly every trade appears within about one refresh, which is too
-        short to notice.
+        That cut chart updates from 2,000 a second to about 60. The chart still
+        counted every trade and drew the same candles. Nearly every trade
+        appears within about one refresh, which is too short to notice.
       </p>
       <p class="words">
-        You can run both versions in the replay. The exact numbers depend on your device.
+        You can run both versions in the replay. The exact numbers depend on
+        your device.
       </p>
-      <table class="result" aria-label="Replay results by how often the chart updates">
+      <table
+        class="result"
+        aria-label="Replay results by how often the chart updates"
+      >
         <thead>
           <tr>
             <td></td>
@@ -830,12 +1018,12 @@
     <article class="study" id="table">
       <h3 tabindex="-1">Linking the table to the chart</h3>
       <p class="words lede">
-        The price table could sort for the busiest trading days, but finding one on the chart meant
-        searching by eye.
+        The price table could sort for the busiest trading days, but finding one
+        on the chart meant searching by eye.
       </p>
       <p class="words">
-        I linked the table to the chart, so selecting a row marks that day and shows its prices above
-        the candles.
+        I linked the table to the chart, so selecting a row marks that day and
+        shows its prices above the candles.
       </p>
       <figure class="clip-player">
         <video
@@ -860,7 +1048,12 @@
             <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/play.svg#icon"></use>
             </svg>
-            <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+            <svg
+              data-icon="pause"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              hidden=""
+            >
               <use href="/icons/pause.svg#icon"></use>
             </svg>
             <svg
@@ -896,21 +1089,29 @@
             <svg data-icon="full-screen" aria-hidden="true" viewBox="0 0 24 24">
               <use href="/icons/full-screen.svg#icon"></use>
             </svg>
-            <svg data-icon="close" aria-hidden="true" viewBox="0 0 24 24" hidden="">
+            <svg
+              data-icon="close"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              hidden=""
+            >
               <use href="/icons/close.svg#icon"></use>
             </svg>
           </button>
         </div>
         <div class="clip-status" role="status"></div>
         <figcaption>
-          Sorted by volume, SPY's two busiest days are also its two biggest one-day drops.
+          Sorted by volume, SPY's two busiest days are also its two biggest
+          one-day drops.
         </figcaption>
       </figure>
       <p class="words">
-        Hovering over the chart shows the prices for any other day. When the mouse leaves, the chart
-        returns to the selected day.
+        Hovering over the chart shows the prices for any other day. When the
+        mouse leaves, the chart returns to the selected day.
       </p>
-      <p class="words">Selecting a day works with a mouse, touch, or keyboard.</p>
+      <p class="words">
+        Selecting a day works with a mouse, touch, or keyboard.
+      </p>
       <div class="actions">
         <a
           href="https://nlevick.github.io/stock-dashboard/"

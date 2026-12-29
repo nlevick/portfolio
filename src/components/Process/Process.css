@@ -11,8 +11,8 @@
   font: var(--type-title);
 }
 #process p {
-  margin-top: var(--space-12);
-  font: var(--type-body);
+  margin-top: var(--space-16);
+  font: var(--type-lede);
   text-wrap: pretty;
 }
 .map {
